@@ -12,6 +12,13 @@
       <div><strong>Owner:</strong> <span>{{ownerName}}</span></div>
       <div><strong>Family:</strong> <span>{{pet.family}}</span></div>
       <div><strong>Level:</strong> <span>{{petLevel}}</span></div>
+      {{#if petXp}}
+      <div><strong>Pet XP:</strong> <span>{{petXp.xp}} / {{petXp.next}}</span>
+        <div style="background:#0006;border:1px solid #999;height:8px;width:180px;margin-top:2px;">
+          <div style="background:#c9a227;height:100%;width:{{petXp.pct}}%;"></div>
+        </div>
+      </div>
+      {{/if}}
       {{#if isFamiliar}}
       <div><strong>Type:</strong> <span>Familiar — non-combat companion</span></div>
       {{else}}

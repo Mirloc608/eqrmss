@@ -3,6 +3,7 @@
 // ============================================================
 
 import EQRMSSActorSheet from "./eqrmss_actor_sheet.js";
+import { levelForXp, xpForLevel } from "../../progression/xp-engine.js";
 import { EQRMSSActorTabsHelper } from "./helpers/actor-sheet-tabs.js";
 import { dismissPet } from "../../spells/pets/summon-pet.js";
 import {
@@ -52,6 +53,35 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
             const owner = ownerId ? game.actors.get(ownerId) : null;
             if (owner) ownerName = owner.name;
         } catch { /* ignore */ }
+
+        // Pet XP bar (2026-11-06): the growth profile lives on the
+        // OWNER (system.petProfiles, keyed by creature id); combat
+        // pets only — familiars do not grow. Level mirrors the
+        // owner's XP curve, capped at the owner's level.
+        let petXp = null;
+        if (pet.petType === "combat") {
+            try {
+                const ownerId = pet.owner ?? this.actor.getFlag("eqrmss", "ownerId");
+                const owner = ownerId ? game.actors.get(ownerId) : null;
+                const creatureId = this.actor.getFlag("eqrmss", "petCreatureId");
+                const prof = owner?.system?.petProfiles?.[creatureId];
+                if (owner && prof) {
+                    const xp = Math.max(0, Math.floor(Number(prof.xp) || 0));
+                    const lvl = Math.max(1, Math.min(levelForXp(xp),
+                        Number(owner.system?.attributes?.level?.value) || 1));
+                    const cur = xpForLevel(lvl);
+                    const next = xpForLevel(lvl + 1);
+                    petXp = {
+                        xp,
+                        level: lvl,
+                        next,
+                        pct: next > cur
+                            ? Math.max(0, Math.min(100, Math.round((xp - cur) / (next - cur) * 100)))
+                            : 100,
+                    };
+                }
+            } catch { /* ignore */ }
+        }
 
         const hitsMax = Number(system.hits?.max) || 0;
         const hitsTaken = Number(system.hits?.value) || 0;
@@ -119,6 +149,7 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
             pet,
             ownerName,
             petLevel: Number(system.attributes?.level?.value) || 1,
+            petXp,
             // 2026-10-08 (familiars): non-combat pets hide the Combat tab.
             isFamiliar: pet.petType === "familiar",
             hitsTaken,

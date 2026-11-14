@@ -321,6 +321,11 @@ export class XPScoreboardDialog extends BaseApplication {
         });
         ui.notifications.info(`EQRMSS | Awarded ${breakdown.total} XP to ${actor.name}.`);
         await checkAndApplyLevelUps(actor);
+        // Pet XP share (2026-11-06): the active companion earns 50%.
+        try {
+            const { shareXpWithActivePet } = await import("../spells/pets/pet-profile.js");
+            await shareXpWithActivePet(actor, breakdown.total);
+        } catch (e) { /* non-fatal */ }
         // Clear the combat tracker so the same events aren't double-counted
         // if the scoreboard is opened again.
         try {

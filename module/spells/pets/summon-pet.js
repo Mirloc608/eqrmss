@@ -637,6 +637,26 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
         }
     }
 
+    // Pet XP profiles (user rulings 2026-11-06): combat pets —
+    // warders included — instantiate an owner-side profile keyed
+    // by creature; the profile's level (owner's XP curve, capped
+    // at the owner's level) replaces the spell's level. Familiars
+    // do not grow. A fresh profile seeds at the level this summon
+    // would have produced.
+    let profileXp = null;
+    let profileNote = "";
+    if (petType === "combat") {
+        try {
+            const { ensurePetProfile, profileLevelFor } = await import("./pet-profile.js");
+            const prof = await ensurePetProfile(caster, resolved.creatureId, resolved.petLevel);
+            profileXp = prof.profile.xp;
+            resolved = { ...resolved, petLevel: profileLevelFor(caster, prof.profile) };
+            if (prof.created) {
+                profileNote = `<p><em>${escFn(resolved.petName)} is bound to ${escFn(caster.name)} — companion profile started at level ${resolved.petLevel}.</em></p>`;
+            }
+        } catch (e) { /* non-fatal: summon at spell level */ }
+    }
+
     const { creature, petLevel, petName, family } = resolved;
     const stats = scalePetStats(creature, petLevel);
 
@@ -664,6 +684,7 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
                 family,
                 owner: caster.id,
                 ownerLevel: casterLevel,
+                ...(profileXp != null ? { profileXp, profileLevel: petLevel } : {}),
                 summonSpell: spellName ?? "",
                 summonManaCost: Number(spellManaCost) || 0,
                 command: "follow",
@@ -776,7 +797,7 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
     const summonNote = petTokenDoc
         ? `<p><em>${escFn(caster.name)} summons ${escFn(petName)} (level ${petLevel}).</em></p>`
         : `<p><em>${escFn(caster.name)} summons ${escFn(petName)} (level ${petLevel}), but the pet token could not be placed.</em></p>`;
-    return `${dismissNote}${summonNote}${tokenWarnNote}`;
+    return `${dismissNote}${summonNote}${tokenWarnNote}${profileNote}`;
 }
 
 /**

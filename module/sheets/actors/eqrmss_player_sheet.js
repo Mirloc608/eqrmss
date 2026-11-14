@@ -1284,6 +1284,11 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
         ui.notifications.info(`EQRMSS | Awarded ${amount} XP.`);
         // Organic level-up: check thresholds and apply any earned levels.
         await checkAndApplyLevelUps(actor);
+        // Pet XP share (2026-11-06): the active companion earns 50%.
+        try {
+            const { shareXpWithActivePet } = await import("../../spells/pets/pet-profile.js");
+            await shareXpWithActivePet(actor, amount);
+        } catch (e) { /* non-fatal */ }
         await this.render();
     }
 
@@ -1332,7 +1337,14 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
 
         await actor.update(updates);
         // Organic level-up if this entry granted XP.
-        if (xp > 0) await checkAndApplyLevelUps(actor);
+        if (xp > 0) {
+            await checkAndApplyLevelUps(actor);
+            // Pet XP share (2026-11-06): the active companion earns 50%.
+            try {
+                const { shareXpWithActivePet } = await import("../../spells/pets/pet-profile.js");
+                await shareXpWithActivePet(actor, xp);
+            } catch (e) { /* non-fatal */ }
+        }
         await this.render();
     }
 
