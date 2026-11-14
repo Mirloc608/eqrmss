@@ -189,6 +189,7 @@ export function bsaColumnFor(realm, target) {
         const helm = items.find(i => i.type === "armor" && (i.system?.armorLocation === "head" || i.system?.slot === "head"));
         if (!helm) return "general";
         const kind = helmetKind(helm);
+        if (!kind) return "general"; // cloth/unidentified headgear: no helmet column
         return kind === "leather" ? "mentLeather" : "mentMetal";
     }
     return "general";

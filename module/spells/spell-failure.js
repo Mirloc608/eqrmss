@@ -194,20 +194,28 @@ function headPiece(actor) {
 
 /** Book helmet construction from the composer's category/material
  *  fields: chain/plate and metal materials are "metal"; leather
- *  with metal parts is "leather/metal"; anything else (cloth,
- *  leather, hide) reads as the all-leather row. */
+ *  with metal parts is "leather/metal"; leather/hide alone reads
+ *  as the all-leather row. Cloth constructions (cloth, silk) are
+ *  caps/hoods, not helmets — the book's helmet rows cover leather,
+ *  leather/metal and metal only — so they return null (no ESF),
+ *  as does any construction the fields cannot identify. (Bug fix
+ *  2026-11-13: the old fallthrough read every non-metal head piece
+ *  as leather, charging a worn-cloth helm +20 Essence.) */
 export function helmetKind(piece) {
     if (!piece) return null;
-    const cat = String(piece.system?.armorCategory ?? "").toLowerCase();
+    const cat = String(piece.system?.armorCategory ?? piece.system?.categoryId ?? "").toLowerCase();
     const mat = String(piece.system?.armorMaterial ?? piece.system?.material ?? piece.system?.materialId ?? "").toLowerCase();
     const name = String(piece.name ?? "").toLowerCase();
+    if (cat === "cloth" || /cloth|silk/.test(mat)) return null;
     if (cat === "chain" || cat === "plate") return "metal";
-    const metal = /steel|iron|mithril|adamantine|bronze|electrum|gold|platinum|silver|copper|chain|plate|metal/.test(mat);
-    const organic = /leather|hide|silk|cloth/.test(mat);
+    const text = `${cat} ${mat}`;
+    const metal = /steel|iron|mithril|adamantine|bronze|electrum|gold|platinum|silver|copper|chain|plate|metal/.test(text);
+    const organic = /leather|hide/.test(text);
     if (metal && organic) return "leatherMetal";
     if (metal) return "metal";
-    if (/leather|hide/.test(mat) && /chain|steel|iron|metal/.test(name)) return "leatherMetal";
-    return "leather";
+    if (organic && /chain|steel|iron|metal/.test(name)) return "leatherMetal";
+    if (organic) return "leather";
+    return null;
 }
 
 /** Hands occupied by held gear: two-handers (incl. polearms) use
@@ -252,8 +260,14 @@ export function carriedEquipmentWeights(actor) {
         const qty = Number(i.system?.quantity ?? 1);
         const total = w * (Number.isFinite(qty) && qty > 0 ? qty : 1);
         const mat = String(i.system?.material ?? i.system?.shieldMaterial ?? i.system?.materialId ?? "").toLowerCase();
-        if (ORGANIC_MATERIAL.test(mat)) out.organicNonliving += total;
-        else if (METAL_MATERIAL.test(mat)) out.inorganic += total;
+        // Items with no material field (e.g. catalyst kinds, whose
+        // material lives in the name: "Alaris Silk", "Arcstone Hide",
+        // "X Chain Links") classify by name rather than defaulting
+        // to the inorganic bucket (bug fix 2026-11-13: silk/hide
+        // catalysts were charged at the Essence inorganic rate).
+        const cls = mat || String(i.name ?? "").toLowerCase();
+        if (ORGANIC_MATERIAL.test(cls)) out.organicNonliving += total;
+        else if (METAL_MATERIAL.test(cls)) out.inorganic += total;
         else if (i.type === "consumable" || i.type === "herb_or_poison" || i.type === "instrument") out.organicNonliving += total;
         else out.inorganic += total; // metal/stone/glass default for unclassified gear
     }
