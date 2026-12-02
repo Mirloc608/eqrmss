@@ -27,6 +27,7 @@ import { raceSexImagePath } from "../utils/race-sex-image.js";
 import { rmssRankBonus } from "../data/skills/rmss-rank-bonus.js";
 import { displayName } from "../development/dp-engine.js";
 import { simulateBuild, profileFor, buildCasts, spellClassFor, ROLE_PROFILES } from "./npc-build-engine.js";
+import { loadDiseaseCatalog, carrierDiseaseFor } from "../diseases/diseases.js";
 
 // Weapon template weaponType -> weapon priority key (build engine).
 const WEAPON_TYPE_TO_CATEGORY = {
@@ -120,7 +121,7 @@ function kitEntryName(entry, overrides) {
 export class EQRMSSNPCFinalizer {
 
   constructor({ name = "", sex = "", raceId = "", classId = "", level = 1, creatureType = "sentient",
-                buildMode = "", role = "", specialPicks = [] } = {}) {
+                buildMode = "", role = "", specialPicks = [], diseaseKey = "" } = {}) {
     this.name = String(name ?? "").trim();
     this.sex = String(sex ?? "");
     this.raceId = String(raceId ?? "");
@@ -132,6 +133,11 @@ export class EQRMSSNPCFinalizer {
       : (this.classId ? "class" : "role");
     this.role = String(role ?? "striker").toLowerCase();
     this.specialPicks = Array.isArray(specialPicks) ? specialPicks.filter(Boolean).map(String) : [];
+    // Disease carrier pick (Stage 1, 2026-12-02): a catalog key
+    // from the wizard, or "" for no pick. Validated against the
+    // carrier law at finalize time (constructs never, zombies
+    // default to Zombie Rot, pick filtered by level).
+    this.diseaseKey = String(diseaseKey ?? "").trim().toLowerCase();
     this._kitWeaponType = "";
   }
 
@@ -172,6 +178,23 @@ export class EQRMSSNPCFinalizer {
         targetLevel: this.level
       });
 
+      // Disease carrier state (Stage 1, 2026-12-02): resolved
+      // from the carrier law, fail-soft like every other grant —
+      // a catalog that fails to load never blocks creation, it
+      // just leaves a GM pick unapplied (zombie-form default
+      // and the construct exclusion do not need the catalog).
+      const diseaseCatalog = await loadDiseaseCatalog();
+      const carrier = carrierDiseaseFor({
+        creatureType: this.creatureType,
+        raceKey: raceHitsKey(race),
+        raceName: race.name,
+        level: this.level,
+        pickedKey: this.diseaseKey
+      }, diseaseCatalog);
+      if (carrier.rejected) {
+        console.warn(`EQRMSS | NPC build | disease pick "${carrier.rejected}" not applied (${carrier.reason})`);
+      }
+
       const stats = this.#buildStats(race, sim);
       const buildLabel = classMode
         ? (cls?.name ?? this.classId)
@@ -204,7 +227,15 @@ export class EQRMSSNPCFinalizer {
             sex: this.sex,
             realm: effectiveCls?.realm ?? ""
           },
-          details: { creatureType: this.creatureType }
+          details: {
+            creatureType: this.creatureType,
+            // Carrier designation (absent = healthy, per the
+            // disease spec): { diseaseKey, source } where source
+            // is "zombie-form" (inherent) or "gm-pick".
+            ...(carrier.diseased ? {
+              diseased: { diseaseKey: carrier.diseaseKey, source: carrier.source }
+            } : {})
+          }
         },
         flags: {
           eqrmss: {

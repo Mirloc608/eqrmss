@@ -15,6 +15,7 @@
 
 import { EQRMSSNPCFinalizer, npcMaxLevel } from "./eqrmss-npc-finalizer.js";
 import { specialMenuUnion } from "./npc-build-engine.js";
+import { loadDiseaseCatalog, diseasesForCarrierPick, undeadFormOf } from "../diseases/diseases.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -51,6 +52,9 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     this._allRaces = [];
     this._specialData = null; // lazily fetched special-attacks.json
     this._specialPicks = new Set(); // step-3 toggles, kept across Back/Next
+    this._diseaseCatalog = null; // lazily loaded disease catalog (Stage 1)
+    this._diseaseCatalogTried = false;
+    this._diseasePick = ""; // step-3 disease carrier pick, kept across Back/Next
   }
 
   static DEFAULT_OPTIONS = {
@@ -115,6 +119,15 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     } catch { /* fail-soft */ }
     this._specialData ??= {};
     return this._specialData;
+  }
+
+  async #loadDiseases() {
+    if (!this._diseaseCatalogTried) {
+      this._diseaseCatalogTried = true;
+      try { this._diseaseCatalog = await loadDiseaseCatalog(); }
+      catch { this._diseaseCatalog = null; /* fail-soft */ }
+    }
+    return this._diseaseCatalog;
   }
 
   async _prepareContext(options) {
@@ -283,6 +296,56 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     host.innerHTML = html
       ? html
       : `<p class="eqrmss-npc-wizard-hint">No special-attack menu data for this race yet — the NPC is created without specials.</p>`;
+    await this.#buildDiseaseRow(raceKey, level);
+  }
+
+  /** Step-3 disease carrier row (Stage 1, 2026-12-02): the GM
+   *  pick from the disease catalog, filtered to disease level
+   *  <= creature level. Constructs get no row (they can never
+   *  be diseased); zombie-form undead get no pick (they carry
+   *  Zombie Rot inherently). The finalizer re-validates the
+   *  pick against the same carrier law, so this row is a
+   *  convenience, never the only gate. */
+  async #buildDiseaseRow(raceKey, level) {
+    const host = this.element?.querySelector("#npc-disease-row");
+    if (!host) return;
+    const raceName = this._allRaces.find(r => r.id === this.#formValue("race"))?.name ?? "";
+    const form = this.creatureType === "undead" ? undeadFormOf(raceKey, raceName) : null;
+
+    if (this.creatureType === "construct") {
+      this._diseasePick = "";
+      host.innerHTML = `<p class="eqrmss-npc-wizard-hint">Disease: constructs cannot be diseased.</p>`;
+      return;
+    }
+    if (form === "zombie") {
+      this._diseasePick = "";
+      host.innerHTML = `<p class="eqrmss-npc-wizard-hint">Disease: zombie form — carries <strong>Zombie Rot</strong> inherently (no pick).</p>`;
+      return;
+    }
+
+    const catalog = await this.#loadDiseases();
+    if (!catalog) {
+      this._diseasePick = "";
+      host.innerHTML = `<p class="eqrmss-npc-wizard-hint">Disease: catalog unavailable — the NPC is created healthy.</p>`;
+      return;
+    }
+
+    const options = diseasesForCarrierPick(catalog, level);
+    if (this._diseasePick && !options.some(d => d.key === this._diseasePick)) {
+      this._diseasePick = "";
+    }
+    host.innerHTML =
+      `<div class="form-group"><label for="npc-disease">Disease (carrier)</label>` +
+      `<select id="npc-disease" name="disease">` +
+      `<option value="">— healthy (no disease) —</option>` +
+      options.map(d =>
+        `<option value="${escapeHtml(d.key)}"${d.key === this._diseasePick ? " selected" : ""}>` +
+        `${escapeHtml(d.name)} — level ${d.level}${d.status === "draft" ? " (draft)" : ""}</option>`
+      ).join("") +
+      `</select>` +
+      `<p class="eqrmss-npc-wizard-hint">Optional. The pick list is filtered to diseases of this creature's level or lower.</p></div>`;
+    const sel = host.querySelector("[name=disease]");
+    if (sel) sel.addEventListener("change", (e) => { this._diseasePick = e.target.value || ""; });
   }
 
   async #onSubmit(event) {
@@ -309,7 +372,8 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       creatureType,
       buildMode,
       role: String(data.get("role") ?? "striker"),
-      specialPicks
+      specialPicks,
+      diseaseKey: this._diseasePick || String(data.get("disease") ?? "")
     });
 
     await this.close();
