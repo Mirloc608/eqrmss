@@ -23,6 +23,7 @@
 
 import { EQRMSSExpansionManager } from "../expansions/expansion-manager.js";
 import { extractRacialModifiers } from "../utils/actor/rmss-stats.js";
+import { raceSexImagePath } from "../utils/race-sex-image.js";
 import { rmssRankBonus } from "../data/skills/rmss-rank-bonus.js";
 import { displayName } from "../development/dp-engine.js";
 import { simulateBuild, profileFor, buildCasts, spellClassFor, ROLE_PROFILES } from "./npc-build-engine.js";
@@ -176,9 +177,20 @@ export class EQRMSSNPCFinalizer {
         ? (cls?.name ?? this.classId)
         : `${ROLE_PROFILES[this.role]?.name ?? this.role} (${effectiveCls?.name ?? profile.costsClass})`;
 
+      // Default portrait: the sex-specific race portrait for the
+      // chosen sex (legacy "other" normalises to androgynous),
+      // falling back to the race's paired image.
+      const portrait = raceSexImagePath(race, this.sex) ?? race.img ?? null;
+
       const actorData = {
         name: this.name || `Unnamed ${buildLabel} ${race.name}`,
         type: "npc",
+
+        // Default portrait + token texture: the sex-specific race image
+        ...(portrait ? {
+          img: portrait,
+          prototypeToken: { texture: { src: portrait } }
+        } : {}),
         system: {
           gender: this.sex,
           stats,

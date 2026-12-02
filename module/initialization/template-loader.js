@@ -4,23 +4,37 @@
  */
 
 import { formatPrice } from "../utils/price.js";
+import { raceSexImagePath } from "../utils/race-sex-image.js";
 
 export async function loadEQRMSSTemplates() {
     console.info("EQRMSS | Loading Handlebars templates");
 
     const defaultPortrait = "systems/eqrmss/assets/Icons/class/default.png";
-    const imageForSelection = (id, collection, fallback) => {
-        if (!id) return fallback;
-        const selected = (collection ?? []).find(entry =>
-            (entry?.id ?? entry?._id) === id
-        );
-        return selected?.img ?? selected?.system?.img ?? fallback;
-    };
 
     if (!Handlebars.helpers?.eqrmssRaceImage) {
-        Handlebars.registerHelper("eqrmssRaceImage", (id, races) =>
-            imageForSelection(id, races, defaultPortrait)
-        );
+        // Call shapes: (raceId, gender, races) shows the sex-specific
+        // portrait for the chosen sex; the legacy (raceId, races)
+        // shape — and any unrecognised sex — falls back to the race's
+        // own img (the paired image). Handlebars appends its options
+        // object as the final argument in both shapes, so the races
+        // array is detected by type, never by position alone.
+        Handlebars.registerHelper("eqrmssRaceImage", (id, genderOrRaces, racesArg) => {
+            let gender = null;
+            let races = genderOrRaces;
+            if (Array.isArray(racesArg)) {
+                gender = genderOrRaces;
+                races = racesArg;
+            }
+            if (!id) return defaultPortrait;
+            const selected = (races ?? []).find(entry =>
+                (entry?.id ?? entry?._id) === id
+            );
+            if (!selected) return defaultPortrait;
+            return raceSexImagePath(selected, gender)
+                ?? selected?.img
+                ?? selected?.system?.img
+                ?? defaultPortrait;
+        });
     }
 
     if (!Handlebars.helpers?.eqrmssClassImage) {

@@ -14,10 +14,12 @@
         <label>
             {{ localize "eqrmss.pc_sheet_role_traits.sex" }}
         </label>
-        <input type="text"
-               name="system.role_traits.sex"
-               value="{{system.role_traits.sex}}"
-               data-dtype="String"/>
+        <select name="system.role_traits.sex" data-dtype="String">
+            <option value="" {{#if (eq system.role_traits.sex "")}}selected{{/if}}>—</option>
+            <option value="Male" {{#if (or (eq system.role_traits.sex "Male") (eq system.role_traits.sex "male"))}}selected{{/if}}>Male</option>
+            <option value="Female" {{#if (or (eq system.role_traits.sex "Female") (eq system.role_traits.sex "female"))}}selected{{/if}}>Female</option>
+            <option value="Androgynous" {{#if (or (eq system.role_traits.sex "Androgynous") (eq system.role_traits.sex "androgynous") (eq system.role_traits.sex "Other") (eq system.role_traits.sex "other"))}}selected{{/if}}>Androgynous</option>
+        </select>
     </div>
 
     <div class="sheet-field">

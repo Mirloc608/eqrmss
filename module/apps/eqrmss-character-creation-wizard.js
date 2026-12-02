@@ -10,6 +10,7 @@ import { EQRMSSCharacterCreationRules, checkRaceClassCompatibility } from "./eqr
 import { getStatValueFromPoints, calculatePotentialStat } from "./eqrmss-character-creation-tables.js";
 import { rmssStatBonus, rmssDevelopmentPoints } from "../data/stats/rmss-stat-bonus.js";
 import { parsePriceToTp, formatPrice } from "../utils/price.js";
+import { normalizeSex } from "../utils/race-sex-image.js";
 import { rmssRankBonus } from "../data/skills/rmss-rank-bonus.js";
 import {
   WEAPON_CATEGORIES,
@@ -1248,7 +1249,11 @@ export class EQRMSSCharacterCreationWizard extends HandlebarsApplicationMixin(Ap
 
 function getPhysicalRange(race, gender) {
   if (!race || !gender) return null;
-  const key = String(gender).toLowerCase();
+  // Canonical sex: "male" | "female" | "androgynous" | null.
+  // normalizeSex also maps the legacy stored value "other" (and the
+  // capitalised forms the old wizard template stored) to androgynous.
+  const key = normalizeSex(gender);
+  if (!key) return null;
   const combineOtherRange = (ranges, isHeight) => {
     const male = parseRange(ranges?.male, isHeight);
     const female = parseRange(ranges?.female, isHeight);
@@ -1258,10 +1263,12 @@ function getPhysicalRange(race, gender) {
       max: male?.max ?? female.max
     };
   };
-  const height = key === "other"
+  // Androgynous spans the full male/female range (female min to male
+  // max); male and female use their own authored ranges unchanged.
+  const height = key === "androgynous"
     ? combineOtherRange(race.height, true)
     : parseRange(race.height?.[key], true);
-  const weight = key === "other"
+  const weight = key === "androgynous"
     ? combineOtherRange(race.weight, false)
     : parseRange(race.weight?.[key], false);
   if (!height && !weight) return null;

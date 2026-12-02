@@ -134,7 +134,7 @@ export class EQRMSSCharacterCreationRules {
     if (!selection.gender) {
 
       this.errors.gender =
-        "Gender is required.";
+        "Sex is required.";
     }
   }
 

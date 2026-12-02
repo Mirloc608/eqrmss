@@ -5,6 +5,7 @@
 
 import { extractRacialModifiers } from "../utils/actor/rmss-stats.js";
 import { parsePriceToTp } from "../utils/price.js";
+import { normalizeSex, raceSexImagePath } from "../utils/race-sex-image.js";
 import { rmssDevelopmentPoints } from "../data/stats/rmss-stat-bonus.js";
 import { rmssRankBonus } from "../data/skills/rmss-rank-bonus.js";
 import {
@@ -177,9 +178,28 @@ export class EQRMSSCharacterCreationWizardFinalizer {
     const professionName = cls.name;
     const realm = cls.system?.realm || cls.realm || "Standard";
 
+    // Default portrait: the sex-specific race portrait for the chosen
+    // sex (legacy "other" normalises to androgynous), falling back to
+    // the race's paired image when no sex-specific path resolves.
+    const portrait = raceSexImagePath(race, this.state.gender) ?? race.img ?? null;
+    // The sheet's Sex select stores the capitalised display form; the
+    // sheet context backfills role_traits.sex from system.gender
+    // verbatim, which for wizard values ("male", legacy "other", …)
+    // would not match the select — so set it here in matching form.
+    const sexKey = normalizeSex(this.state.gender);
+    const sexDisplay = sexKey
+      ? sexKey.charAt(0).toUpperCase() + sexKey.slice(1)
+      : "";
+
                 return {
       name: charName,
       type: "character",
+
+      // Default portrait + token texture: the sex-specific race image
+      ...(portrait ? {
+        img: portrait,
+        prototypeToken: { texture: { src: portrait } }
+      } : {}),
 
       // Ownership: the selected player owns the character (see #buildOwnership)
       ownership: this.#buildOwnership(),
@@ -189,6 +209,12 @@ export class EQRMSSCharacterCreationWizardFinalizer {
               // Displayed in the sheet header "Player" field
               playerName: game.users.get(this.#resolveOwnerId())?.name ?? "",
               gender: this.state.gender || null,
+
+              // Sheet Sex field, in the select's capitalised display
+              // form (see the sexDisplay note above)
+              role_traits: {
+                sex: sexDisplay
+              },
 
         // Canonical stat schema consumed by eqrmss_actor._ensureSystemData()
         // and the sheet context helper. Previously this lived under

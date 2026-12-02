@@ -45,7 +45,7 @@
       </p>
 
       <ul>
-        <li>Enter name and gender.</li>
+        <li>Enter name and sex.</li>
         <li>Select race and class.</li>
         <li>Choose origin city and deity.</li>
         <li>Assign RMSS stats.</li>
@@ -71,12 +71,12 @@
       </div>
 
       <div class="form-group">
-        <label>Gender</label>
+        <label>Sex</label>
         <select data-field="gender">
-          <option value="">Select Gender</option>
-          <option value="Male"   {{#if (eq wizard.selection.gender "Male")}}selected{{/if}}>Male</option>
-          <option value="Female" {{#if (eq wizard.selection.gender "Female")}}selected{{/if}}>Female</option>
-          <option value="Other"  {{#if (eq wizard.selection.gender "Other")}}selected{{/if}}>Other</option>
+          <option value="">Select Sex</option>
+          <option value="male"   {{#if (or (eq wizard.selection.gender "male") (eq wizard.selection.gender "Male"))}}selected{{/if}}>Male</option>
+          <option value="female" {{#if (or (eq wizard.selection.gender "female") (eq wizard.selection.gender "Female"))}}selected{{/if}}>Female</option>
+          <option value="androgynous"  {{#if (or (eq wizard.selection.gender "androgynous") (eq wizard.selection.gender "Androgynous") (eq wizard.selection.gender "other") (eq wizard.selection.gender "Other"))}}selected{{/if}}>Androgynous</option>
         </select>
       </div>
 
@@ -114,7 +114,7 @@
         <div class="eqrmss-cc-race-selection">
           <figure class="eqrmss-cc-race-preview">
             <img
-              src="{{eqrmssRaceImage wizard.selection.raceId races}}"
+              src="{{eqrmssRaceImage wizard.selection.raceId wizard.selection.gender races}}"
               alt="Selected race"
               class="eqrmss-cc-race-preview-image"
             />
@@ -317,7 +317,7 @@
         {{/if}}
       </fieldset>
       {{else}}
-      <p class="hint">Select a race and gender to set height and weight.</p>
+      <p class="hint">Select a race and sex to set height and weight.</p>
       {{/if}}
 
     </div>
