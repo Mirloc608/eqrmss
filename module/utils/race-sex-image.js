@@ -22,6 +22,33 @@
 export const RACE_SEXES = ["male", "female", "androgynous"];
 
 /**
+ * Stems (race key, hyphens as underscores) that actually ship
+ * sex-specific portraits in assets/races/: the 16 playable races
+ * plus the 80 sentient creature races. Any other race resolves to
+ * null here and callers fall back to the race record's own img.
+ * The npc-* bestiary variants of the playable races reuse the
+ * playable portraits (see raceSexImagePath).
+ */
+export const RACE_SEX_IMAGE_STEMS = new Set([
+  "alaran", "amygdalan", "aneuk", "barbarian", "bazu", "bellikos",
+  "bixie", "brownie", "bubonian_underling", "burynai", "centaur", "cliknar_soldier",
+  "cliknar_worker", "coldain", "dark_elf", "demon_vulture", "drachnid", "dragorn",
+  "drakkin", "drolvarg", "dwarf", "elddar", "erudite", "evil_eye",
+  "fairy", "froglok", "galorian", "genari", "giant", "gigyn",
+  "girplan", "gnoll", "gnome", "goblin", "grimling", "hadal",
+  "half_elf", "halfling", "high_elf", "hraquis", "human", "huvul",
+  "ikaav", "iksar", "ixt", "kerran", "kobold", "kyv",
+  "lightning_warrior", "lizard_man", "luggald", "luggalds", "mastruq", "mermaid",
+  "minotaur", "nightmare_gargoyle", "nightmare_goblin", "nightmare_wraith", "nihil", "nilborien",
+  "noc", "nymph", "ogre", "ogre_npc_male", "orc", "othmir",
+  "pixie", "pusling", "ra_tuk", "ratman", "recondite", "recuso",
+  "sand_elf", "sarnak", "satyr", "scrykin", "shissar", "siren",
+  "sphinx", "stormrider", "swinetor", "taelosian", "tegi", "telmira",
+  "thought_horror", "troll", "trusik", "ukun", "vah_shir", "valorian",
+  "wereorc", "werewolf", "wood_elf", "wretch", "wrulon", "yeti",
+]);
+
+/**
  * Normalise any stored or selected sex value to its canonical
  * lowercase form: "male" | "female" | "androgynous", or null when
  * the value is empty or unrecognised. Case-insensitive; the legacy
@@ -51,5 +78,11 @@ export function raceSexImagePath(race, sex) {
     .replace(/^eqrmss-/, "")
     .replace(/-/g, "_");
   if (!stem) return null;
-  return `systems/eqrmss/assets/races/${stem}-${normalized}.png`;
+  let resolved = stem;
+  if (resolved.startsWith("npc_")) {
+    const base = resolved.slice(4);
+    if (RACE_SEX_IMAGE_STEMS.has(base)) resolved = base;
+  }
+  if (!RACE_SEX_IMAGE_STEMS.has(resolved)) return null;
+  return `systems/eqrmss/assets/races/${resolved}-${normalized}.png`;
 }
