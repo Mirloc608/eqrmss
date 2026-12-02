@@ -37,8 +37,10 @@ import {
     consumeNextSwingBonus,
     computeWeaponOB,
     activeStun,
+    parseBleed,
     STUN_LABEL
 } from "./crit-conditions.js";
+import { resolveDiseaseTransmission } from "../diseases/transmission-hook.js";
 import { resolveTableAttack, effectOBFor } from "./table-resolver.js";
 import { isWorn } from "../utils/equipment/equipment-utils.js";
 import { getSpellModifiers } from "../spells/spell-buffs.js";
@@ -1118,6 +1120,7 @@ export async function rollWeaponAttack(actor, weaponItem, options = {}) {
     let critFired = false;
     let structuralKnockout = false; // ST table "foe knocked out" (4.15)
     const resolvedSeverities = []; // severities rolled (feeds 4.15.1)
+    const resolvedCritTexts = []; // adjudicated crit texts (feeds disease transmission: bleeding)
     let condNote = ""; // critical-condition notes (stun pool, bleed, death timer, next swing, must parry)
     let crit = parseCritCode(lookup.critCode);
     // Compound crit codes (Spell Law bolt tables: "EE,AI").
@@ -1165,6 +1168,7 @@ export async function rollWeaponAttack(actor, weaponItem, options = {}) {
         // Conditional branches ("If foe has shield... If not...") are
         // resolved against the target's worn gear before any parsing.
         const adjudicated = adjudicateCritText(critResult.text, targetActor);
+        resolvedCritTexts.push(adjudicated.text);
         critBonus += critBonusHits(adjudicated.text);
         // ---- Mana drain (2026-10-08): RMSS power-point loss (P) maps
         // to EQ mana drain (user ruling). Rolled Xd10-Y, floored at 0;
@@ -1224,6 +1228,7 @@ export async function rollWeaponAttack(actor, weaponItem, options = {}) {
         const bonusNote = rollBonus > 0 ? ` (d100 ${rawRoll} + ${rollBonus} crit bonus)` : ``;
         const stRes = lookupStructuralCrit(tables.crits, severity, cr);
         if (stRes.error) return `<strong>Strategic ${esc(severity)}</strong> — ${esc(stRes.error)} (GM adjudicates)`;
+        resolvedCritTexts.push(stRes.text);
         critFired = true;
         if (subduing) subduePoints += subdueCritPoints(severity);
         condNote += await applyCritConditions(targetActor, actor, stRes.text);
@@ -1243,6 +1248,7 @@ export async function rollWeaponAttack(actor, weaponItem, options = {}) {
                         const extraRes = lookupStructuralCrit(tables.crits, severity, extraRoll);
                         if (!extraRes.error) {
                             line += `<br><strong>SR Zero!</strong> ${esc(applied.name)} destroyed — extra Strategic ${esc(severity)} → d100 ${extraRoll} (with +20) on the ${esc(extraRes.table)}: ${esc(extraRes.text)}`;
+                            resolvedCritTexts.push(extraRes.text);
                             condNote += await applyCritConditions(targetActor, actor, extraRes.text);
                             // Extra structural points from the bonus crit also apply
                             const extraPts = structuralPointsOf(extraRes.text);
@@ -1563,6 +1569,44 @@ export async function rollWeaponAttack(actor, weaponItem, options = {}) {
         console.warn("EQRMSS | XP tracking failed", e);
     }
 
+    // ---- Disease transmission (Stage 2, 2026-12-02) ----
+    // The latest point in resolution: crit result, target
+    // token, hit location, and applied damage are all known.
+    // The decision (carrier? natural melee? bypass? vector?)
+    // is pure logic in module/diseases/transmission.js; the
+    // hook rolls the canonical Disease RR and records the
+    // victim state. Silent ("") for non-transmitting attacks.
+    let diseaseNote = "";
+    try {
+        const critTypes = [];
+        if (critCompound) {
+            for (const p of critCompound) if (p?.type) critTypes.push(p.type);
+        } else if (crit && !crit.unparseable) {
+            if (crit.severity === "F" && Array.isArray(lookup.fSeverityRule)) {
+                for (const r of lookup.fSeverityRule) if (r?.type) critTypes.push(r.type);
+            }
+            const t = crit.type ?? lookup.impliedCritType ?? null;
+            if (t) critTypes.push(t);
+        }
+        diseaseNote = await resolveDiseaseTransmission({
+            attacker: actor,
+            weaponItem,
+            targetActor,
+            targetName,
+            weaponType,
+            missileAttack,
+            tableName,
+            critFired,
+            critTypes,
+            causesBleeding: resolvedCritTexts.some(t => parseBleed(t) > 0),
+            concussionHits: totalDamage,
+            hitLocationKey: hitLocation?.key ?? null,
+            targetArmorType: at
+        });
+    } catch (e) {
+        console.warn("EQRMSS | disease transmission failed", e);
+    }
+
     await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor }),
         content: combatCard("Combat", `
@@ -1571,7 +1615,7 @@ export async function rollWeaponAttack(actor, weaponItem, options = {}) {
             ${hitLocation ? `<p><strong>Hit location:</strong> ${esc(hitLocation.name)}${structuralMode === "random" ? " (rolled before the strike)" : ""}</p>` : ""}
             <p><strong>${esc(lookup.table)}</strong> vs AT ${at}: <strong>${totalDamage} hits</strong> (${dmgParts.map(esc).join(", ")})</p>
             <p>${critLine}</p>
-            ${appliedNote}${subdueNote}${condNote}${critCapNote}${procNote}${ammoNote}`)
+            ${appliedNote}${subdueNote}${condNote}${critCapNote}${procNote}${ammoNote}${diseaseNote}`)
     });
 
     // Pet acts after owner (2026-10-08): if the attacker has a pet
