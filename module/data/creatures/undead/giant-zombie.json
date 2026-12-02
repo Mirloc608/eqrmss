@@ -1,69 +1,64 @@
 {
-  "id": "undead-knight",
-  "key": "undead-knight",
-  "name": "Undead Knight",
+  "id": "giant-zombie",
+  "key": "giant-zombie",
+  "name": "Giant Zombie",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_knight.png",
-  "description": "A knight raised in undeath, honor replaced by obedience.",
-  "lore": "Undead knights lead dead legions, their tactics intact, their mercy gone.",
+  "img": "systems/eqrmss/assets/races/giant_zombie.png",
+  "description": "A towering humanoid of immense strength and small patience.",
+  "lore": "Giants hold the high places of Norrath; hill, forest, and frost giants all demand tribute.",
   "observedLevels": {
-    "lo": 63,
-    "hi": 74
+    "lo": 38,
+    "hi": 77
   },
   "observedZones": [
-    "arcstone",
-    "devastation",
-    "nightmareb",
-    "ponightmare",
-    "potimeb",
-    "povalor",
-    "rage"
+    "frostcrypt",
+    "moors"
   ],
   "peqVariants": [
     [
-      297,
+      523,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 23,
+    "sampleRows": 28,
     "level": [
-      60,
-      80
+      38,
+      78
     ],
     "hp": [
-      4599,
-      300000
+      1824,
+      6864
     ],
     "damage": [
-      92,
-      2004
+      null,
+      4
     ],
     "ac": [
-      180,
-      376
+      208,
+      372
     ],
     "resists": {
-      "MR": 42,
-      "CR": 41,
-      "DR": 83,
-      "FR": 41,
-      "PR": 83,
-      "CO": 71
+      "MR": 0,
+      "CR": 0,
+      "DR": 0,
+      "FR": 0,
+      "PR": 0,
+      "CO": 0
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
       1.25,
-      1.5
+      1.25
     ]
   },
   "size": {
-    "lo": 7.0,
-    "hi": 20.0,
+    "lo": 20.0,
+    "hi": 22.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

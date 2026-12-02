@@ -1,63 +1,75 @@
 {
-  "id": "undead-gargoyle",
-  "key": "undead-gargoyle",
-  "name": "Undead Gargoyle",
+  "id": "decaying-rat",
+  "key": "decaying-rat",
+  "name": "Decaying Rat",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_gargoyle.png",
-  "description": "A stone-winged horror that perches motionless, then strikes.",
-  "lore": "Gargoyles adorn evil temples, indistinguishable from carvings until they move.",
+  "img": "systems/eqrmss/assets/races/decaying_rat.png",
+  "description": "A filthy ubiquitous rodent, bold in numbers, cowardly alone.",
+  "lore": "Rats infest every city and dungeon in Norrath; where civilization goes, they follow.",
   "observedLevels": {
-    "lo": 75,
-    "hi": 75
+    "lo": 4,
+    "hi": 99
   },
   "observedZones": [
-    "solteris"
+    "chapterhouse",
+    "direwind",
+    "dranik",
+    "dranikcatacombsa",
+    "dranikcatacombsb",
+    "dranikcatacombsc",
+    "hateplaneb",
+    "paineel",
+    "westkorlach"
   ],
   "peqVariants": [
     [
-      464,
+      415,
+      3
+    ],
+    [
+      36,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 3,
+    "sampleRows": 49,
     "level": [
-      75,
-      75
+      4,
+      99
     ],
     "hp": [
-      6375,
-      6375
+      56,
+      100000
     ],
     "damage": [
-      null,
-      4
+      1,
+      1177
     ],
     "ac": [
-      364,
-      364
+      16,
+      486
     ],
     "resists": {
-      "MR": 0,
-      "CR": 0,
-      "DR": 0,
-      "FR": 0,
-      "PR": 0,
-      "CO": 0
+      "MR": 60,
+      "CR": 59,
+      "DR": 59,
+      "FR": 59,
+      "PR": 59,
+      "CO": 15
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
-      1.25,
-      1.25
+      1.0,
+      2.0
     ]
   },
   "size": {
-    "lo": 10.0,
-    "hi": 10.0,
+    "lo": 6.0,
+    "hi": 40.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

@@ -1,67 +1,65 @@
 {
-  "id": "undead-drake",
-  "key": "undead-drake",
-  "name": "Undead Drake",
+  "id": "shissar-ghost",
+  "key": "shissar-ghost",
+  "name": "Shissar Ghost",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_drake.png",
-  "description": "A lesser dragon-kin, winged and scaled but lacking the age and cunning of true dragons.",
-  "lore": "Drakes serve greater wyrms or lair alone in high peaks, fiercely guarding their hoards.",
+  "img": "systems/eqrmss/assets/races/shissar_ghost.png",
+  "description": "A serpent-folk of ancient power, scaled and sorcerous.",
+  "lore": "The shissar built an empire in Kunark's past; their ruins still kill.",
   "observedLevels": {
-    "lo": 65,
-    "hi": 75
+    "lo": 73,
+    "hi": 80
   },
   "observedZones": [
-    "direwind",
-    "moors",
-    "shadowspine",
-    "sunderock",
-    "thenest"
+    "kattacastrum",
+    "silyssar",
+    "zhisza"
   ],
   "peqVariants": [
     [
-      430,
+      563,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 51,
+    "sampleRows": 12,
     "level": [
-      35,
-      75
+      73,
+      80
     ],
     "hp": [
-      1575,
-      500000
+      6059,
+      7200
     ],
     "damage": [
-      222,
-      2000
+      null,
+      4
     ],
     "ac": [
-      196,
-      600
+      356,
+      384
     ],
     "resists": {
-      "MR": 24,
-      "CR": 28,
-      "DR": 24,
-      "FR": 28,
-      "PR": 24,
-      "CO": 29
+      "MR": 0,
+      "CR": 0,
+      "DR": 0,
+      "FR": 0,
+      "PR": 0,
+      "CO": 0
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
       1.25,
-      1.75
+      1.25
     ]
   },
   "size": {
-    "lo": 20.0,
-    "hi": 250.0,
+    "lo": 7.0,
+    "hi": 8.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

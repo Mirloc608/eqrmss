@@ -1,63 +1,69 @@
 {
-  "id": "giant-shade",
-  "key": "giant-shade",
-  "name": "Giant Shade",
+  "id": "ghostly-knight",
+  "key": "ghostly-knight",
+  "name": "Ghostly Knight",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/giant_shade.png",
-  "description": "The shadow of a dead giant, vast and cold.",
-  "lore": "Giant shades loom in ancient battlefields, too large to ignore, too dead to reason with.",
+  "img": "systems/eqrmss/assets/races/ghostly_knight.png",
+  "description": "A knight raised in undeath, honor replaced by obedience.",
+  "lore": "Undead knights lead dead legions, their tactics intact, their mercy gone.",
   "observedLevels": {
-    "lo": 75,
-    "hi": 78
+    "lo": 63,
+    "hi": 74
   },
   "observedZones": [
-    "frostcrypt"
+    "arcstone",
+    "devastation",
+    "nightmareb",
+    "ponightmare",
+    "potimeb",
+    "povalor",
+    "rage"
   ],
   "peqVariants": [
     [
-      526,
+      297,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 41,
+    "sampleRows": 23,
     "level": [
-      75,
-      79
+      60,
+      80
     ],
     "hp": [
-      6375,
-      7031
+      4599,
+      300000
     ],
     "damage": [
-      null,
-      4
+      92,
+      2004
     ],
     "ac": [
-      360,
+      180,
       376
     ],
     "resists": {
-      "MR": 0,
-      "CR": 0,
-      "DR": 0,
-      "FR": 0,
-      "PR": 0,
-      "CO": 0
+      "MR": 42,
+      "CR": 41,
+      "DR": 83,
+      "FR": 41,
+      "PR": 83,
+      "CO": 71
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
       1.25,
-      1.25
+      1.5
     ]
   },
   "size": {
-    "lo": 22.0,
-    "hi": 22.0,
+    "lo": 7.0,
+    "hi": 20.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

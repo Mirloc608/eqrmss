@@ -1,64 +1,73 @@
 {
-  "id": "undead-chokidai",
-  "key": "undead-chokidai",
-  "name": "Undead Chokidai",
+  "id": "nihil-ghost",
+  "key": "nihil-ghost",
+  "name": "Nihil Ghost",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_chokidai.png",
-  "description": "A chokidai raised in undeath, its war-training intact.",
-  "lore": "Undead chokidai still hunt in packs, silent as snowfall.",
+  "img": "systems/eqrmss/assets/races/nihil_ghost.png",
+  "description": "A void-touched humanoid, empty-eyed and silent.",
+  "lore": "Nihil are holes in the world where people used to be.",
   "observedLevels": {
-    "lo": 51,
-    "hi": 60
+    "lo": 48,
+    "hi": 70
   },
   "observedZones": [
-    "chardokb",
-    "veksar"
+    "abysmal",
+    "ikkinz",
+    "kodtaz",
+    "natimbi",
+    "sncrematory",
+    "snlair",
+    "snplant",
+    "snpool",
+    "txevu",
+    "uqua",
+    "vxed"
   ],
   "peqVariants": [
     [
-      357,
+      385,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 19,
+    "sampleRows": 229,
     "level": [
-      51,
-      60
+      48,
+      80
     ],
     "hp": [
-      9750,
-      22000
+      4590,
+      2054874
     ],
     "damage": [
-      43,
-      284
+      6,
+      5004
     ],
     "ac": [
-      222,
-      270
+      229,
+      604
     ],
     "resists": {
-      "MR": 28,
-      "CR": 27,
-      "DR": 27,
-      "FR": 27,
-      "PR": 27,
-      "CO": 43
+      "MR": 65,
+      "CR": 64,
+      "DR": 62,
+      "FR": 64,
+      "PR": 62,
+      "CO": 76
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
-      1.25,
-      1.25
+      0.3,
+      1.75
     ]
   },
   "size": {
-    "lo": 6.0,
-    "hi": 12.0,
+    "lo": 5.0,
+    "hi": 14.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

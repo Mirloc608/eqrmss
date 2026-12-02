@@ -1,53 +1,51 @@
 {
-  "id": "undead-dragon",
-  "key": "undead-dragon",
-  "name": "Undead Dragon",
+  "id": "nightmare-ghost",
+  "key": "nightmare-ghost",
+  "name": "Nightmare Ghost",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_dragon.png",
-  "description": "An ancient wyrm of immense power, scaled and winged, with breath that unmakes armies.",
-  "lore": "True dragons are the eldest powers of Norrath \u2014 Nagafen, Vox, and their kin shape the fate of continents.",
+  "img": "systems/eqrmss/assets/races/nightmare_ghost.png",
+  "description": "A demonic black horse with flaming hooves, mane, and eyes burning with hate.",
+  "lore": "Nightmares serve evil riders and haunt the dreams of the living; their passing scorches the earth.",
   "observedLevels": {
-    "lo": 49,
-    "hi": 60
+    "lo": 46,
+    "hi": 67
   },
   "observedZones": [
-    "hateplane",
-    "hateplaneb",
-    "necropolis"
+    "pofire"
   ],
   "peqVariants": [
     [
-      122,
+      287,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 23,
+    "sampleRows": 7,
     "level": [
-      49,
-      75
+      46,
+      68
     ],
     "hp": [
-      6697,
-      610000
+      7500,
+      62489
     ],
     "damage": [
-      9,
-      1326
+      37,
+      887
     ],
     "ac": [
-      234,
-      650
+      166,
+      188
     ],
     "resists": {
-      "MR": 131,
-      "CR": 101,
-      "DR": 102,
-      "FR": 97,
-      "PR": 91,
-      "CO": 52
+      "MR": 41,
+      "CR": 41,
+      "DR": 41,
+      "FR": 10000,
+      "PR": 41,
+      "CO": 64
     }
   },
   "racialTalents": [],
@@ -58,8 +56,8 @@
     ]
   },
   "size": {
-    "lo": 2.0,
-    "hi": 8.0,
+    "lo": 6.0,
+    "hi": 12.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

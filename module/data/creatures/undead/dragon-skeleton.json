@@ -1,73 +1,65 @@
 {
-  "id": "undead-nihil",
-  "key": "undead-nihil",
-  "name": "Undead Nihil",
+  "id": "dragon-skeleton",
+  "key": "dragon-skeleton",
+  "name": "Dragon Skeleton",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_nihil.png",
-  "description": "A void-touched humanoid, empty-eyed and silent.",
-  "lore": "Nihil are holes in the world where people used to be.",
+  "img": "systems/eqrmss/assets/races/dragon_skeleton.png",
+  "description": "An ancient wyrm of immense power, scaled and winged, with breath that unmakes armies.",
+  "lore": "True dragons are the eldest powers of Norrath \u2014 Nagafen, Vox, and their kin shape the fate of continents.",
   "observedLevels": {
-    "lo": 48,
-    "hi": 70
+    "lo": 49,
+    "hi": 60
   },
   "observedZones": [
-    "abysmal",
-    "ikkinz",
-    "kodtaz",
-    "natimbi",
-    "sncrematory",
-    "snlair",
-    "snplant",
-    "snpool",
-    "txevu",
-    "uqua",
-    "vxed"
+    "hateplane",
+    "hateplaneb",
+    "necropolis"
   ],
   "peqVariants": [
     [
-      385,
+      122,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 229,
+    "sampleRows": 23,
     "level": [
-      48,
-      80
+      49,
+      75
     ],
     "hp": [
-      4590,
-      2054874
+      6697,
+      610000
     ],
     "damage": [
-      6,
-      5004
+      9,
+      1326
     ],
     "ac": [
-      229,
-      604
+      234,
+      650
     ],
     "resists": {
-      "MR": 65,
-      "CR": 64,
-      "DR": 62,
-      "FR": 64,
-      "PR": 62,
-      "CO": 76
+      "MR": 131,
+      "CR": 101,
+      "DR": 102,
+      "FR": 97,
+      "PR": 91,
+      "CO": 52
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
-      0.3,
-      1.75
+      1.25,
+      1.25
     ]
   },
   "size": {
-    "lo": 5.0,
-    "hi": 14.0,
+    "lo": 2.0,
+    "hi": 8.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

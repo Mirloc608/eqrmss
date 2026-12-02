@@ -1,60 +1,65 @@
 {
-  "id": "undead-scarecrow",
-  "key": "undead-scarecrow",
-  "name": "Undead Scarecrow",
+  "id": "human-zombie",
+  "key": "human-zombie",
+  "name": "Human Zombie",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_scarecrow.png",
-  "description": "A straw-stuffed field guardian, sometimes given a darker purpose.",
-  "lore": "Scarecrows frighten crows; the enchanted ones frighten everyone.",
+  "img": "systems/eqrmss/assets/races/human_zombie.png",
+  "description": "The adaptable, ambitious folk of Qeynos and Freeport.",
+  "lore": "Humans are everywhere, building, warring, and thriving on every continent.",
   "observedLevels": {
-    "lo": 12,
-    "hi": 97
+    "lo": 59,
+    "hi": 96
   },
   "observedZones": [
-    "eastwastesshard",
-    "fearplane",
-    "qey2hh1",
-    "rivervale",
-    "thuledream",
-    "unrest"
+    "hillsofshade",
+    "katta",
+    "nightmareb",
+    "ponightmare",
+    "potimeb",
+    "povalor",
+    "sepulcher"
   ],
   "peqVariants": [
     [
-      82,
+      1,
       3
     ],
     [
-      575,
+      324,
+      3
+    ],
+    [
+      566,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 26,
+    "sampleRows": 98,
     "level": [
-      10,
-      97
+      64,
+      96
     ],
     "hp": [
-      180,
-      9999999
+      7031,
+      430000
     ],
     "damage": [
-      1,
-      10004
+      195,
+      575
     ],
     "ac": [
-      34,
-      504
+      384,
+      600
     ],
     "resists": {
-      "MR": 75,
-      "CR": 67,
-      "DR": 67,
-      "FR": 66,
-      "PR": 67,
-      "CO": 76
+      "MR": 1,
+      "CR": 1,
+      "DR": 3,
+      "FR": 5,
+      "PR": 3,
+      "CO": 1
     }
   },
   "racialTalents": [],
@@ -65,8 +70,8 @@
     ]
   },
   "size": {
-    "lo": 1.0,
-    "hi": 15.0,
+    "lo": 6.0,
+    "hi": 7.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

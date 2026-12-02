@@ -1,64 +1,78 @@
 {
-  "id": "undead-giant",
-  "key": "undead-giant",
-  "name": "Undead Giant",
+  "id": "iksar-ghost",
+  "key": "iksar-ghost",
+  "name": "Iksar Ghost",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_giant.png",
-  "description": "A towering humanoid of immense strength and small patience.",
-  "lore": "Giants hold the high places of Norrath; hill, forest, and frost giants all demand tribute.",
+  "img": "systems/eqrmss/assets/races/iksar_ghost.png",
+  "description": "The spirit of a dead iksar, disciplined even in death.",
+  "lore": "Iksar spirits guard tombs and temples, bound by oaths death couldn't break.",
   "observedLevels": {
-    "lo": 38,
-    "hi": 77
+    "lo": 1,
+    "hi": 80
   },
   "observedZones": [
-    "frostcrypt",
-    "moors"
+    "charasis",
+    "chardokb",
+    "citymist",
+    "emeraldjungle",
+    "kaesora",
+    "karnor",
+    "oldfieldofbone",
+    "overthere",
+    "pojustice",
+    "sebilis",
+    "trakanon",
+    "veksar"
   ],
   "peqVariants": [
     [
-      523,
+      147,
+      3
+    ],
+    [
+      605,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 28,
+    "sampleRows": 144,
     "level": [
-      38,
-      78
+      1,
+      69
     ],
     "hp": [
-      1824,
-      6864
+      1,
+      320000
     ],
     "damage": [
-      null,
-      4
+      1,
+      830
     ],
     "ac": [
-      208,
-      372
+      12,
+      291
     ],
     "resists": {
-      "MR": 0,
-      "CR": 0,
-      "DR": 0,
-      "FR": 0,
-      "PR": 0,
-      "CO": 0
+      "MR": 33,
+      "CR": 33,
+      "DR": 32,
+      "FR": 31,
+      "PR": 32,
+      "CO": 28
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
       1.25,
-      1.25
+      1.75
     ]
   },
   "size": {
-    "lo": 20.0,
-    "hi": 22.0,
+    "lo": 3.0,
+    "hi": 10.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

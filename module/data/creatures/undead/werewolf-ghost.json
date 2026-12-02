@@ -1,51 +1,52 @@
 {
-  "id": "undead-nightmare",
-  "key": "undead-nightmare",
-  "name": "Undead Nightmare",
+  "id": "werewolf-ghost",
+  "key": "werewolf-ghost",
+  "name": "Werewolf Ghost",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_nightmare.png",
-  "description": "A demonic black horse with flaming hooves, mane, and eyes burning with hate.",
-  "lore": "Nightmares serve evil riders and haunt the dreams of the living; their passing scorches the earth.",
+  "img": "systems/eqrmss/assets/races/werewolf_ghost.png",
+  "description": "A man-wolf hybrid of rending claws and moon-madness, stronger than either form.",
+  "lore": "Werewolves hunt by moonlight; silver and wolfsbane are the only sure defenses.",
   "observedLevels": {
-    "lo": 46,
-    "hi": 67
+    "lo": 72,
+    "hi": 76
   },
   "observedZones": [
-    "pofire"
+    "shadowspine",
+    "solteris"
   ],
   "peqVariants": [
     [
-      287,
+      454,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 7,
+    "sampleRows": 6,
     "level": [
-      46,
-      68
+      72,
+      76
     ],
     "hp": [
-      7500,
-      62489
+      5904,
+      6536
     ],
     "damage": [
-      37,
-      887
+      null,
+      4
     ],
     "ac": [
-      166,
-      188
+      340,
+      368
     ],
     "resists": {
-      "MR": 41,
-      "CR": 41,
-      "DR": 41,
-      "FR": 10000,
-      "PR": 41,
-      "CO": 64
+      "MR": 0,
+      "CR": 0,
+      "DR": 0,
+      "FR": 0,
+      "PR": 0,
+      "CO": 0
     }
   },
   "racialTalents": [],
@@ -57,7 +58,7 @@
   },
   "size": {
     "lo": 6.0,
-    "hi": 12.0,
+    "hi": 10.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",

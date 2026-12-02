@@ -1,69 +1,64 @@
 {
-  "id": "undead-froglok",
-  "key": "undead-froglok",
-  "name": "Undead Froglok",
+  "id": "decaying-chokidai",
+  "key": "decaying-chokidai",
+  "name": "Decaying Chokidai",
   "type": "race",
   "creatureType": "undead",
-  "img": "systems/eqrmss/assets/races/undead_froglok.png",
-  "description": "A froglok raised in undeath, its amphibian form gone gray and hateful.",
-  "lore": "The dead of Guk do not rest; they guard their sunken city still.",
+  "img": "systems/eqrmss/assets/races/decaying_chokidai.png",
+  "description": "A chokidai raised in undeath, its war-training intact.",
+  "lore": "Undead chokidai still hunt in packs, silent as snowfall.",
   "observedLevels": {
-    "lo": 3,
-    "hi": 100
+    "lo": 51,
+    "hi": 60
   },
   "observedZones": [
-    "crystalshard",
-    "guka",
-    "gukc",
-    "guke",
-    "gukf",
-    "gukh",
-    "thuledream"
+    "chardokb",
+    "veksar"
   ],
   "peqVariants": [
     [
-      350,
+      357,
       3
     ]
   ],
   "stats": {
     "_note": "Observed EQ values from PEQ dump 2026-09-26; NOT RMSS stats",
-    "sampleRows": 222,
+    "sampleRows": 19,
     "level": [
-      3,
-      100
+      51,
+      60
     ],
     "hp": [
-      90,
-      900000
+      9750,
+      22000
     ],
     "damage": [
-      2,
-      6350
+      43,
+      284
     ],
     "ac": [
-      37,
-      600
+      222,
+      270
     ],
     "resists": {
-      "MR": 40,
-      "CR": 40,
-      "DR": 40,
-      "FR": 40,
-      "PR": 40,
-      "CO": 47
+      "MR": 28,
+      "CR": 27,
+      "DR": 27,
+      "FR": 27,
+      "PR": 27,
+      "CO": 43
     }
   },
   "racialTalents": [],
   "movement": {
     "runspeed": [
       1.25,
-      1.5
+      1.25
     ]
   },
   "size": {
-    "lo": 5.0,
-    "hi": 10.0,
+    "lo": 6.0,
+    "hi": 12.0,
     "_note": "EQ model scale multiplier"
   },
   "height": "PLACEHOLDER",
