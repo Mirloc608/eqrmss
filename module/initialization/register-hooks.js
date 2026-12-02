@@ -93,6 +93,13 @@ export function registerEQRMSSHooks() {
     import("../spells/summon.js")
       .then(m => m.expireSummonedItems(worldTime))
       .catch(e => console.error("EQRMSS | summoned item expiry failed", e));
+    // Disease progression (Stage 3, 2026-12-02): onset and
+    // interval Disease RRs fire automatically on world-time
+    // advance (David's ruling, 2026-12-02 17:54). GM-only,
+    // same guard as the expiry above.
+    import("../diseases/progression-hook.js")
+      .then(m => m.processDiseaseProgression(worldTime))
+      .catch(e => console.error("EQRMSS | disease progression failed", e));
   });
 
   // Displaced-spell landing (Table 15.7): the failure card's

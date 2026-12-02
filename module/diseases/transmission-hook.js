@@ -44,6 +44,35 @@ function catalogOnce() {
     return _catalogPromise;
 }
 
+/** Shared with Stage 3 (progression-hook.js): the memoized
+ *  catalog promise. */
+export function diseaseCatalog() {
+    return catalogOnce();
+}
+
+/**
+ * Shared with Stage 3: the victim's assembled disease
+ * resistance for one disease — the system's unified sum
+ * (elementResistFor "disease" + the sheet's Poison/Disease
+ * RR block) PLUS the catalog's per-disease resistModifiers.
+ * Stage 2's transmission RR and Stage 3's progression RR
+ * assemble resistance through this one function so the two
+ * can never drift into parallel formulas.
+ */
+export function diseaseResistFor(targetActor, record) {
+    const perDisease = perDiseaseResistBonus(
+        record,
+        targetActor?.getFlag?.("eqrmss", "raceId") ?? "",
+        targetActor?.system?.fixed_info?.race ?? ""
+    );
+    return {
+        total: elementResistFor(targetActor, "disease")
+            + legacyPoisonDiseaseResist(targetActor)
+            + perDisease,
+        perDisease
+    };
+}
+
 /** The sheet's Poison/Disease resistance-roll block
  *  (system.resistance_rolls.poison_disease: value + race_mod
  *  = total). Replicated exactly from signature-abilities.js
@@ -136,14 +165,7 @@ export async function resolveDiseaseTransmission(ctx = {}) {
     const victimLevel = Number(targetActor.system?.attributes?.level?.value) || 1;
     const need = rrTargetNumber(diseaseLevel, victimLevel);
     const rr = await rrOpenEnded();
-    const perDisease = perDiseaseResistBonus(
-        record,
-        targetActor.getFlag?.("eqrmss", "raceId") ?? "",
-        targetActor.system?.fixed_info?.race ?? ""
-    );
-    const resist = elementResistFor(targetActor, "disease")
-        + legacyPoisonDiseaseResist(targetActor)
-        + perDisease;
+    const { total: resist, perDisease } = diseaseResistFor(targetActor, record);
     const rrTotal = rr.total + resist;
     const margin = need - rrTotal; // > 0: the victim fell short by this much
     const diseaseName = record.name ?? decision.diseaseKey;

@@ -14,6 +14,7 @@ import { dedupHighestRank } from "../../../item-effects/worn-engine.js";
 import { getFactionLevel, getFactionDisplayName } from "../../../utils/faction/faction.js";
 import { ensureBandolier, buildBandolierContext } from "../../../combat/bandolier.js";
 import { canUseTradeskill } from "../../../tradeskills/tradeskill-engine.js";
+import { diseaseDisplayRow } from "../../../diseases/progression.js";
 
 const STAT_LABELS = {
     ST: "Strength",
@@ -452,6 +453,23 @@ export class EQRMSSActorContextHelper {
         }
         context.buffs = buffs;
         context.debuffs = debuffs;
+
+        // Diseases (Stage 3, 2026-12-02): victim states live on
+        // the BASE actor (Stage 2 writes there; progression and
+        // treatments read/write there), while this sheet may be
+        // showing a token actor — resolve the base, matching
+        // the buff-remove handler's spellEffects pattern. Rows
+        // are display-only projections (progression.js); the
+        // tier's effect text rides on the state itself, so no
+        // catalog load is needed at render time.
+        const diseaseBase = this.actor?.isToken
+            ? (globalThis.game?.actors?.get(this.actor?.token?.actorId) ?? this.actor)
+            : this.actor;
+        const rawDiseases = diseaseBase?.system?.status?.diseases;
+        const worldNow = Number(globalThis.game?.time?.worldTime) || 0;
+        context.diseases = Array.isArray(rawDiseases)
+            ? rawDiseases.filter(d => d && typeof d === "object").map(d => diseaseDisplayRow(d, worldNow))
+            : [];
 
         // Class-based tab visibility: bards get Songs (not Spells);
         // pure melee (warrior, rogue, monk, berserker) get neither.

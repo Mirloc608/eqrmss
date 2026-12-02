@@ -34,6 +34,42 @@ if (typeof Handlebars !== "undefined") {
 
 const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * Undisease caster-level prompt (Stage 3 disease treatment).
+ * Follows the cauterize prompt pattern: DialogV2.input with a
+ * JSON-string return; null when the GM cancels or no dialog
+ * API is available.
+ */
+async function promptUndiseaseLevel() {
+    const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+    const promptFn = DialogV2?.input ?? DialogV2?.prompt;
+    if (!promptFn) return null;
+    try {
+        const result = await promptFn.call(DialogV2, {
+            window: { title: "Undisease" },
+            content: `
+                <div class="form-group">
+                    <label>Caster level</label>
+                    <input type="number" name="casterLevel" value="5" min="1" step="1">
+                </div>
+                <p class="hint">Undisease rolls the Disease RR (caster level vs disease level); on a success it strips counters = caster level x 3 + margin tier. Level 16+ strips all counters.</p>`,
+            ok: {
+                label: "Cast Undisease",
+                callback: (event, button, dialog) => {
+                    const form = dialog?.element ?? button?.form;
+                    const input = form?.querySelector?.('input[name="casterLevel"]');
+                    return JSON.stringify({ casterLevel: Math.max(1, Math.floor(Number(input?.value) || 1)) });
+                }
+            }
+        });
+        if (result == null) return null;
+        return JSON.parse(result).casterLevel ?? null;
+    } catch (e) {
+        console.warn("EQRMSS | Undisease prompt failed", e);
+        return null;
+    }
+}
+
 // ============================================================
 // ACTOR SHEET
 // ============================================================
@@ -224,6 +260,50 @@ export default class EQRMSSActorSheet extends HandlebarsApplicationMixin(Documen
                 }
                 await baseActor.update({ "system.status.spellEffects": kept });
             }
+        }));
+
+        // ------------------------------------------------------------
+        // DISEASES (Status tab, Stage 3, 2026-12-02)
+        // ------------------------------------------------------------
+        // GM treatment surface for the disease rows: standing
+        // care select, Cure Disease grades, Undisease. Disease
+        // states live on the base actor (Stage 2 pattern), so
+        // resolve it the same way the buff-remove handler does.
+        const diseaseBaseActor = () => this.actor?.isToken
+            ? (globalThis.game?.actors?.get(this.actor?.token?.actorId) ?? this.actor)
+            : this.actor;
+
+        html.querySelectorAll(".disease-care-select").forEach(el => el.addEventListener("change", async ev => {
+            ev.preventDefault();
+            if (!game.user?.isGM) return;
+            try {
+                const { setDiseaseCare } = await import("../../diseases/progression-hook.js");
+                await setDiseaseCare(diseaseBaseActor(), el.dataset.diseaseKey, el.value);
+            } catch (e) { console.error("EQRMSS | disease care set failed", e); }
+        }));
+
+        html.querySelectorAll(".disease-treat-grade").forEach(el => el.addEventListener("click", async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!game.user?.isGM) return;
+            try {
+                const { applyDiseaseTreatment } = await import("../../diseases/progression-hook.js");
+                const note = await applyDiseaseTreatment(diseaseBaseActor(), el.dataset.diseaseKey, { kind: "grade", grade: el.dataset.grade });
+                if (note) ui.notifications?.info(note);
+            } catch (e) { console.error("EQRMSS | disease treatment failed", e); }
+        }));
+
+        html.querySelectorAll(".disease-treat-undisease").forEach(el => el.addEventListener("click", async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!game.user?.isGM) return;
+            const casterLevel = await promptUndiseaseLevel();
+            if (casterLevel == null) return;
+            try {
+                const { applyDiseaseTreatment } = await import("../../diseases/progression-hook.js");
+                const note = await applyDiseaseTreatment(diseaseBaseActor(), el.dataset.diseaseKey, { kind: "undisease", casterLevel });
+                if (note) ui.notifications?.info(note);
+            } catch (e) { console.error("EQRMSS | Undisease failed", e); }
         }));
     }
 
