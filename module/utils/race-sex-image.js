@@ -39,7 +39,7 @@ export const RACE_SEX_IMAGE_STEMS = new Set([
   "half_elf", "halfling", "high_elf", "hraquis", "human", "huvul",
   "ikaav", "iksar", "ixt", "kerran", "kobold", "kyv",
   "lightning_warrior", "lizard_man", "luggald", "luggalds", "mastruq", "mermaid",
-  "minotaur", "nightmare_gargoyle", "nightmare_goblin", "nightmare_wraith", "nihil", "nilborien",
+  "minotaur", "nightmare_gargoyle", "nightmare_goblin", "nihil", "nilborien",
   "noc", "nymph", "ogre", "ogre_npc_male", "orc", "othmir",
   "pixie", "pusling", "ra_tuk", "ratman", "recondite", "recuso",
   "sand_elf", "sarnak", "satyr", "scrykin", "shissar", "siren",
