@@ -1409,6 +1409,22 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
             + Number(item.system?.profBonus ?? 0)
             + Number(item.system?.specialBonus ?? 0);
 
+        // Pet Bonding Stage 2 (2026-12-02): Shared Senses — while
+        // a Soulbound (Tier IV) pet is out and alive, its owner
+        // gets +5 Perception. Read live at roll time, in the same
+        // spirit as the live skill total above (stored values go
+        // stale); nothing is stamped on the actor or the skill.
+        let bondBonus = 0;
+        try {
+            const { isPerceptionSkillKey, sharedSensesBonusFor } = await import("../../spells/pets/pet-profile.js");
+            if (isPerceptionSkillKey(item.slug, item.system?.slug, item.name)) {
+                bondBonus = sharedSensesBonusFor(this.actor);
+            }
+        } catch { /* non-fatal */ }
+        const bondNote = bondBonus > 0
+            ? `\n                <p><strong>Bond:</strong> +${bondBonus} Perception (Soulbound shared senses)</p>`
+            : "";
+
         // General skills roll on the RMSS maneuver difficulty tiers
         // (2026-10-28): the GM sets the difficulty (default Medium);
         // total = d100 + skill bonus + tier modifier, 100+ succeeds.
@@ -1416,15 +1432,15 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
         if (!tier) return;
 
         const roll = await new Roll("1d100").evaluate();
-        const total = roll.total + totalBonus + tier.modifier;
+        const total = roll.total + totalBonus + bondBonus + tier.modifier;
         const outcome = maneuverOutcome(total);
 
         ChatMessage.create({
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
             content: `
                 <h2>${item.name}</h2>
-                <p><strong>Roll:</strong> ${roll.total} + ${totalBonus} ${formatModifier(tier.modifier)} (${tier.name}) = ${total}</p>
-                <p><strong>Bonus:</strong> ${rankBonus >= 0 ? "+" : ""}${rankBonus} rank bonus (${ranks} rank${ranks === 1 ? "" : "s"})</p>
+                <p><strong>Roll:</strong> ${roll.total} + ${totalBonus + bondBonus} ${formatModifier(tier.modifier)} (${tier.name}) = ${total}</p>
+                <p><strong>Bonus:</strong> ${rankBonus >= 0 ? "+" : ""}${rankBonus} rank bonus (${ranks} rank${ranks === 1 ? "" : "s"})</p>${bondNote}
                 <p><strong>Difficulty:</strong> ${tier.name} (${formatModifier(tier.modifier)})</p>
                 <p><strong>Result:</strong> ${outcome.label}</p>
             `
@@ -1446,19 +1462,33 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
         const rankBonus = rmssRankBonus(0);
         const totalBonus = rankBonus;
 
+        // Shared Senses (Pet Bonding Stage 2): same live read as
+        // the trained roll — a Soulbound pet out lends +5
+        // Perception, trained or not.
+        let bondBonus = 0;
+        try {
+            const { isPerceptionSkillKey, sharedSensesBonusFor } = await import("../../spells/pets/pet-profile.js");
+            if (isPerceptionSkillKey(skillId, entry.name)) {
+                bondBonus = sharedSensesBonusFor(this.actor);
+            }
+        } catch { /* non-fatal */ }
+        const bondNote = bondBonus > 0
+            ? `\n                <p><strong>Bond:</strong> +${bondBonus} Perception (Soulbound shared senses)</p>`
+            : "";
+
         const tier = await promptDifficultyTier({ title: `Roll ${entry.name}` });
         if (!tier) return;
 
         const roll = await new Roll("1d100").evaluate();
-        const total = roll.total + totalBonus + tier.modifier;
+        const total = roll.total + totalBonus + bondBonus + tier.modifier;
         const outcome = maneuverOutcome(total);
 
         ChatMessage.create({
             speaker: ChatMessage.getSpeaker({ actor: this.actor }),
             content: `
                 <h2>${entry.name}</h2>
-                <p><strong>Roll:</strong> ${roll.total} + ${totalBonus} ${formatModifier(tier.modifier)} (${tier.name}) = ${total}</p>
-                <p><strong>Bonus:</strong> ${rankBonus >= 0 ? "+" : ""}${rankBonus} rank bonus (0 ranks — untrained)</p>
+                <p><strong>Roll:</strong> ${roll.total} + ${totalBonus + bondBonus} ${formatModifier(tier.modifier)} (${tier.name}) = ${total}</p>
+                <p><strong>Bonus:</strong> ${rankBonus >= 0 ? "+" : ""}${rankBonus} rank bonus (0 ranks — untrained)</p>${bondNote}
                 <p><strong>Difficulty:</strong> ${tier.name} (${formatModifier(tier.modifier)})</p>
                 <p><strong>Result:</strong> ${outcome.label}</p>
             `

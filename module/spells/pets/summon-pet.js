@@ -644,12 +644,14 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
     // do not grow. A fresh profile seeds at the level this summon
     // would have produced.
     let profileXp = null;
+    let profileBond = null;
     let profileNote = "";
     if (petType === "combat") {
         try {
             const { ensurePetProfile, profileLevelFor } = await import("./pet-profile.js");
             const prof = await ensurePetProfile(caster, resolved.creatureId, resolved.petLevel);
             profileXp = prof.profile.xp;
+            profileBond = prof.profile.bond;
             resolved = { ...resolved, petLevel: profileLevelFor(caster, prof.profile) };
             if (prof.created) {
                 profileNote = `<p><em>${escFn(resolved.petName)} is bound to ${escFn(caster.name)} — companion profile started at level ${resolved.petLevel}.</em></p>`;
@@ -688,7 +690,7 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
                 family,
                 owner: caster.id,
                 ownerLevel: casterLevel,
-                ...(profileXp != null ? { profileXp, profileLevel: petLevel } : {}),
+                ...(profileXp != null ? { profileXp, profileLevel: petLevel, profileBond } : {}),
                 summonSpell: spellName ?? "",
                 summonManaCost: Number(spellManaCost) || 0,
                 command: "follow",
@@ -789,11 +791,19 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
 
     // Combat stats (2026-10-08): set system.combat.totalDB from scaling so
     // the pet defends with its real DB (previously defended at 0).
+    // Pet Bonding Stage 2: the sync now includes the bond DB, and the
+    // bond resist entries are synced onto the fresh pet in the same pass.
     try {
         const { syncPetCombatStats } = await import("./pet-equipment.js");
         await syncPetCombatStats(petActor);
     } catch (err) {
         console.warn("EQRMSS | summonPet: combat stat sync failed:", err);
+    }
+    try {
+        const { syncBondEffects } = await import("./pet-profile.js");
+        await syncBondEffects(petActor);
+    } catch (err) {
+        console.warn("EQRMSS | summonPet: bond effect sync failed:", err);
     }
 
     // Initiative inheritance (2026-10-08): pet acts immediately after the owner.

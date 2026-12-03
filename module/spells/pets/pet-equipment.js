@@ -19,6 +19,8 @@
 // from item.system.bonuses (same fields as the PC equipment engine).
 // ============================================================
 
+import { bondBonusesForPet } from "./pet-profile.js";
+
 const MODULE_ID = "eqrmss";
 
 /** Families treated as humanoid for equipment purposes. */
@@ -162,10 +164,12 @@ export function getPetWeapon(pet) {
 }
 
 /**
- * Sync the pet's combat stats from scaling + equipment.
+ * Sync the pet's combat stats from scaling + equipment + bond.
  * Sets system.combat.totalDB so the combat engine uses the pet's real
  * defense (pets previously defended at DB 0 — scaling.defense was
- * display-only).
+ * display-only). The bond DB (Pet Bonding Stage 2) is read live
+ * from the owner's profile on every sync — recomputed from its
+ * source like the other components, never accumulated.
  * @param {object} pet - Pet actor
  * @returns {Promise<void>}
  */
@@ -174,9 +178,10 @@ export async function syncPetCombatStats(pet) {
     const scaling = pet.system?.pet?.scaling ?? {};
     const baseDefense = Number(scaling.defense) || 0;
     const bonuses = getPetEquipmentBonuses(pet);
+    const bond = bondBonusesForPet(pet);
     try {
         await pet.update({
-            "system.combat.totalDB": baseDefense + bonuses.defense,
+            "system.combat.totalDB": baseDefense + bonuses.defense + bond.db,
             "system.combat.shieldBonus": bonuses.shieldBonus,
         });
     } catch (err) {
@@ -185,23 +190,23 @@ export async function syncPetCombatStats(pet) {
 }
 
 /**
- * Get the pet's effective defense (scaling + equipment) for display.
+ * Get the pet's effective defense (scaling + equipment + bond) for display.
  * @param {object} pet - Pet actor
  * @returns {number}
  */
 export function getPetDefense(pet) {
     const scaling = pet?.system?.pet?.scaling ?? {};
     const baseDefense = Number(scaling.defense) || 0;
-    return baseDefense + getPetEquipmentBonuses(pet).defense;
+    return baseDefense + getPetEquipmentBonuses(pet).defense + bondBonusesForPet(pet).db;
 }
 
 /**
- * Get the pet's effective OB (scaling + weapon bonus) for display.
+ * Get the pet's effective OB (scaling + weapon bonus + bond) for display.
  * @param {object} pet - Pet actor
  * @returns {number}
  */
 export function getPetOB(pet) {
     const scaling = pet?.system?.pet?.scaling ?? {};
     const baseOB = Number(scaling.ob) || 0;
-    return baseOB + getPetEquipmentBonuses(pet).attackBonus;
+    return baseOB + getPetEquipmentBonuses(pet).attackBonus + bondBonusesForPet(pet).ob;
 }

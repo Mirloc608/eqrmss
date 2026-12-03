@@ -216,9 +216,32 @@ export function registerEQRMSSHooks() {
       // Detect death: system.status.dead transitioning to true.
       // (actor is pre-update state; changed is the delta.)
       const died = changed?.system?.status?.dead === true;
+      if (actor?.type === "pet") {
+        // Pet Bonding Stage 2 (2026-12-02): a pet's DEATH costs
+        // its owner 25% of that profile's bond. Dismissal and
+        // logout poofs delete the pet actor — no status.dead
+        // transition — so they never reach here and stay free.
+        // The charge is idempotent: a flag on the pet marks it,
+        // and clears if the pet ever returns to life, so a
+        // second death charges again but a repeated update of
+        // the same death never double-charges.
+        if (died && !actor.getFlag?.("eqrmss", "bondDeathCharged")) {
+          try { await actor.setFlag("eqrmss", "bondDeathCharged", true); } catch (e) { /* non-fatal */ }
+          const { applyBondDeathCost } = await import("../spells/pets/pet-profile.js");
+          const res = await applyBondDeathCost(actor);
+          if (res && res.cost > 0) {
+            await ChatMessage.create({
+              content: `<h2>Death</h2><p><em>${res.petName} has fallen — its bond with ${res.ownerName} weakens (bond ${res.bondBefore} → ${res.bondAfter}).</em></p>`,
+              speaker: ChatMessage.getSpeaker({ actor: res.owner })
+            });
+          }
+        } else if (changed?.system?.status?.dead === false && actor.getFlag?.("eqrmss", "bondDeathCharged")) {
+          try { await actor.unsetFlag("eqrmss", "bondDeathCharged"); } catch (e) { /* non-fatal */ }
+        }
+        return; // pets don't have pets
+      }
       if (!died) return;
       if (actor?.system?.status?.dead) return; // already dead — skip
-      if (actor?.type === "pet") return; // pets don't have pets
       const { poofPetsOfOwner } = await import("../spells/pets/pet-lifecycle.js");
       const notes = await poofPetsOfOwner(actor, "dissipates as its master falls");
       if (notes) {

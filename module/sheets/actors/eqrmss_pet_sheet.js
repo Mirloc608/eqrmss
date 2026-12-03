@@ -17,6 +17,7 @@ import {
     getPetWeapon,
 } from "../../spells/pets/pet-equipment.js";
 import { PET_ATTACK_TABLES, petAttack, resolvePetTarget } from "../../spells/pets/pet-combat.js";
+import { bondBonusesFor, bondBonusesForPet } from "../../spells/pets/pet-profile.js";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 
@@ -60,6 +61,7 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
         // pets only — familiars do not grow. Level mirrors the
         // owner's XP curve, capped at the owner's level.
         let petXp = null;
+        let petBond = null;
         if (pet.petType === "combat") {
             try {
                 const ownerId = pet.owner ?? this.actor.getFlag("eqrmss", "ownerId");
@@ -79,6 +81,28 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
                         pct: next > cur
                             ? Math.max(0, Math.min(100, Math.round((xp - cur) / (next - cur) * 100)))
                             : 100,
+                    };
+                    // Pet Bonding Stage 2 (2026-12-02): the bond
+                    // line under the XP bar — tier derived from
+                    // points, buffs listed in one line (plan
+                    // display rule, David 2026-11-07).
+                    const bb = bondBonusesFor(prof);
+                    const roman = ["", "I", "II", "III", "IV"][bb.tier] ?? "";
+                    const line = bb.tier === 0
+                        ? `Unbonded (${bb.bond} pts — Tier I at ${bb.nextAt})`
+                        : bb.nextAt != null
+                            ? `Tier ${roman} — ${bb.name} (${bb.bond} pts, next tier at ${bb.nextAt})`
+                            : `Tier ${roman} — ${bb.name} (${bb.bond} pts — bond complete)`;
+                    const buffParts = [];
+                    if (bb.db > 0) buffParts.push(`+${bb.db} DB`);
+                    if (bb.ob > 0) buffParts.push(`+${bb.ob} OB`);
+                    if (bb.resist > 0) buffParts.push(`+${bb.resist} all resists`);
+                    if (bb.tier >= 4) buffParts.push("Shared senses: owner +5 Perception while this pet is out");
+                    petBond = {
+                        bond: bb.bond,
+                        tier: bb.tier,
+                        line,
+                        buffs: buffParts.join(" · "),
                     };
                 }
             } catch { /* ignore */ }
@@ -170,6 +194,7 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
             ownerName,
             petLevel: Number(system.attributes?.level?.value) || 1,
             petXp,
+            petBond,
             // 2026-10-08 (familiars): non-combat pets hide the Combat tab.
             isFamiliar: pet.petType === "familiar",
             hitsTaken,
@@ -197,7 +222,8 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
         const actor = this.actor;
         const family = pet?.family ?? actor?.system?.details?.creatureType ?? "animal";
         const buffs = pet?.buffs ?? {};
-        const ob = Number(scaling?.ob) || 0;
+        // Mirror syntheticPetWeapon: scaling OB + the live bond OB.
+        const ob = (Number(scaling?.ob) || 0) + bondBonusesForPet(actor).ob;
         const critSteps = Number(buffs.critSteps) || 0;
         const bonusAttacks = Number(buffs.bonusAttacks) || 0;
         const isMagical = pet?.isMagical ?? true;

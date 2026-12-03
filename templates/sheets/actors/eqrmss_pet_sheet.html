@@ -19,6 +19,11 @@
         </div>
       </div>
       {{/if}}
+      {{#if petBond}}
+      <div><strong>Bond:</strong> <span>{{petBond.line}}</span>
+        {{#if petBond.buffs}}<div><em>{{petBond.buffs}}</em></div>{{/if}}
+      </div>
+      {{/if}}
       {{#if isFamiliar}}
       <div><strong>Type:</strong> <span>Familiar — non-combat companion</span></div>
       {{else}}

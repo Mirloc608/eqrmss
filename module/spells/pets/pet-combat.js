@@ -12,6 +12,7 @@
 // ============================================================
 
 import { getPetWeapon } from "./pet-equipment.js";
+import { bondBonusesForPet } from "./pet-profile.js";
 
 /**
  * Attack table per pet family (natural attacks).
@@ -183,7 +184,10 @@ function syntheticPetWeapon(pet, attackKind = null) {
     if (buffs.attackUpgrade) {
         tableName = PET_ATTACK_UPGRADES[tableName] ?? tableName;
     }
-    const ob = Number(scaling.ob) || 0;
+    // Pet Bonding Stage 2: the bond OB is read live from the
+    // owner's profile, exactly as getPetOB (pet-equipment.js)
+    // sums it for display — one derivation, both surfaces.
+    const ob = (Number(scaling.ob) || 0) + bondBonusesForPet(pet).ob;
     const petName = pet?.name ?? "Pet";
     const critSteps = Number(buffs.critSteps) || 0;
 
