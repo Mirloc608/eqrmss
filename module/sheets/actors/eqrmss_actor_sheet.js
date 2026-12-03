@@ -70,6 +70,48 @@ export async function promptUndiseaseLevel() {
     }
 }
 
+/**
+ * Prompt the GM to pick an environmental disease for an
+ * exposure (Stage 4D, 2026-12-02). Follows the Undisease
+ * prompt pattern above (DialogV2.input). `options` are
+ * catalog records from exposure.js environmentalDiseases()
+ * — the set is derived from the records' own vectorKind
+ * data, never hand-listed here. Returns the picked disease
+ * key, or null on cancel / no dialog API / no options.
+ */
+export async function promptExposureDisease(options) {
+    const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+    const promptFn = DialogV2?.input ?? DialogV2?.prompt;
+    if (!promptFn || !Array.isArray(options) || !options.length) return null;
+    const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+    try {
+        const result = await promptFn.call(DialogV2, {
+            window: { title: "Expose to Disease" },
+            content: `
+                <div class="form-group">
+                    <label>Environmental disease</label>
+                    <select name="diseaseKey">
+                        ${options.map(r => `<option value="${escHtml(r.key)}">${escHtml(r.name ?? r.key)} (level ${r.level ?? "?"})</option>`).join("")}
+                    </select>
+                </div>
+                <p class="hint">Exposure rolls the Disease RR (disease level vs the victim's level, plus their disease resistance). A failure infects — natural exposures incubate at the disease's listed onset before symptoms manifest. Immune creatures (ghosts, constructs, skeletons and their kin) cannot be infected.</p>`,
+            ok: {
+                label: "Expose",
+                callback: (event, button, dialog) => {
+                    const form = dialog?.element ?? button?.form;
+                    const select = form?.querySelector?.('select[name="diseaseKey"]');
+                    return JSON.stringify({ diseaseKey: select?.value ?? "" });
+                }
+            }
+        });
+        if (result == null) return null;
+        return JSON.parse(result).diseaseKey || null;
+    } catch (e) {
+        console.warn("EQRMSS | exposure prompt failed", e);
+        return null;
+    }
+}
+
 // ============================================================
 // ACTOR SHEET
 // ============================================================
@@ -304,6 +346,34 @@ export default class EQRMSSActorSheet extends HandlebarsApplicationMixin(Documen
                 const note = await applyDiseaseTreatment(diseaseBaseActor(), el.dataset.diseaseKey, { kind: "undisease", casterLevel });
                 if (note) ui.notifications?.info(note);
             } catch (e) { console.error("EQRMSS | Undisease failed", e); }
+        }));
+
+        // Disease exposure (Stage 4D): the GM invokes an
+        // environmental exposure for THIS sheet's actor —
+        // pick from the catalog's environmental diseases
+        // (derived from the records' vectorKind data), then
+        // applyExposure rolls the Disease RR and posts the
+        // card. The exported executor is the engine; this
+        // button is only its testable surface.
+        html.querySelectorAll(".disease-expose").forEach(el => el.addEventListener("click", async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!game.user?.isGM) return;
+            try {
+                const { diseaseCatalog } = await import("../../diseases/transmission-hook.js");
+                const { environmentalDiseases } = await import("../../diseases/exposure.js");
+                const catalog = await diseaseCatalog();
+                const options = catalog ? environmentalDiseases(catalog) : [];
+                if (!options.length) {
+                    ui.notifications?.warn("No environmental diseases in the catalog.");
+                    return;
+                }
+                const diseaseKey = await promptExposureDisease(options);
+                if (!diseaseKey) return;
+                const { applyExposure } = await import("../../diseases/progression-hook.js");
+                const note = await applyExposure(diseaseBaseActor(), diseaseKey);
+                if (note) ui.notifications?.info(note);
+            } catch (e) { console.error("EQRMSS | disease exposure failed", e); }
         }));
     }
 

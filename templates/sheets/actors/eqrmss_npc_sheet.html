@@ -248,6 +248,19 @@
   </div>
   {{/if}}
 
+  {{!-- Disease exposure (Stage 4D): GM-only, outside the
+       diseases panel (which renders only for the already
+       diseased). Guard: items.isGM at this template's root,
+       the flag the disease rows read one level down. --}}
+  {{#if items.isGM}}
+  <div class="npc-panel">
+    <div class="npc-panel-head">Disease Exposure</div>
+    <div style="padding: 6px 10px;">
+      <button type="button" class="disease-expose" title="GM: expose this character to an environmental disease (swamp water, miasma, leeches) — rolls the Disease RR; the disease's natural-exposure onset applies">Expose to environmental disease…</button>
+    </div>
+  </div>
+  {{/if}}
+
   <div class="npc-panel">
     <div class="npc-panel-head">Hate List</div>
     <div style="padding: 6px 10px;">

@@ -232,6 +232,20 @@
       {{/each}}
     </div>
     {{/if}}
+
+    {{!-- Disease exposure (Stage 4D): GM-only, outside the
+         diseases panel (which renders only for the already
+         diseased). The guard reads the ROOT isGM, like the
+         treatment controls above — this context has no
+         items.isGM. --}}
+    {{#if isGM}}
+    <div class="panel" style="margin-top: 10px;">
+      <h3>Disease Exposure</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+        <button type="button" class="disease-expose" title="GM: expose this pet to an environmental disease (swamp water, miasma, leeches) — rolls the Disease RR; the disease's natural-exposure onset applies">Expose to environmental disease…</button>
+      </div>
+    </div>
+    {{/if}}
   </div>
 </section>
 </form>

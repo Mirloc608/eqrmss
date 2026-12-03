@@ -2,7 +2,7 @@
 // EQRMSS Pet Actor Sheet
 // ============================================================
 
-import EQRMSSActorSheet, { promptUndiseaseLevel } from "./eqrmss_actor_sheet.js";
+import EQRMSSActorSheet, { promptUndiseaseLevel, promptExposureDisease } from "./eqrmss_actor_sheet.js";
 import { diseaseDisplayRow } from "../../diseases/progression.js";
 import { levelForXp, xpForLevel } from "../../progression/xp-engine.js";
 import { EQRMSSActorTabsHelper } from "./helpers/actor-sheet-tabs.js";
@@ -382,6 +382,31 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
                 const note = await applyDiseaseTreatment(diseaseBaseActor(), el.dataset.diseaseKey, { kind: "undisease", casterLevel });
                 if (note) ui.notifications?.info(note);
             } catch (e) { console.error("EQRMSS | Undisease failed", e); }
+        }));
+
+        // Disease exposure (Stage 4D): same GM-invoked
+        // environmental exposure as the base sheet — pick
+        // from the catalog's environmental diseases, then
+        // applyExposure rolls the Disease RR for this pet.
+        html.querySelectorAll(".disease-expose").forEach(el => el.addEventListener("click", async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!game.user?.isGM) return;
+            try {
+                const { diseaseCatalog } = await import("../../diseases/transmission-hook.js");
+                const { environmentalDiseases } = await import("../../diseases/exposure.js");
+                const catalog = await diseaseCatalog();
+                const options = catalog ? environmentalDiseases(catalog) : [];
+                if (!options.length) {
+                    ui.notifications?.warn("No environmental diseases in the catalog.");
+                    return;
+                }
+                const diseaseKey = await promptExposureDisease(options);
+                if (!diseaseKey) return;
+                const { applyExposure } = await import("../../diseases/progression-hook.js");
+                const note = await applyExposure(diseaseBaseActor(), diseaseKey);
+                if (note) ui.notifications?.info(note);
+            } catch (e) { console.error("EQRMSS | disease exposure failed", e); }
         }));
 
         // Drag & drop: drop an Item onto the sheet to add it to the pet

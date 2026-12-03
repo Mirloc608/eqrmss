@@ -120,6 +120,21 @@
   </div>
   {{/if}}
 
+  {{!-- Disease exposure (Stage 4D): GM-only, and OUTSIDE the
+       diseases panel above on purpose — that panel renders only
+       when the actor already carries a disease, and exposure is
+       for the healthy. The guard reads items.isGM at this
+       template's root context (the same flag the disease rows
+       read one level down). --}}
+  {{#if items.isGM}}
+  <div class="panel" style="margin-top: 10px;">
+    <h3>Disease Exposure</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;">
+      <button type="button" class="disease-expose" title="GM: expose this character to an environmental disease (swamp water, miasma, leeches) — rolls the Disease RR; the disease's natural-exposure onset applies">Expose to environmental disease…</button>
+    </div>
+  </div>
+  {{/if}}
+
   <div class="panel" style="margin-top: 10px;">
     <h3>Factions</h3>
     {{#if factions.length}}

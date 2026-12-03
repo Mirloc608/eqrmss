@@ -5,7 +5,10 @@
 // 2026-12-02; subsystem §2.4 + spec ruling 7): ghosts,
 // spectres, constructs, clockworks, skeletons, and banshees
 // CANNOT be infected by or suffer disease — no flesh to
-// rot. No Disease RR is rolled for them and no state is
+// rot. Stage 4D (David, 2026-12-02 21:34) extends the
+// undead-form gate to the ghost synonyms revenant, spirit
+// and shade, and the exposure path (Stage 4D, exposure.js)
+// reads this same gate. No Disease RR is rolled for them and no state is
 // applied, on EITHER infection path (attack transmission,
 // Stage 2; spell-line casting, Stage 4C). An immune creature
 // that somehow already carries disease states does not
@@ -37,13 +40,14 @@
 
 import { undeadFormOf } from "./diseases.js";
 
-/** Undead forms immune under the ruling. Deliberately the
- *  four forms David named — wraiths, liches, mummies and
- *  the ghost-synonym forms (revenant / spirit / shade) are
- *  NOT gated: the ruling listed ghosts, and extending it to
- *  the synonyms is David's call, not a refactor (flagged in
- *  the Stage 4C notes). */
-export const IMMUNE_UNDEAD_FORMS = ["ghost", "spectre", "skeleton", "banshee"];
+/** Undead forms immune under the ruling. The four forms
+ *  David named in the original ruling, plus — Stage 4D
+ *  (David, 2026-12-02 21:34) — the ghost-synonym forms
+ *  revenant / spirit / shade: the undead law treats them
+ *  as synonyms of ghost, and David ruled they carry the
+ *  immunity too. Wraiths, liches and mummies remain NOT
+ *  gated (never named). */
+export const IMMUNE_UNDEAD_FORMS = ["ghost", "spectre", "skeleton", "banshee", "revenant", "spirit", "shade"];
 
 /**
  * Assemble the victim identity the immunity gate reads,
@@ -78,7 +82,8 @@ export function victimIdentityOf(actor) {
  * The immunity verdict for one victim identity.
  * Returns { immune, reason, form } — reason names the rule
  * that fired: "construct" | "clockwork" | "form-ghost" |
- * "form-spectre" | "form-skeleton" | "form-banshee";
+ * "form-spectre" | "form-skeleton" | "form-banshee" |
+ * "form-revenant" | "form-spirit" | "form-shade";
  * form is the parsed undead form when one was involved.
  *
  * Rules, in order:
@@ -90,7 +95,10 @@ export function victimIdentityOf(actor) {
  *      is a construct by construction, even if a record
  *      ever types it otherwise.
  *   3. Undead forms: creatureType "undead" whose parsed
- *      form is ghost / spectre / skeleton / banshee.
+ *      form is ghost / spectre / skeleton / banshee /
+ *      revenant / spirit / shade (the last three are the
+ *      ghost synonyms, added by David's 2026-12-02 21:34
+ *      ruling, Stage 4D).
  * Everything else — the living, zombies, ghouls, vampires,
  * decaying and the unlisted undead forms — can be infected.
  */

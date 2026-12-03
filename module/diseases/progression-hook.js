@@ -30,6 +30,7 @@ import { rrTargetNumber, rrOpenEnded } from "../spells/base-spell.js";
 import { spellEffectsOf, casterLevelOf } from "../spells/spell-mapping.js";
 import { cureGradeForSpell, spellCuresDisease, planCastCure } from "./cast-cure.js";
 import { spellLineTemplateFor, planSpellLineInfection } from "./spell-line.js";
+import { isEnvironmentalDisease, planExposure } from "./exposure.js";
 import { victimIdentityOf, diseaseImmunityFor, planImmuneStateClearing } from "./immunity.js";
 import { getDisease, effectiveLevel } from "./diseases.js";
 import { diseaseCatalog, diseaseResistFor } from "./transmission-hook.js";
@@ -550,4 +551,110 @@ export async function applyCastDiseaseInfection(caster, target, spellItem, { mar
     const onsetNote = plan.record.onset ? `; onset ${esc(plan.record.onset)}` : "";
     const appliedNote = canApply ? "" : " — not recorded, you don't control the target (apply manually)";
     return `<p><em>${esc(base.name)} is infected with <strong>${esc(spellName)}</strong> — ${esc(tierLabelText)}, ${plan.counters} Disease Counter${plan.counters === 1 ? "" : "s"}${onsetNote}${appliedNote}.</em></p>`;
+}
+
+// ------------------------------------------------------------
+// Environmental exposure (Stage 4D): the GM-invoked
+// trigger for the diseases whose vector is the
+// environment itself (swamp water, miasma, leeches —
+// exposure.js derives the set from the catalog records'
+// own vectorKind data). The Diseases panel's Expose
+// control calls this with the sheet's actor; it is also
+// exported for macro use (applyExposure(actor, key) —
+// multi-target exposure is the caller looping, exactly
+// as the panel applies it one sheet at a time).
+//
+// Resolution is the standard Disease RR, assembled
+// through diseaseResistFor — the one shared formula
+// transmission and progression use — against the
+// disease's catalog level; the failure margin drives
+// planExposure's §2.2 machinery. The immunity gate runs
+// first (immune victims: no roll — a card says why,
+// because the GM explicitly invoked this and silence
+// would read as a bug). The state is written to the
+// victim's BASE actor with the record's own onset text;
+// Stage 3's progression rolls that onset as the
+// natural-exposure incubation. Posts its own chat card
+// (the treatment pattern) and returns a short result
+// string for the caller to surface.
+// ------------------------------------------------------------
+
+/**
+ * Expose one actor to one environmental disease.
+ * Returns a short result string; the detail (the RR,
+ * the outcome) is on the posted disease card.
+ */
+export async function applyExposure(actor, diseaseKey) {
+    const base = baseActorOf(actor);
+    if (!base) return "No actor.";
+    const catalog = await diseaseCatalog();
+    if (!catalog) return "Disease catalog unavailable.";
+    const record = getDisease(catalog, diseaseKey);
+    if (!record) return "Unknown disease.";
+    const name = record.name ?? diseaseKey;
+    if (!isEnvironmentalDisease(record)) {
+        return `${name} is not an environmental disease — exposure does not apply.`;
+    }
+    // Victim immunity (David, 2026-12-02): no roll, no
+    // state. Unlike the silent attack/cast gates, the GM
+    // invoked this exposure deliberately, so the card
+    // says why nothing happened.
+    if (diseaseImmunityFor(victimIdentityOf(base)).immune) {
+        await postDiseaseCard(base, `${name} — ${base.name}`, [
+            `<p><strong>${esc(base.name)}</strong> is exposed to <strong>${esc(name)}</strong> but cannot be affected by disease — no roll, no infection.</p>`
+        ]);
+        return `${base.name} cannot be affected by disease.`;
+    }
+    if (!(base.isOwner || globalThis.game?.user?.isGM)) {
+        return `Exposure not applied — you don't control ${base.name}.`;
+    }
+    const diseaseLevel = effectiveLevel(record);
+    if (diseaseLevel == null) return `${name} has no disease level to roll against.`;
+
+    // ---- Disease RR (canonical Table 15.5 path, the
+    // shared resist assembly — no care modifier: care is a
+    // standing setting on an existing state, and exposure
+    // precedes any state). ----
+    const victimLevel = Number(base.system?.attributes?.level?.value) || 1;
+    const need = rrTargetNumber(diseaseLevel, victimLevel);
+    const rr = await rrOpenEnded();
+    const { total: resist, perDisease } = diseaseResistFor(base, record);
+    const rrTotal = rr.total + resist;
+    const margin = need - rrTotal; // > 0: the victim fell short by this much
+    const lines = [];
+    if (record.vector) lines.push(`<p><em>Exposure: ${esc(record.vector)}</em></p>`);
+    const resistNote = perDisease ? ` (incl. +${perDisease} vs ${esc(name)})` : "";
+    let html = `<p><strong>Disease resistance roll — ${esc(name)}</strong> (${esc(base.name)}): ${rr.rolls.join(", ")} = ${rr.total} + ${resist} disease resist${resistNote} = <strong>${rrTotal}</strong> vs ${need} (disease level ${diseaseLevel} vs level ${victimLevel})`;
+    if (margin <= 0) {
+        html += ` — <strong>RESISTED</strong>. No infection.</p>`;
+        lines.push(html);
+        await postDiseaseCard(base, `${name} — ${base.name}`, lines);
+        return `${base.name} resisted ${name}.`;
+    }
+    html += ` — <strong>FAILED by ${margin}</strong>.</p>`;
+    lines.push(html);
+
+    const plan = planExposure({
+        states: base.system?.status?.diseases,
+        catalog,
+        diseaseKey: record.key,
+        margin,
+        exposedAt: Number.isFinite(Number(globalThis.game?.time?.worldTime))
+            ? Number(globalThis.game.time.worldTime) : null
+    });
+    if (!plan) {
+        await postDiseaseCard(base, `${name} — ${base.name}`, lines);
+        return `Exposure to ${name} could not be resolved.`;
+    }
+    if (plan.already) {
+        lines.push(`<p><em>${esc(base.name)} is already infected with <strong>${esc(name)}</strong> — the existing infection stands.</em></p>`);
+        await postDiseaseCard(base, `${name} — ${base.name}`, lines);
+        return `${base.name} is already infected with ${name}.`;
+    }
+    await base.update({ "system.status.diseases": plan.list });
+    await syncDiseaseEffects(base, catalog);
+    const tierText = TIER_LABEL[plan.tier] ?? plan.tier;
+    lines.push(`<p><em>${esc(base.name)} is infected with <strong>${esc(name)}</strong> — ${esc(tierText)}, ${plan.counters} Disease Counter${plan.counters === 1 ? "" : "s"}${record.onset ? `; onset ${esc(record.onset)}` : ""}.</em></p>`);
+    await postDiseaseCard(base, `${name} — ${base.name}`, lines);
+    return `${base.name} is infected with ${name} (${tierText}, ${plan.counters} counters).`;
 }
