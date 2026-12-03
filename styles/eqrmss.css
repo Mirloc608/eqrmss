@@ -1035,6 +1035,19 @@
   box-shadow: inset 0 0 8px rgba(95,74,47,.25);
 }
 
+/* NPC tab pages stack as blocks, not as a grid (fix, 2026-12-03):
+   the shared .tab.active rule makes every tab page a grid, but the
+   NPC panels were built as flex columns for the old scroll layout —
+   as grid items their rows sized below content (the Combat Options
+   panel's nested .npc-controls grid collapses its contribution),
+   so following panels overlapped the overflow. Block layout stacks
+   the panels at natural height; the page still scrolls via the
+   base rule's overflow-y + min-height declarations, which this
+   override deliberately leaves in force. */
+.application.sheet.eqrmss.actor.npc .tab[data-group="primary"].active {
+  display: block !important;
+}
+
 /* Pet panels, tables, headings: character-sheet parchment look */
 .application.sheet.eqrmss.actor.pet-sheet .panel {
   background: rgba(255,250,232,.5);
