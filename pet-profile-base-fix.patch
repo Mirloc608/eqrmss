@@ -1,0 +1,84 @@
+diff --git a/module/spells/pets/pet-profile.js b/module/spells/pets/pet-profile.js
+index 8fecca88..05f24750 100644
+--- a/module/spells/pets/pet-profile.js
++++ b/module/spells/pets/pet-profile.js
+@@ -32,6 +32,28 @@ export const PET_XP_SHARE = 0.5;
+ 
+ const MODULE_ID = "eqrmss";
+ 
++/**
++ * Profiles belong on the WORLD actor. Callers often hold an
++ * unlinked token's synthetic actor instead (sheets opened from a
++ * token, casts resolved through a token): it shares the base
++ * actor's id but is a separate, ephemeral document, so a profile
++ * written to it evaporates when the token is deleted — the exact
++ * failure the owner-side design exists to prevent. Resolve any
++ * such stand-in to the world actor with the same id. (Field find
++ * 2026-11-13: a 10,500-XP skeleton profile stranded on the token
++ * copy while the base actor — and the pet sheet, which reads the
++ * base — had none.)
++ */
++function baseOwnerOf(owner) {
++    if (!owner) return owner;
++    try {
++        const world = globalThis.game?.actors?.get?.(owner.id);
++        return world ?? owner;
++    } catch (e) {
++        return owner;
++    }
++}
++
+ /** Owner's live level (the pet-level cap). */
+ export function ownerLevelOf(owner) {
+     return Math.max(1, Math.floor(Number(owner?.system?.attributes?.level?.value) || 1));
+@@ -64,12 +86,24 @@ export function profileLevelFor(owner, profile) {
+  * @returns {Promise<{profile: {xp:number}, created: boolean}>}
+  */
+ export async function ensurePetProfile(owner, creatureId, seedLevel) {
+-    const existing = getPetProfile(owner, creatureId);
++    const base = baseOwnerOf(owner);
++    const existing = getPetProfile(base, creatureId);
+     if (existing) return { profile: existing, created: false };
+-    const seed = Math.max(1, Math.min(Math.floor(Number(seedLevel) || 1), ownerLevelOf(owner)));
++    // Adopt a profile stranded on an unlinked token copy, if any,
++    // rather than reseeding over it.
++    if (base !== owner) {
++        const stranded = getPetProfile(owner, creatureId);
++        if (stranded) {
++            try {
++                await base.update({ [`system.petProfiles.${creatureId}`]: stranded });
++            } catch (e) { /* non-fatal: proceed with the in-memory profile */ }
++            return { profile: stranded, created: false };
++        }
++    }
++    const seed = Math.max(1, Math.min(Math.floor(Number(seedLevel) || 1), ownerLevelOf(base)));
+     const profile = { xp: xpForLevel(seed) };
+     try {
+-        await owner.update({ [`system.petProfiles.${creatureId}`]: profile });
++        await base.update({ [`system.petProfiles.${creatureId}`]: profile });
+     } catch (e) { /* non-fatal: caller proceeds with the in-memory profile */ }
+     return { profile, created: true };
+ }
+@@ -79,17 +113,18 @@ export async function ensurePetProfile(owner, creatureId, seedLevel) {
+  * when there is no profile or nothing to add.
+  */
+ export async function grantPetXp(owner, creatureId, amount) {
++    const base = baseOwnerOf(owner);
+     const amt = Math.max(0, Math.floor(Number(amount) || 0));
+-    const before = getPetProfile(owner, creatureId);
++    const before = getPetProfile(base, creatureId);
+     if (!before || amt <= 0) return null;
+-    const levelBefore = profileLevelFor(owner, before);
++    const levelBefore = profileLevelFor(base, before);
+     const after = { xp: before.xp + amt };
+     try {
+-        await owner.update({ [`system.petProfiles.${creatureId}`]: after });
++        await base.update({ [`system.petProfiles.${creatureId}`]: after });
+     } catch (e) {
+         return null;
+     }
+-    return { before, after, levelBefore, levelAfter: profileLevelFor(owner, after) };
++    return { before, after, levelBefore, levelAfter: profileLevelFor(base, after) };
+ }
+ 
+ /** Is this pet actor alive? (hits.value is damage TAKEN in eqrmss.) */
