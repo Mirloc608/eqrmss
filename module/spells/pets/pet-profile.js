@@ -1,9 +1,23 @@
 // ============================================================
 // PET XP PROFILES (user rulings 2026-11-06). The growth record
-// for a companion pet lives ON THE OWNER, keyed by creature id
-// ("fire-elemental", "skeleton", the warder's species, ...):
-// summoned pets are ephemeral actors that poof on death/logout,
-// so per-actor XP would evaporate with them.
+// for a companion pet lives ON THE OWNER, keyed by the summon
+// spell's PET KEY ("cavorting-bones", "leering-corpse", the
+// warder's "s01-l001-warder", ...): summoned pets are ephemeral
+// actors that poof on death/logout, so per-actor XP would
+// evaporate with them.
+//
+// Per-tier keying (David, 2026-12-03 — "Split it — separate
+// profile per spell tier"): the key is the spell's pet key,
+// NOT the resolved bestiary creature. Two tiers of one
+// creature line (Cavorting Bones and Leering Corpse both
+// resolve to the "skeleton" creature for stats/immunity) are
+// separate companions with separate profiles. Profile
+// consumers resolve a pet's key ONLY through profileIdForPet
+// below; the petCreatureId flag stays the creature key for
+// creature-shaped things (stats scaling, disease immunity).
+// Profiles written before the split live under creature keys;
+// the first post-split summon of a line claims its legacy
+// profile (claimLegacyPetProfile).
 //
 // Rulings:
 // - Combat pets and warders grow; swarm pets and familiars do not.
@@ -137,21 +151,21 @@ export function bondDeathCostFor(bond) {
  * Pure decay plan for one owner XP award: every profile except
  * the active pet's loses BOND_DECAY_PER_AWARD bond (floor 0).
  * @param {object} profiles - raw system.petProfiles record
- * @param {string|null} activeCreatureId - the active pet's key (null = no active pet: all decay)
- * @returns {{updates: Object<string, number>, decayed: Array<{creatureId, before, after}>}}
- *   updates maps creatureId -> new bond points (changed profiles only).
+ * @param {string|null} activeProfileId - the active pet's profile key (null = no active pet: all decay)
+ * @returns {{updates: Object<string, number>, decayed: Array<{profileId, before, after}>}}
+ *   updates maps profile key -> new bond points (changed profiles only).
  */
-export function planBondDecay(profiles, activeCreatureId) {
+export function planBondDecay(profiles, activeProfileId) {
     const updates = {};
     const decayed = [];
     for (const [key, raw] of Object.entries(profiles ?? {})) {
         if (!raw || typeof raw !== "object") continue;
-        if (activeCreatureId && key === String(activeCreatureId)) continue;
+        if (activeProfileId && key === String(activeProfileId)) continue;
         const before = bondPointsOf(raw);
         const after = Math.max(0, before - BOND_DECAY_PER_AWARD);
         if (after !== before) {
             updates[key] = after;
-            decayed.push({ creatureId: key, before, after });
+            decayed.push({ profileId: key, before, after });
         }
     }
     return { updates, decayed };
@@ -196,6 +210,34 @@ export function planBondEffectSync({ spellEffects = [], profile = null } = {}) {
 const MODULE_ID = "eqrmss";
 
 /**
+ * THE profile key for a pet actor (per-tier keying, David
+ * 2026-12-03): the petProfileId flag stamped at summon from
+ * the spell's pet key ("cavorting-bones", "leering-corpse",
+ * "s01-l001-warder", ...). Pets summoned before the split
+ * carry no such flag — fall back to the petCreatureId flag,
+ * which WAS the profile key in the creature-keyed era, so a
+ * still-live pet's profile keeps resolving until it is
+ * re-summoned and its line's legacy profile is claimed. Every
+ * profile consumer resolves through here — no call site reads
+ * a flag for profile purposes directly. (The creature flag
+ * itself remains the key for creature-shaped things — stats
+ * scaling and the disease-immunity raceKey — and is read
+ * directly where those are meant.)
+ * @param {Actor} pet
+ * @returns {string|null}
+ */
+export function profileIdForPet(pet) {
+    if (!pet) return null;
+    try {
+        return pet.getFlag?.(MODULE_ID, "petProfileId")
+            ?? pet.getFlag?.(MODULE_ID, "petCreatureId")
+            ?? null;
+    } catch (e) {
+        return null;
+    }
+}
+
+/**
  * Profiles belong on the WORLD actor. Callers often hold an
  * unlinked token's synthetic actor instead (sheets opened from a
  * token, casts resolved through a token): it shares the base
@@ -227,11 +269,11 @@ export function ownerLevelOf(owner) {
  * null. Legacy Stage 1 records carry { xp } only — their bond
  * reads as 0 and is written on the next profile update.
  * @param {Actor} owner
- * @param {string} creatureId - profile key (the resolved creature id)
+ * @param {string} profileId - profile key (the summon spell's pet key)
  */
-export function getPetProfile(owner, creatureId) {
-    if (!owner || !creatureId) return null;
-    const p = owner.system?.petProfiles?.[String(creatureId)];
+export function getPetProfile(owner, profileId) {
+    if (!owner || !profileId) return null;
+    const p = owner.system?.petProfiles?.[String(profileId)];
     if (!p) return null;
     return {
         xp: Math.max(0, Math.floor(Number(p.xp) || 0)),
@@ -253,17 +295,17 @@ export function profileLevelFor(owner, profile) {
  *
  * @returns {Promise<{profile: {xp:number, bond:number}, created: boolean}>}
  */
-export async function ensurePetProfile(owner, creatureId, seedLevel) {
+export async function ensurePetProfile(owner, profileId, seedLevel) {
     const base = baseOwnerOf(owner);
-    const existing = getPetProfile(base, creatureId);
+    const existing = getPetProfile(base, profileId);
     if (existing) return { profile: existing, created: false };
     // Adopt a profile stranded on an unlinked token copy, if any,
     // rather than reseeding over it.
     if (base !== owner) {
-        const stranded = getPetProfile(owner, creatureId);
+        const stranded = getPetProfile(owner, profileId);
         if (stranded) {
             try {
-                await base.update({ [`system.petProfiles.${creatureId}`]: stranded });
+                await base.update({ [`system.petProfiles.${profileId}`]: stranded });
             } catch (e) { /* non-fatal: proceed with the in-memory profile */ }
             return { profile: stranded, created: false };
         }
@@ -271,24 +313,57 @@ export async function ensurePetProfile(owner, creatureId, seedLevel) {
     const seed = Math.max(1, Math.min(Math.floor(Number(seedLevel) || 1), ownerLevelOf(base)));
     const profile = { xp: xpForLevel(seed), bond: 0 };
     try {
-        await base.update({ [`system.petProfiles.${creatureId}`]: profile });
+        await base.update({ [`system.petProfiles.${profileId}`]: profile });
     } catch (e) { /* non-fatal: caller proceeds with the in-memory profile */ }
     return { profile, created: true };
+}
+
+/**
+ * Lazy legacy claim (per-tier split, 2026-12-03): profiles
+ * written before the split live under the CREATURE key
+ * ("skeleton"). When a pet of that creature is summoned under
+ * a tier key that has no profile of its own, the legacy
+ * profile MOVES to the tier key (copy + delete) before the
+ * caller's seeding/lookup proceeds — the first summon of a
+ * creature line after the split claims the legacy profile for
+ * that tier, whichever tier that happens to be; later tiers
+ * find no legacy key and seed fresh. No-op when the tier
+ * already has a profile, when there is no legacy profile, or
+ * when tier key and creature key coincide (direct-key pets,
+ * whose profile key never changed).
+ * @returns {Promise<boolean>} true when a profile was claimed
+ */
+export async function claimLegacyPetProfile(owner, profileId, creatureId) {
+    const base = baseOwnerOf(owner);
+    if (!base || !profileId || !creatureId) return false;
+    if (String(profileId) === String(creatureId)) return false;
+    if (getPetProfile(base, profileId)) return false;
+    const legacy = getPetProfile(base, creatureId);
+    if (!legacy) return false;
+    try {
+        await base.update({
+            [`system.petProfiles.${profileId}`]: legacy,
+            [`system.petProfiles.-=${creatureId}`]: null,
+        });
+    } catch (e) {
+        return false;
+    }
+    return true;
 }
 
 /**
  * Add XP to a profile. Returns the before/after picture, or null
  * when there is no profile or nothing to add.
  */
-export async function grantPetXp(owner, creatureId, amount) {
+export async function grantPetXp(owner, profileId, amount) {
     const base = baseOwnerOf(owner);
     const amt = Math.max(0, Math.floor(Number(amount) || 0));
-    const before = getPetProfile(base, creatureId);
+    const before = getPetProfile(base, profileId);
     if (!before || amt <= 0) return null;
     const levelBefore = profileLevelFor(base, before);
     const after = { xp: before.xp + amt, bond: before.bond };
     try {
-        await base.update({ [`system.petProfiles.${creatureId}`]: after });
+        await base.update({ [`system.petProfiles.${profileId}`]: after });
     } catch (e) {
         return null;
     }
@@ -301,11 +376,11 @@ export async function grantPetXp(owner, creatureId, amount) {
  * Returns the before/after bond picture, or null when there
  * is no profile or no share was earned.
  */
-export async function grantBondFromShare(owner, creatureId, share) {
+export async function grantBondFromShare(owner, profileId, share) {
     const base = baseOwnerOf(owner);
     const gain = bondGainForShare(share);
     if (gain <= 0) return null;
-    const before = getPetProfile(base, creatureId);
+    const before = getPetProfile(base, profileId);
     if (!before) return null;
     const tierBefore = bondTierFor(before);
     const after = { xp: before.xp, bond: Math.min(BOND_CAP, before.bond + gain) };
@@ -313,7 +388,7 @@ export async function grantBondFromShare(owner, creatureId, share) {
         return { before, after, gain: 0, tierBefore, tierAfter: tierBefore };
     }
     try {
-        await base.update({ [`system.petProfiles.${creatureId}`]: after });
+        await base.update({ [`system.petProfiles.${profileId}`]: after });
     } catch (e) {
         return null;
     }
@@ -325,12 +400,12 @@ export async function grantBondFromShare(owner, creatureId, share) {
  * owner except the active pet's loses 2 bond (floor 0). Runs
  * on owner XP awards only — no clocks, so an idle campaign
  * never decays. Writes all changed profiles in one update.
- * @returns {Promise<{decayed: Array<{creatureId, before, after}>}>}
+ * @returns {Promise<{decayed: Array<{profileId, before, after}>}>}
  */
-export async function applyBondDecay(owner, activeCreatureId) {
+export async function applyBondDecay(owner, activeProfileId) {
     const base = baseOwnerOf(owner);
     const profiles = base?.system?.petProfiles ?? {};
-    const { updates, decayed } = planBondDecay(profiles, activeCreatureId);
+    const { updates, decayed } = planBondDecay(profiles, activeProfileId);
     if (!decayed.length) return { decayed };
     const write = {};
     for (const [key, bond] of Object.entries(updates)) {
@@ -357,24 +432,25 @@ export async function applyBondDeathCost(pet) {
     if (!pet) return null;
     const ownerId = pet.system?.pet?.owner ?? pet.getFlag?.(MODULE_ID, "ownerId");
     const creatureId = pet.getFlag?.(MODULE_ID, "petCreatureId");
-    if (!ownerId || !creatureId) return null;
+    const profileId = profileIdForPet(pet);
+    if (!ownerId || !profileId) return null;
     const owner = globalThis.game?.actors?.get?.(ownerId) ?? null;
     if (!owner) return null;
     const base = baseOwnerOf(owner);
-    const before = getPetProfile(base, creatureId);
+    const before = getPetProfile(base, profileId);
     if (!before) return null;
     const cost = bondDeathCostFor(before.bond);
     const tierBefore = bondTierFor(before);
     const after = { xp: before.xp, bond: before.bond - cost };
     if (cost > 0) {
         try {
-            await base.update({ [`system.petProfiles.${creatureId}`]: after });
+            await base.update({ [`system.petProfiles.${profileId}`]: after });
         } catch (e) {
             return null;
         }
     }
     return {
-        owner: base, creatureId, cost,
+        owner: base, creatureId, profileId, cost,
         bondBefore: before.bond, bondAfter: after.bond,
         tierBefore, tierAfter: bondTierFor(after),
         petName: pet.name ?? "Pet", ownerName: base?.name ?? "Owner",
@@ -394,11 +470,11 @@ export function bondBonusesForPet(pet) {
     if (!pet) return zero;
     try {
         const ownerId = pet.system?.pet?.owner ?? pet.getFlag?.(MODULE_ID, "ownerId");
-        const creatureId = pet.getFlag?.(MODULE_ID, "petCreatureId");
-        if (!ownerId || !creatureId) return zero;
+        const profileId = profileIdForPet(pet);
+        if (!ownerId || !profileId) return zero;
         const owner = globalThis.game?.actors?.get?.(ownerId) ?? null;
         if (!owner) return zero;
-        const profile = getPetProfile(baseOwnerOf(owner), creatureId);
+        const profile = getPetProfile(baseOwnerOf(owner), profileId);
         return profile ? bondBonusesFor(profile) : zero;
     } catch (e) {
         return zero;
@@ -418,10 +494,10 @@ export async function syncBondEffects(pet) {
     if (!pet) return;
     try {
         const ownerId = pet.system?.pet?.owner ?? pet.getFlag?.(MODULE_ID, "ownerId");
-        const creatureId = pet.getFlag?.(MODULE_ID, "petCreatureId");
+        const profileId = profileIdForPet(pet);
         const owner = ownerId ? (globalThis.game?.actors?.get?.(ownerId) ?? null) : null;
-        const profile = owner && creatureId
-            ? getPetProfile(baseOwnerOf(owner), creatureId)
+        const profile = owner && profileId
+            ? getPetProfile(baseOwnerOf(owner), profileId)
             : null;
         const { next, changed } = planBondEffectSync({
             spellEffects: pet.system?.status?.spellEffects ?? [],
@@ -499,30 +575,35 @@ export async function shareXpWithActivePet(owner, awardAmount) {
     const award = Math.floor(Number(awardAmount) || 0);
     if (!owner || award <= 0) return null;
     const pet = findActiveCombatPet(owner);
+    // Per-tier keying (2026-12-03): profile operations key by
+    // the pet's PROFILE id (its spell tier); the creature id is
+    // read separately and used only for the creature-shaped
+    // level-up stats lookup below.
+    const profileId = pet ? profileIdForPet(pet) : null;
     const creatureId = pet?.getFlag?.(MODULE_ID, "petCreatureId") ?? null;
 
     // Bond decay (Stage 2) rides the same award event: every
     // profile that was NOT the active pet loses 2 bond. This
     // runs even when no pet is out — then every profile decays.
     // No award, no decay (the award <= 0 return above).
-    try { await applyBondDecay(owner, creatureId); } catch (e) { /* non-fatal */ }
+    try { await applyBondDecay(owner, profileId); } catch (e) { /* non-fatal */ }
 
     if (!pet) return null;
-    if (!creatureId) return null;
+    if (!profileId) return null;
 
     // Pets summoned before profiles existed get seeded at the
     // level they currently are, then earn from there.
-    await ensurePetProfile(owner, creatureId,
+    await ensurePetProfile(owner, profileId,
         Number(pet.system?.attributes?.level?.value) || 1);
 
     const share = Math.floor(award * PET_XP_SHARE);
     if (share <= 0) return null;
-    const res = await grantPetXp(owner, creatureId, share);
+    const res = await grantPetXp(owner, profileId, share);
     if (!res) return null;
 
     // Bond gain (Stage 2): the same share earns bond points.
     let bondRes = null;
-    try { bondRes = await grantBondFromShare(owner, creatureId, share); } catch (e) { /* non-fatal */ }
+    try { bondRes = await grantBondFromShare(owner, profileId, share); } catch (e) { /* non-fatal */ }
     const bondTierUp = !!(bondRes && bondRes.tierAfter.tier > bondRes.tierBefore.tier);
 
     try {
@@ -575,5 +656,5 @@ export async function shareXpWithActivePet(owner, awardAmount) {
             });
         } catch (e) { /* non-fatal */ }
     }
-    return { pet, creatureId, share, bond: bondRes, ...res };
+    return { pet, creatureId, profileId, share, bond: bondRes, ...res };
 }

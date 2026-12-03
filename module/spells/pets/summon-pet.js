@@ -637,19 +637,27 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
         }
     }
 
-    // Pet XP profiles (user rulings 2026-11-06): combat pets —
-    // warders included — instantiate an owner-side profile keyed
-    // by creature; the profile's level (owner's XP curve, capped
-    // at the owner's level) replaces the spell's level. Familiars
-    // do not grow. A fresh profile seeds at the level this summon
-    // would have produced.
+    // Pet XP profiles (user rulings 2026-11-06; per-tier keying
+    // David 2026-12-03): combat pets — warders included —
+    // instantiate an owner-side profile keyed by the SPELL'S PET
+    // KEY (petId), so every spell tier is its own companion with
+    // its own XP/bond; the resolved creature still drives stats
+    // scaling and disease immunity. The profile's level (owner's
+    // XP curve, capped at the owner's level) replaces the spell's
+    // level. Familiars do not grow. A fresh profile seeds at the
+    // level this summon would have produced; a pre-split
+    // creature-keyed profile is claimed by the first post-split
+    // summon of its creature line (claimLegacyPetProfile).
     let profileXp = null;
     let profileBond = null;
+    let profileId = null;
     let profileNote = "";
     if (petType === "combat") {
         try {
-            const { ensurePetProfile, profileLevelFor } = await import("./pet-profile.js");
-            const prof = await ensurePetProfile(caster, resolved.creatureId, resolved.petLevel);
+            const { ensurePetProfile, profileLevelFor, claimLegacyPetProfile } = await import("./pet-profile.js");
+            profileId = String(petId ?? "").toLowerCase() || resolved.creatureId;
+            await claimLegacyPetProfile(caster, profileId, resolved.creatureId);
+            const prof = await ensurePetProfile(caster, profileId, resolved.petLevel);
             profileXp = prof.profile.xp;
             profileBond = prof.profile.bond;
             resolved = { ...resolved, petLevel: profileLevelFor(caster, prof.profile) };
@@ -709,7 +717,12 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
         flags: {
             [MODULE_ID]: {
                 ownerId: caster.id,
+                // Creature key: stats/immunity identity. The
+                // PROFILE key is the separate petProfileId flag
+                // (per-tier split, 2026-12-03) — profile
+                // consumers read that one via profileIdForPet.
                 petCreatureId: resolved.creatureId,
+                ...(profileId ? { petProfileId: profileId } : {}),
             },
         },
     };

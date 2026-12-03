@@ -17,7 +17,7 @@ import {
     getPetWeapon,
 } from "../../spells/pets/pet-equipment.js";
 import { PET_ATTACK_TABLES, petAttack, resolvePetTarget } from "../../spells/pets/pet-combat.js";
-import { bondBonusesFor, bondBonusesForPet } from "../../spells/pets/pet-profile.js";
+import { bondBonusesFor, bondBonusesForPet, profileIdForPet } from "../../spells/pets/pet-profile.js";
 
 const { HandlebarsApplicationMixin, DocumentSheetV2 } = foundry.applications.api;
 
@@ -57,17 +57,18 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
         } catch { /* ignore */ }
 
         // Pet XP bar (2026-11-06): the growth profile lives on the
-        // OWNER (system.petProfiles, keyed by creature id); combat
-        // pets only — familiars do not grow. Level mirrors the
-        // owner's XP curve, capped at the owner's level.
+        // OWNER (system.petProfiles, keyed by the summon spell's
+        // pet key — per-tier since 2026-12-03); combat pets only —
+        // familiars do not grow. Level mirrors the owner's XP
+        // curve, capped at the owner's level.
         let petXp = null;
         let petBond = null;
         if (pet.petType === "combat") {
             try {
                 const ownerId = pet.owner ?? this.actor.getFlag("eqrmss", "ownerId");
                 const owner = ownerId ? game.actors.get(ownerId) : null;
-                const creatureId = this.actor.getFlag("eqrmss", "petCreatureId");
-                const prof = owner?.system?.petProfiles?.[creatureId];
+                const profileId = profileIdForPet(this.actor);
+                const prof = owner?.system?.petProfiles?.[profileId];
                 if (owner && prof) {
                     const xp = Math.max(0, Math.floor(Number(prof.xp) || 0));
                     const lvl = Math.max(1, Math.min(levelForXp(xp),
