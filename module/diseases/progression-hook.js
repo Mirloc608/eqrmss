@@ -27,6 +27,8 @@
 // ============================================================
 
 import { rrTargetNumber, rrOpenEnded } from "../spells/base-spell.js";
+import { spellEffectsOf } from "../spells/spell-mapping.js";
+import { cureGradeForSpell, spellCuresDisease, planCastCure } from "./cast-cure.js";
 import { getDisease, effectiveLevel } from "./diseases.js";
 import { diseaseCatalog, diseaseResistFor } from "./transmission-hook.js";
 import {
@@ -376,4 +378,62 @@ export async function applyDiseaseTreatment(actor, diseaseKey, action = {}) {
     await syncDiseaseEffects(base, catalog);
     await postDiseaseCard(base, `${name} — ${base.name}`, lines);
     return `${name}: ${state.counters} counters remain.`;
+}
+
+// ------------------------------------------------------------
+// Cast-flow curing (Stage 4B): the spell surface for the
+// same treatment engine. cast-spell.js calls this from the
+// announced-cast path — the path every mapped cure spell
+// takes (they classify as kind "later": cure-only payloads)
+// — when the spell's name is in the cast-cure mapping.
+// Returns HTML lines for the CAST card (no card of its own,
+// unlike the sheet treatments above), or "" when the cast
+// has nothing to say: unmapped spell, a mapped name whose
+// payload carries no disease cure, or a target with no
+// disease states.
+// ------------------------------------------------------------
+
+/**
+ * Apply a mapped Cure Disease-family cast to the target's
+ * disease states. The grade applies to EACH disease the
+ * target carries (planCastCure), through applyCureGrade —
+ * the identical caps / terminal rule / cure-at-zero the
+ * sheet buttons use. No RR: a beneficial cure on a willing
+ * target, matching the treatments. State writes go through
+ * the same write + Stage 4A effect sync as every other
+ * disease mutation.
+ *
+ * The ownership gate mirrors the heal branch of the cast
+ * flow (target.isOwner || GM): a caster cures actors their
+ * client controls; curing someone else's actor is the GM's.
+ */
+export async function applyCastDiseaseCure(target, spellItem) {
+    const base = baseActorOf(target);
+    if (!base) return "";
+    const gradeKey = cureGradeForSpell(spellItem?.name);
+    if (!gradeKey) return "";
+    if (!spellCuresDisease(spellEffectsOf(spellItem))) return "";
+    const diseases = base.system?.status?.diseases;
+    if (!Array.isArray(diseases) || !diseases.length) return "";
+    const grade = CURE_GRADES[gradeKey];
+    if (!(base.isOwner || globalThis.game?.user?.isGM)) {
+        return `<p><em>Disease cure not applied — you don't control ${esc(base.name)}.</em></p>`;
+    }
+    const plan = planCastCure(diseases, gradeKey);
+    if (!plan.results.length) return "";
+    if (plan.changed) {
+        await base.update({ "system.status.diseases": plan.states });
+        await syncDiseaseEffects(base);
+    }
+    const lines = [];
+    for (const r of plan.results) {
+        if (r.blocked) {
+            lines.push(`<p><strong>${esc(grade.label)}</strong> cannot treat <strong>${esc(r.name)}</strong> — the disease is <strong>terminal</strong>; only a Critical-grade cure (or Undisease) can.</p>`);
+            continue;
+        }
+        lines.push(`<p><strong>${esc(grade.label)}</strong> strips <strong>${r.removed}</strong> Disease Counter${r.removed === 1 ? "" : "s"} from ${esc(r.name)} (${r.countersFrom} → ${r.countersTo}).</p>`);
+        if (r.terminalCleared) lines.push(`<p>${esc(r.name)} is no longer terminal (${r.countersTo} counters).</p>`);
+        if (r.cured) lines.push(`<p><strong>${esc(r.name)} is cured.</strong></p>`);
+    }
+    return lines.join("");
 }

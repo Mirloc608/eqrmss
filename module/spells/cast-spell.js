@@ -36,6 +36,7 @@
 
 import { combatCard } from "../combat/chat-card.js";
 import { classifySpell, directedSpellsOB, spellEffectsOf } from "./spell-mapping.js";
+import { cureGradeForSpell } from "../diseases/cast-cure.js";
 import { applySpellBuffs } from "./spell-buffs.js";
 import { applyInvisibility, invisTypeOf, breakInvisibility, canSenseTarget } from "./invisibility.js";
 import { applyLevitate } from "./levitate.js";
@@ -1181,18 +1182,36 @@ async function castSpellInner(actor, spellItem, opts = {}) {
             manaNote += ` Reclaimed ${restored} mana (now ${target}).`;
         }
     }
+    // Disease curing (Stage 4B, 2026-12-02): a mapped Cure
+    // Disease-family spell strips Disease Counters from the
+    // target's disease STATES through the Stage 3 treatment
+    // engine (module/diseases/cast-cure.js holds the name ->
+    // grade mapping; progression-hook.js executes). This is
+    // the cast surface for the same grades the sheet buttons
+    // apply — no second removal implementation. Unmapped
+    // spells and disease-free targets produce no note; the
+    // cure components' existing behavior (nothing in this
+    // flow; DoT removal only in the item-effects pipeline)
+    // is untouched.
+    let diseaseCureNote = "";
+    if (cureGradeForSpell(name)) {
+        try {
+            const { applyCastDiseaseCure } = await import("../diseases/progression-hook.js");
+            diseaseCureNote = await applyCastDiseaseCure(buffTarget, spellItem);
+        } catch (e) { console.error("EQRMSS | cast disease cure failed", e); }
+    }
     // Suppress the "announced" line if the buff/regen/invis/levitate/illusion/
     // teleport/summon/vision/memblur/pacify/faction/dispel/feign/vampiric/identify/shrink/pet pipeline already produced output (2026-10-07: redundant when buffs
     // applied or were blocked by stacking — the pipeline's own message says
     // what happened).
-    const announcedLine = (regenNote || buffNote || invisNote || levNote || illusionNote || teleportNote || summonNote || visionNote || memblurNote || pacifyNote || factionNote || dispelNote || feignNote || vampiricNote || identifyNote || shrinkNote || warderNote || petNote || familiarNote || reclaimNote)
+    const announcedLine = (regenNote || buffNote || invisNote || levNote || illusionNote || teleportNote || summonNote || visionNote || memblurNote || pacifyNote || factionNote || dispelNote || feignNote || vampiricNote || identifyNote || shrinkNote || warderNote || petNote || familiarNote || reclaimNote || diseaseCureNote)
         ? ""
         : `<p><em>Cast announced — ${note}.</em></p>`;
     await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor }),
         content: combatCard("Spellcasting", `
             <h2>${esc(actor.name)} casts ${esc(name)}</h2>
-            ${esfNote}${wornNote}${regenNote}${buffNote}${invisNote}${levNote}${illusionNote}${teleportNote}${summonNote}${visionNote}${memblurNote}${pacifyNote}${factionNote}${dispelNote}${feignNote}${vampiricNote}${identifyNote}${shrinkNote}${warderNote}${petNote}${familiarNote}${reclaimNote}${announcedLine}<p><em>${manaNote.trim()}</em></p>`)
+            ${esfNote}${wornNote}${regenNote}${buffNote}${invisNote}${levNote}${illusionNote}${teleportNote}${summonNote}${visionNote}${memblurNote}${pacifyNote}${factionNote}${dispelNote}${feignNote}${vampiricNote}${identifyNote}${shrinkNote}${warderNote}${petNote}${familiarNote}${reclaimNote}${diseaseCureNote}${announcedLine}<p><em>${manaNote.trim()}</em></p>`)
     });
     // Era Capstones (2026-10-09): check triggered capstone effects on spell cast.
     // Detects mez/stun/charm from spell name and effect text.
