@@ -245,6 +245,103 @@
 .application.sheet.eqrmss.actor.player .tab[data-group="primary"] {
   padding: 10px 12px;
 }
+
+/* ============================================================
+   PLAYER SHEET — RIGHT-EDGE TAB RAIL (David, 2026-12-02)
+   The tab nav moves from the horizontal strip under the header
+   to a vertical rail on the right edge of the sheet, labels
+   rotated binder-divider style. Placement/style ONLY: the nav
+   markup (parts/actor-tabs.html), the data-tab wiring, and the
+   tabs helper are untouched, so tab behavior is unchanged.
+   Scoped to .actor.player like the rest of this theme — NPC,
+   pet, and item sheets keep their horizontal bars.
+
+   Layout: the window content becomes a 2x2 grid — header across
+   the top, the active tab panel filling the body cell, and the
+   nav in a fixed 36px rail cell on the right. Inactive panels
+   are display:none (existing .active rule), so only the active
+   panel ever occupies the body cell.
+   ============================================================ */
+.application.sheet.eqrmss.actor.player .window-content {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "eqrmss-sheet-header eqrmss-sheet-header"
+    "eqrmss-sheet-body eqrmss-sheet-rail";
+}
+.application.sheet.eqrmss.actor.player .sheet-header {
+  grid-area: eqrmss-sheet-header;
+}
+.application.sheet.eqrmss.actor.player .tab[data-group="primary"] {
+  grid-area: eqrmss-sheet-body;
+  min-width: 0;
+}
+
+/* The rail itself: the old bar's leather gradient turned
+   sideways, its double border moved to the left seam. On a
+   window too short for every label, the rail scrolls internally
+   (scrollbar hidden) — it never scrolls away with the content
+   and no label is permanently clipped. */
+.application.sheet.eqrmss.actor.player .sheet-tabs {
+  grid-area: eqrmss-sheet-rail;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 3px;
+  background: linear-gradient(90deg, #5d4827, #7d6540 55%, #4c3a1f);
+  border-bottom: none;
+  border-left: 3px double #3c2c14;
+  box-shadow: -2px 0 5px rgba(40,25,10,.35);
+  padding: 8px 2px 8px 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.application.sheet.eqrmss.actor.player .sheet-tabs::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Binder tabs: labels read BOTTOM-TO-TOP. writing-mode
+   vertical-rl lays text top-to-bottom; the 180deg flip reverses
+   it to the binder-divider convention for a right-edge rail.
+   The flip also mirrors physical edges, so the border/radius
+   below are declared pre-flip: border-right:none and the
+   left-hand radii land on the visual right (outer) edge, and
+   the tab's visual left (content) edge stays borderless so the
+   active tab reads as growing out of the content area.
+   Padding is symmetric so the flip cannot unbalance it. */
+.application.sheet.eqrmss.actor.player .sheet-tabs .item {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  flex: 0 0 auto;
+  text-align: center;
+  font-size: 0.8em;
+  letter-spacing: 0.5px;
+  color: #d9c08f;
+  background: linear-gradient(270deg, rgba(46,32,14,.5), rgba(46,32,14,.22));
+  padding: 10px 3px;
+  border: 1px solid rgba(60,44,20,.65);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset 0 0 6px rgba(40,25,10,.35);
+}
+.application.sheet.eqrmss.actor.player .sheet-tabs .item:hover {
+  color: #fff3cf;
+  background: linear-gradient(270deg, rgba(46,32,14,.32), rgba(46,32,14,.1));
+}
+.application.sheet.eqrmss.actor.player .sheet-tabs .item.active {
+  color: #3a2a18;
+  background: linear-gradient(270deg, #f7eed3, #ecd9ab);
+  border: 1px solid #3c2c14;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-weight: bold;
+  box-shadow: inset 0 0 8px rgba(95,74,47,.25);
+}
+
 .application.sheet.eqrmss.actor.player .panel {
   background: rgba(255,250,232,.5);
   border: 2px solid rgba(95,74,47,.6);
