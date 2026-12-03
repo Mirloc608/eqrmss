@@ -42,19 +42,24 @@
 //                                cap, but the payload is a
 //                                FINITE 36, so it maps to the
 //                                highest finite grade:
-//                                Serious. Calling it Critical
-//                                would silently upgrade it to
-//                                unlimited removal + terminal
-//                                access, which its data does
-//                                not say. David can overrule
-//                                this one line to Critical.
+//                                Serious (builder's call; it
+//                                stands — David's 2026-12-02
+//                                Critical ruling covered
+//                                Eradicate only).
 //   Eradicate Disease   2 x 30  (7 class variants, levels
 //                                52-76; the paladin variant is
 //                                2 x 5 — a data quirk, the
-//                                name is the spell) — same
-//                                reasoning as Abolish:
-//                                Serious, flagged as the
-//                                strongest Critical candidate.
+//                                name is the spell) —
+//                                CRITICAL, by David's ruling
+//                                (2026-12-02): Eradicate
+//                                completely cures — it removes
+//                                ALL counters and may treat
+//                                terminal diseases. This
+//                                overrules the builder's
+//                                original Serious assignment
+//                                (the data is a finite 2 x 30;
+//                                the ruling, not the data,
+//                                makes it Critical).
 //
 // NOT mapped, deliberately:
 //   - The other ~146 spell names carrying cure:disease
@@ -68,8 +73,9 @@
 //   - "Radiant Cure" (§3.2's group cure) and "Undisease" /
 //     "Remove Disease" (§3.3) have NO records anywhere in
 //     the spell data the system loads — there is nothing to
-//     map. See the Stage 4B notes for what creating the
-//     Undisease data would take.
+//     map. Undisease is an RMSS artifact, not an EQ spell
+//     (David, 2026-12-02): no spell record will be created
+//     for it; it remains only as the GM sheet treatment.
 // ============================================================
 
 import { applyCureGrade, CURE_GRADES } from "./progression.js";
@@ -81,7 +87,7 @@ export const CURE_SPELL_GRADES = {
     "cure disease": "minor",
     "counteract disease": "moderate",
     "abolish disease": "serious",
-    "eradicate disease": "serious"
+    "eradicate disease": "critical"
 };
 
 export function normalizeSpellName(name) {

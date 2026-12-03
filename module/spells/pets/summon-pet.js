@@ -675,6 +675,10 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
         name: petName,
         type: "pet",
         img: petImg,
+        // Token art follows the portrait (2026-12-02): without a prototype
+        // texture, tokens derived from this actor fall back to Foundry's
+        // default placeholder icon.
+        prototypeToken: { texture: { src: petImg } },
         system: {
             hits: { base: stats.hits, value: 0, max: stats.hits },
             attributes: { level: { value: petLevel } },
@@ -767,6 +771,7 @@ export async function summonPet(caster, petId, spellName, spellManaCost, spellLe
             const tokenData = {
                 name: petName,
                 actorId: petActor.id,
+                texture: { src: petImg },
                 x: tx,
                 y: ty,
                 disposition: disp,
