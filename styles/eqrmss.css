@@ -911,6 +911,130 @@
   box-shadow: inset 0 0 8px rgba(95,74,47,.25);
 }
 
+/* ============================================================
+   NPC SHEET — TABS + RIGHT-EDGE TAB RAIL (David, 2026-12-03)
+   The NPC sheet's stacked panels move into three tab pages —
+   Details (Factions) / Combat (Special Attacks, Weapons &
+   Attacks, Combat Options, Damage by Location) / Status
+   (Conditions, Diseases, Disease Exposure, Hate List) — with
+   the nav on the same right-edge binder rail as the player and
+   pet sheets. The name banner + medallions stay pinned in the
+   header area and the drop hint stays pinned under the body,
+   both outside the tab pages. Panel markup, classes, data-*
+   attributes, and conditionals are unchanged — the panels are
+   only re-parented into .tab containers, and tab switching is
+   the shared EQRMSSActorTabsHelper the base sheet class
+   already activates on render. Scoped to .actor.npc — the
+   player and pet rails are unreachable from here.
+
+   Layout mirrors the pet sheet's form grid (the NPC sheet is
+   likewise a single-form sheet): the form becomes the grid —
+   header across the top, the .sheet-body in the body cell,
+   the nav in a fixed 36px rail cell on the right, and the
+   drop hint across the foot. The form's own parchment chrome
+   comes from the template's inline .npc-grand styles; the
+   grid rule below supersedes its flex-column/whole-form
+   scroll, and the form's right padding is zeroed so the rail
+   sits on the sheet's edge like the other two sheets — the
+   header, body, and foot cells carry the 12px right inset
+   instead. The active tab page scrolls internally via the
+   existing .tab[data-group="primary"].active rule.
+   ============================================================ */
+.application.sheet.eqrmss.actor.npc .window-content > form {
+  display: grid !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "eqrmss-npc-header eqrmss-npc-header"
+    "eqrmss-npc-body eqrmss-npc-rail"
+    "eqrmss-npc-foot eqrmss-npc-foot";
+  padding-right: 0;
+}
+.application.sheet.eqrmss.actor.npc .npc-header {
+  grid-area: eqrmss-npc-header;
+  min-width: 0;
+  padding-right: 12px;
+}
+.application.sheet.eqrmss.actor.npc .sheet-body {
+  grid-area: eqrmss-npc-body;
+  min-width: 0;
+  padding: 0 6px 0 0 !important;
+}
+.application.sheet.eqrmss.actor.npc .npc-drop-hint {
+  grid-area: eqrmss-npc-foot;
+  margin-right: 12px;
+}
+
+/* The rail itself: values identical to the player/pet blocks —
+   the sideways leather gradient, the double border moved to
+   the left seam. Only three short labels, but the rail still
+   scrolls internally (scrollbar hidden) if a short window
+   cannot fit them — it never scrolls away with the content
+   and no label is permanently clipped. */
+.application.sheet.eqrmss.actor.npc .sheet-tabs {
+  grid-area: eqrmss-npc-rail;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 3px;
+  background: linear-gradient(90deg, #5d4827, #7d6540 55%, #4c3a1f);
+  border-bottom: none;
+  border-left: 3px double #3c2c14;
+  box-shadow: -2px 0 5px rgba(40,25,10,.35);
+  padding: 8px 2px 8px 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.application.sheet.eqrmss.actor.npc .sheet-tabs::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Binder tabs: labels read BOTTOM-TO-TOP, exactly as the
+   player/pet rails — writing-mode vertical-rl lays text
+   top-to-bottom and the 180deg flip reverses it to the
+   binder-divider convention for a right-edge rail. The flip
+   also mirrors physical edges, so the border/radius below
+   are declared pre-flip: border-right:none and the left-hand
+   radii land on the visual right (outer) edge, and the tab's
+   visual left (content) edge stays borderless so the active
+   tab reads as growing out of the content area. Padding is
+   symmetric so the flip cannot unbalance it. */
+.application.sheet.eqrmss.actor.npc .sheet-tabs .item {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  flex: 0 0 auto;
+  text-align: center;
+  font-size: 0.8em;
+  letter-spacing: 0.5px;
+  color: #d9c08f;
+  background: linear-gradient(270deg, rgba(46,32,14,.5), rgba(46,32,14,.22));
+  padding: 10px 3px;
+  border: 1px solid rgba(60,44,20,.65);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset 0 0 6px rgba(40,25,10,.35);
+}
+.application.sheet.eqrmss.actor.npc .sheet-tabs .item:hover {
+  color: #fff3cf;
+  background: linear-gradient(270deg, rgba(46,32,14,.32), rgba(46,32,14,.1));
+}
+.application.sheet.eqrmss.actor.npc .sheet-tabs .item.active {
+  color: #3a2a18;
+  background: linear-gradient(270deg, #f7eed3, #ecd9ab);
+  border: 1px solid #3c2c14;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-weight: bold;
+  box-shadow: inset 0 0 8px rgba(95,74,47,.25);
+}
+
 /* Pet panels, tables, headings: character-sheet parchment look */
 .application.sheet.eqrmss.actor.pet-sheet .panel {
   background: rgba(255,250,232,.5);

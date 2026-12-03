@@ -145,6 +145,7 @@
     }
   </style>
 
+  <header class="npc-header">
   <div class="npc-banner">
     <div class="npc-eyebrow">EverQuest &middot; Rolemaster</div>
     <input name="name" type="text" value="{{actor.name}}"/>
@@ -177,23 +178,16 @@
       <div class="npc-mlab">Missile DB</div>
     </div>
   </div>
+  </header>
 
-  <div class="npc-conditions">
-    <span class="npc-cond-title">Conditions</span>
-    {{#if system.status.dead}}<span class="npc-chip bad">Dead</span>{{/if}}
-    {{#if system.status.unconscious}}<span class="npc-chip bad">Unconscious</span>{{/if}}
-    {{#if system.status.exhausted}}<span class="npc-chip bad">Exhausted</span>{{/if}}
-    {{#if system.status.stun.downOrOut}}<span class="npc-chip bad">Down or out {{system.status.stun.downOrOut}}</span>{{/if}}
-    {{#if system.status.stun.stunNoParry}}<span class="npc-chip bad">Stunned, no parry {{system.status.stun.stunNoParry}}</span>{{/if}}
-    {{#if system.status.stun.stunned}}<span class="npc-chip">Stunned {{system.status.stun.stunned}}</span>{{/if}}
-    {{#if system.status.bleed.perRound}}<span class="npc-chip bad">Bleeding {{system.status.bleed.perRound}}/rnd</span>{{/if}}
-    {{#if system.status.actionPenalty.value}}<span class="npc-chip">{{system.status.actionPenalty.value}} all actions</span>{{/if}}
-    {{#if system.status.parrying}}<span class="npc-chip">Parrying +{{system.status.parryDB}}{{#if system.status.parryTargetName}} vs {{system.status.parryTargetName}}{{/if}}</span>{{/if}}
-    {{#if system.status.missileParryDB}}<span class="npc-chip">Missile parry +{{system.status.missileParryDB}}</span>{{/if}}
-    {{#if system.status.cqcTargetName}}<span class="npc-chip">Close quarters vs {{system.status.cqcTargetName}}</span>{{/if}}
-    {{#unless system.status.dead}}{{#unless system.status.exhausted}}{{#unless system.status.unconscious}}{{#unless system.status.stun.downOrOut}}{{#unless system.status.stun.stunNoParry}}{{#unless system.status.stun.stunned}}{{#unless system.status.bleed.perRound}}{{#unless system.status.actionPenalty.value}}{{#unless system.status.parrying}}{{#unless system.status.missileParryDB}}{{#unless system.status.cqcTargetName}}<span class="npc-chip dim">No conditions</span>{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}
-  </div>
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item active" data-tab="details">Details</a>
+    <a class="item" data-tab="combat">Combat</a>
+    <a class="item" data-tab="status">Status</a>
+  </nav>
 
+  <section class="sheet-body">
+    <div class="tab active" data-group="primary" data-tab="details">
   <div class="npc-panel">
     <div class="npc-panel-head">Factions</div>
     <div style="padding: 6px 10px;">
@@ -209,82 +203,9 @@
       {{/if}}
     </div>
   </div>
-
-  {{#if diseases.length}}
-  <div class="npc-panel">
-    <div class="npc-panel-head">Diseases</div>
-    <div style="padding: 6px 10px;">
-      {{#each diseases}}
-      <div class="disease-row" style="border-top: 1px solid rgba(95,74,47,.25); padding: 6px 0;">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <strong>{{this.name}}</strong>
-          <span>{{this.statusText}}</span>
-        </div>
-        <div style="font-size: 0.9em; opacity: 0.85;">
-          <span>Tier: {{this.tierLabel}}</span> &middot; <span>Counters: {{this.counters}}</span>{{#if this.nextDueText}} &middot; <span>{{this.nextDueText}}</span>{{/if}}
-        </div>
-        {{#if this.effectText}}
-        <p style="margin: 4px 0 0; font-size: 0.9em;"><em>{{this.effectText}}</em></p>
-        {{/if}}
-        {{#if ../items.isGM}}
-        <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px;">
-          <label style="font-size: 0.85em;">Care:
-            <select class="disease-care-select" data-disease-key="{{this.key}}">
-              {{#each this.careOptions}}
-              <option value="{{this.key}}"{{#if this.selected}} selected{{/if}}>{{this.label}} ({{#if this.modifier}}+{{/if}}{{this.modifier}})</option>
-              {{/each}}
-            </select>
-          </label>
-          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="minor" title="Cure Disease — Minor: removes up to 5 counters">Cure Minor</button>
-          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="moderate" title="Cure Disease — Moderate: removes up to 12 counters">Cure Moderate</button>
-          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="serious" title="Cure Disease — Serious: removes up to 20 counters">Cure Serious</button>
-          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="critical" title="Cure Disease — Critical: removes all counters; the only grade that can treat a terminal disease">Cure Critical</button>
-          <button type="button" class="disease-treat-undisease" data-disease-key="{{this.key}}" title="Undisease: prompts for caster level, rolls the Disease RR, strips counters by the conversion">Undisease</button>
-        </div>
-        {{/if}}
-      </div>
-      {{/each}}
     </div>
-  </div>
-  {{/if}}
 
-  {{!-- Disease exposure (Stage 4D): GM-only, outside the
-       diseases panel (which renders only for the already
-       diseased). Guard: items.isGM at this template's root,
-       the flag the disease rows read one level down. --}}
-  {{#if items.isGM}}
-  <div class="npc-panel">
-    <div class="npc-panel-head">Disease Exposure</div>
-    <div style="padding: 6px 10px;">
-      <button type="button" class="disease-expose" title="GM: expose this character to an environmental disease (swamp water, miasma, leeches) — rolls the Disease RR; the disease's natural-exposure onset applies">Expose to environmental disease…</button>
-    </div>
-  </div>
-  {{/if}}
-
-  <div class="npc-panel">
-    <div class="npc-panel-head">Hate List</div>
-    <div style="padding: 6px 10px;">
-      {{#if hateList.length}}
-      <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
-        <thead><tr style="text-align: left; color: #6d5228;"><th>Attacker</th><th style="text-align: right;">Damage</th><th style="text-align: right;">Debuffs</th><th style="text-align: right;">Heal</th><th style="text-align: right;">Last Rnd</th></tr></thead>
-        <tbody>
-          {{#each hateList}}
-          <tr style="border-top: 1px dashed rgba(95,74,47,.3);">
-            <td>{{this.name}}</td>
-            <td style="text-align: right;">{{this.damage}}</td>
-            <td style="text-align: right;">{{this.debuffs}}</td>
-            <td style="text-align: right;">{{this.heal}}</td>
-            <td style="text-align: right;">{{this.lastRound}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-      {{else}}
-        <div class="npc-none">No grudges held</div>
-      {{/if}}
-    </div>
-  </div>
-
+    <div class="tab" data-group="primary" data-tab="combat">
   <div class="npc-panel">
     <div class="npc-panel-head">Special Attacks</div>
     <div style="padding: 6px 10px;">
@@ -418,6 +339,101 @@
       </tbody>
     </table>
   </div>
+    </div>
+
+    <div class="tab" data-group="primary" data-tab="status">
+  <div class="npc-conditions">
+    <span class="npc-cond-title">Conditions</span>
+    {{#if system.status.dead}}<span class="npc-chip bad">Dead</span>{{/if}}
+    {{#if system.status.unconscious}}<span class="npc-chip bad">Unconscious</span>{{/if}}
+    {{#if system.status.exhausted}}<span class="npc-chip bad">Exhausted</span>{{/if}}
+    {{#if system.status.stun.downOrOut}}<span class="npc-chip bad">Down or out {{system.status.stun.downOrOut}}</span>{{/if}}
+    {{#if system.status.stun.stunNoParry}}<span class="npc-chip bad">Stunned, no parry {{system.status.stun.stunNoParry}}</span>{{/if}}
+    {{#if system.status.stun.stunned}}<span class="npc-chip">Stunned {{system.status.stun.stunned}}</span>{{/if}}
+    {{#if system.status.bleed.perRound}}<span class="npc-chip bad">Bleeding {{system.status.bleed.perRound}}/rnd</span>{{/if}}
+    {{#if system.status.actionPenalty.value}}<span class="npc-chip">{{system.status.actionPenalty.value}} all actions</span>{{/if}}
+    {{#if system.status.parrying}}<span class="npc-chip">Parrying +{{system.status.parryDB}}{{#if system.status.parryTargetName}} vs {{system.status.parryTargetName}}{{/if}}</span>{{/if}}
+    {{#if system.status.missileParryDB}}<span class="npc-chip">Missile parry +{{system.status.missileParryDB}}</span>{{/if}}
+    {{#if system.status.cqcTargetName}}<span class="npc-chip">Close quarters vs {{system.status.cqcTargetName}}</span>{{/if}}
+    {{#unless system.status.dead}}{{#unless system.status.exhausted}}{{#unless system.status.unconscious}}{{#unless system.status.stun.downOrOut}}{{#unless system.status.stun.stunNoParry}}{{#unless system.status.stun.stunned}}{{#unless system.status.bleed.perRound}}{{#unless system.status.actionPenalty.value}}{{#unless system.status.parrying}}{{#unless system.status.missileParryDB}}{{#unless system.status.cqcTargetName}}<span class="npc-chip dim">No conditions</span>{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}{{/unless}}
+  </div>
+
+  {{#if diseases.length}}
+  <div class="npc-panel">
+    <div class="npc-panel-head">Diseases</div>
+    <div style="padding: 6px 10px;">
+      {{#each diseases}}
+      <div class="disease-row" style="border-top: 1px solid rgba(95,74,47,.25); padding: 6px 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <strong>{{this.name}}</strong>
+          <span>{{this.statusText}}</span>
+        </div>
+        <div style="font-size: 0.9em; opacity: 0.85;">
+          <span>Tier: {{this.tierLabel}}</span> &middot; <span>Counters: {{this.counters}}</span>{{#if this.nextDueText}} &middot; <span>{{this.nextDueText}}</span>{{/if}}
+        </div>
+        {{#if this.effectText}}
+        <p style="margin: 4px 0 0; font-size: 0.9em;"><em>{{this.effectText}}</em></p>
+        {{/if}}
+        {{#if ../items.isGM}}
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px;">
+          <label style="font-size: 0.85em;">Care:
+            <select class="disease-care-select" data-disease-key="{{this.key}}">
+              {{#each this.careOptions}}
+              <option value="{{this.key}}"{{#if this.selected}} selected{{/if}}>{{this.label}} ({{#if this.modifier}}+{{/if}}{{this.modifier}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="minor" title="Cure Disease — Minor: removes up to 5 counters">Cure Minor</button>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="moderate" title="Cure Disease — Moderate: removes up to 12 counters">Cure Moderate</button>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="serious" title="Cure Disease — Serious: removes up to 20 counters">Cure Serious</button>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="critical" title="Cure Disease — Critical: removes all counters; the only grade that can treat a terminal disease">Cure Critical</button>
+          <button type="button" class="disease-treat-undisease" data-disease-key="{{this.key}}" title="Undisease: prompts for caster level, rolls the Disease RR, strips counters by the conversion">Undisease</button>
+        </div>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Disease exposure (Stage 4D): GM-only, outside the
+       diseases panel (which renders only for the already
+       diseased). Guard: items.isGM at this template's root,
+       the flag the disease rows read one level down. --}}
+  {{#if items.isGM}}
+  <div class="npc-panel">
+    <div class="npc-panel-head">Disease Exposure</div>
+    <div style="padding: 6px 10px;">
+      <button type="button" class="disease-expose" title="GM: expose this character to an environmental disease (swamp water, miasma, leeches) — rolls the Disease RR; the disease's natural-exposure onset applies">Expose to environmental disease…</button>
+    </div>
+  </div>
+  {{/if}}
+
+  <div class="npc-panel">
+    <div class="npc-panel-head">Hate List</div>
+    <div style="padding: 6px 10px;">
+      {{#if hateList.length}}
+      <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+        <thead><tr style="text-align: left; color: #6d5228;"><th>Attacker</th><th style="text-align: right;">Damage</th><th style="text-align: right;">Debuffs</th><th style="text-align: right;">Heal</th><th style="text-align: right;">Last Rnd</th></tr></thead>
+        <tbody>
+          {{#each hateList}}
+          <tr style="border-top: 1px dashed rgba(95,74,47,.3);">
+            <td>{{this.name}}</td>
+            <td style="text-align: right;">{{this.damage}}</td>
+            <td style="text-align: right;">{{this.debuffs}}</td>
+            <td style="text-align: right;">{{this.heal}}</td>
+            <td style="text-align: right;">{{this.lastRound}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      {{else}}
+        <div class="npc-none">No grudges held</div>
+      {{/if}}
+    </div>
+  </div>
+    </div>
+  </section>
 
   <div class="npc-drop-hint">Drop equipment here</div>
 </form>
