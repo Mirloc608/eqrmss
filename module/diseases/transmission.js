@@ -37,6 +37,7 @@ import {
     getDisease, effectiveLevel, severityCountersFor,
     undeadFormOf, SEVERITY_ORDER, ZOMBIE_ROT_KEY
 } from "./diseases.js";
+import { diseaseImmunityFor } from "./immunity.js";
 
 // ------------------------------------------------------------
 // Natural attack kinds
@@ -297,6 +298,9 @@ export function vectorAllows(record, facts = {}) {
  * Decide whether one resolved attack transmits a disease.
  * ctx: {
  *   attacker: { creatureType, raceKey, raceName, storedDiseased },
+ *   victim:   { creatureType, raceKey, raceName, family }
+ *             (Stage 4C: the immunity gate's identity —
+ *             immunity.js victimIdentityOf assembles it),
  *   weapon:   { weaponType, weaponTemplate, attackTable, weaponName, missile },
  *   targeted, hasCrit, critTypes, causesBleeding, concussionHits,
  *   hitLocationKey, coveredSlots, targetArmorType
@@ -307,6 +311,14 @@ export function vectorAllows(record, facts = {}) {
  */
 export function transmissionDecision(ctx = {}, catalog = null) {
     const no = (reason, extra = {}) => ({ transmit: false, reason, diseaseKey: null, record: null, via: null, attackKind: null, ...extra });
+
+    // Victim immunity (David, 2026-12-02; §2.4 / spec
+    // ruling 7): ghosts, spectres, constructs, clockworks,
+    // skeletons and banshees cannot be infected — the gate
+    // runs before everything else, so no Disease RR is
+    // ever rolled for them (Stage 4C, immunity.js).
+    const immunity = diseaseImmunityFor(ctx.victim ?? {});
+    if (immunity.immune) return no("victim-immune", { form: immunity.form, immunity: immunity.reason });
 
     const transmitter = transmitterFor(ctx.attacker ?? {}, catalog);
     if (!transmitter.transmits) return no(transmitter.reason ?? "not-carrier", { form: transmitter.form });
@@ -435,11 +447,11 @@ export function perDiseaseResistBonus(record, victimRaceKey = "", victimRaceName
  * spell-effect entries). Stage 2 records; Stage 3 owns
  * onset timers, interval RRs, and sheet display.
  */
-export function buildDiseaseState(record, { severityTier, counters, attackerName = "", attackerId = "", exposedAt = null } = {}) {
+export function buildDiseaseState(record, { severityTier, counters, attackerName = "", attackerId = "", exposedAt = null, diseaseLevel = undefined, displayName = undefined } = {}) {
     return {
         diseaseKey: record?.key ?? null,
-        name: record?.name ?? record?.key ?? "Disease",
-        diseaseLevel: effectiveLevel(record),
+        name: displayName ?? record?.name ?? record?.key ?? "Disease",
+        diseaseLevel: diseaseLevel !== undefined ? diseaseLevel : effectiveLevel(record),
         severityTier: severityTier ?? null,
         counters: counters ?? null,
         source: { attackerName: attackerName ?? "", attackerId: attackerId ?? "" },

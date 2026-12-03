@@ -27,8 +27,10 @@
 // ============================================================
 
 import { rrTargetNumber, rrOpenEnded } from "../spells/base-spell.js";
-import { spellEffectsOf } from "../spells/spell-mapping.js";
+import { spellEffectsOf, casterLevelOf } from "../spells/spell-mapping.js";
 import { cureGradeForSpell, spellCuresDisease, planCastCure } from "./cast-cure.js";
+import { spellLineTemplateFor, planSpellLineInfection } from "./spell-line.js";
+import { victimIdentityOf, diseaseImmunityFor, planImmuneStateClearing } from "./immunity.js";
 import { getDisease, effectiveLevel } from "./diseases.js";
 import { diseaseCatalog, diseaseResistFor } from "./transmission-hook.js";
 import {
@@ -196,6 +198,31 @@ export async function syncDiseaseEffects(actor, catalog = null) {
     return true;
 }
 
+/**
+ * Stage 4C — victim immunity clearing (David, 2026-12-02):
+ * an immune actor (ghost / spectre / construct / clockwork /
+ * skeleton / banshee) cannot SUFFER disease either, so any
+ * states it carries are removed wholesale and the Stage 4A
+ * sync releases their live effects. Called from the
+ * world-ready safety net and at the head of every
+ * progression pass, so a state that predates the ruling
+ * (the Skeleton pet's Zombie Rot) clears on world load,
+ * and a state written by any path is cleared at the next
+ * time advance instead of progressing. Returns the cleared
+ * states' names, or null when nothing was cleared.
+ */
+export async function clearDiseaseStatesIfImmune(actor, catalog = null) {
+    const base = baseActorOf(actor);
+    if (!base) return null;
+    const diseases = base.system?.status?.diseases;
+    if (!Array.isArray(diseases) || !diseases.length) return null;
+    const plan = planImmuneStateClearing(victimIdentityOf(base), diseases);
+    if (!plan.changed) return null;
+    await base.update({ "system.status.diseases": plan.states });
+    await syncDiseaseEffects(base, catalog);
+    return plan.cleared;
+}
+
 /** World-load safety net (GM client): re-sync every actor
  *  that carries disease states or leftover disease entries. */
 export async function syncAllDiseaseEffects() {
@@ -207,6 +234,10 @@ export async function syncAllDiseaseEffects() {
         const hasEntries = (actor.system?.status?.spellEffects ?? []).some(e => e?.source === "disease");
         if (!hasStates && !hasEntries) continue;
         try {
+            // Stage 4C: immune actors lose their states
+            // outright; the sync below then has nothing
+            // disease-side left to derive.
+            await clearDiseaseStatesIfImmune(actor, catalog);
             await syncDiseaseEffects(actor, catalog);
         } catch (e) {
             console.error(`EQRMSS | disease effect sync failed for ${actor.name}`, e);
@@ -256,6 +287,20 @@ export async function processDiseaseProgression(worldTime) {
     for (const actor of game.actors) {
         const diseases = actor.system?.status?.diseases;
         if (!Array.isArray(diseases) || !diseases.length) continue;
+        // Stage 4C: an immune actor's states are cleared,
+        // never progressed (it cannot suffer disease).
+        try {
+            const cleared = await clearDiseaseStatesIfImmune(actor, catalog);
+            if (cleared) {
+                await postDiseaseCard(actor, `Disease immunity — ${actor.name}`, [
+                    `<p><strong>${esc(actor.name)}</strong> cannot be affected by disease — cleared: ${cleared.map(esc).join(", ")}.</p>`
+                ]);
+                continue;
+            }
+        } catch (e) {
+            console.error(`EQRMSS | disease immunity clearing failed for ${actor.name}`, e);
+            continue;
+        }
         const list = diseases.map(d => (d && typeof d === "object") ? { ...d } : d);
         let changed = false;
         const pendingCards = [];
@@ -436,4 +481,73 @@ export async function applyCastDiseaseCure(target, spellItem) {
         if (r.cured) lines.push(`<p><strong>${esc(r.name)} is cured.</strong></p>`);
     }
     return lines.join("");
+}
+
+// ------------------------------------------------------------
+// Spell-line infection (Stage 4C): the cast surface for the
+// six scalable spell-line templates. cast-spell.js calls
+// this from the base-spell branch — the track every mapped
+// disease-line spell resolves on (BAR + RR) — for each
+// target that FAILED the spell's own Resistance Roll, with
+// that roll's failure margin. No second RR: the margin
+// drives the standard §2.2 machinery through
+// planSpellLineInfection (spell-line.js). Returns an HTML
+// fragment for the cast card, or "" when the cast has
+// nothing to say: unmapped spell, resisted target (the
+// caller only calls on a failed RR), or an immune target
+// (ghosts / spectres / constructs / clockworks / skeletons
+// / banshees — no state, and no line: immunity is silent,
+// exactly as on the attack path).
+// ------------------------------------------------------------
+
+/**
+ * Lay a spell-line disease state on a target that failed
+ * the casting's Resistance Roll. The spell's ordinary
+ * effects have already applied in the cast flow — the
+ * disease state is in addition. State writes go through
+ * the same write + Stage 4A effect sync as every other
+ * disease mutation, onto the target's BASE actor.
+ *
+ * The ownership gate mirrors Stage 2's transmission hook:
+ * the state is recorded when the casting client controls
+ * the target (owner or GM); otherwise the card line says
+ * so and the GM applies it manually.
+ */
+export async function applyCastDiseaseInfection(caster, target, spellItem, { margin } = {}) {
+    const templateKey = spellLineTemplateFor(spellItem?.name);
+    if (!templateKey) return "";
+    const base = baseActorOf(target);
+    if (!base) return "";
+    // Victim immunity (David, 2026-12-02): no state, no
+    // line — the spell's RR and ordinary effects stand,
+    // the disease simply cannot take hold.
+    if (diseaseImmunityFor(victimIdentityOf(base)).immune) return "";
+    const catalog = await diseaseCatalog();
+    if (!catalog) return "";
+    const plan = planSpellLineInfection({
+        states: base.system?.status?.diseases,
+        catalog,
+        templateKey,
+        margin,
+        diseaseLevel: casterLevelOf(caster),
+        spellName: spellItem?.name ?? "",
+        casterName: caster?.name ?? "",
+        casterId: caster?.id ?? "",
+        exposedAt: Number.isFinite(Number(globalThis.game?.time?.worldTime))
+            ? Number(globalThis.game.time.worldTime) : null
+    });
+    if (!plan) return "";
+    const spellName = spellItem?.name ?? plan.state.name;
+    const tierLabelText = TIER_LABEL[plan.tier] ?? plan.tier;
+    if (plan.already) {
+        return `<p><em>${esc(base.name)} is already infected with <strong>${esc(plan.state.name)}</strong> — the existing infection stands.</em></p>`;
+    }
+    const canApply = !!(base.isOwner || globalThis.game?.user?.isGM);
+    if (canApply) {
+        await base.update({ "system.status.diseases": plan.list });
+        await syncDiseaseEffects(base, catalog);
+    }
+    const onsetNote = plan.record.onset ? `; onset ${esc(plan.record.onset)}` : "";
+    const appliedNote = canApply ? "" : " — not recorded, you don't control the target (apply manually)";
+    return `<p><em>${esc(base.name)} is infected with <strong>${esc(spellName)}</strong> — ${esc(tierLabelText)}, ${plan.counters} Disease Counter${plan.counters === 1 ? "" : "s"}${onsetNote}${appliedNote}.</em></p>`;
 }

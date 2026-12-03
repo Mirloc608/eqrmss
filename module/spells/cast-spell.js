@@ -37,6 +37,7 @@
 import { combatCard } from "../combat/chat-card.js";
 import { classifySpell, directedSpellsOB, spellEffectsOf } from "./spell-mapping.js";
 import { cureGradeForSpell } from "../diseases/cast-cure.js";
+import { spellLineTemplateFor } from "../diseases/spell-line.js";
 import { applySpellBuffs } from "./spell-buffs.js";
 import { applyInvisibility, invisTypeOf, breakInvisibility, canSenseTarget } from "./invisibility.js";
 import { applyLevitate } from "./levitate.js";
@@ -714,6 +715,24 @@ async function castSpellInner(actor, spellItem, opts = {}) {
                         const chance = Number(eff?.amount) || 50;
                         effectNote += await applyMemblur(actor, baseTarget, chance, name);
                     }
+                }
+                // Spell-line disease infection (Stage 4C, 2026-12-02):
+                // a mapped disease-line spell (module/diseases/
+                // spell-line.js) whose target failed THIS roll also
+                // lays down a disease state from the line's catalog
+                // template. No second RR — the failure margin of the
+                // roll just resolved drives the §2.2 machinery. The
+                // spell's ordinary effects above are untouched; the
+                // disease state is in addition. Immune targets
+                // (ghosts / spectres / constructs / clockworks /
+                // skeletons / banshees) take no state and no line.
+                if (spellLineTemplateFor(name)) {
+                    try {
+                        const { applyCastDiseaseInfection } = await import("../diseases/progression-hook.js");
+                        effectNote += await applyCastDiseaseInfection(actor, baseTarget, spellItem, {
+                            margin: (Number(res.rr?.need) || 0) - (Number(res.rr?.total) || 0)
+                        });
+                    } catch (e) { console.error("EQRMSS | cast disease infection failed", e); }
                 }
             }
             body += `<h3>${esc(baseTarget.name)}</h3>${res.html}${effectNote}`;

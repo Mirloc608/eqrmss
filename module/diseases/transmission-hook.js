@@ -28,6 +28,7 @@ import {
     transmissionDecision, startingSeverity, countersForTier,
     perDiseaseResistBonus, buildDiseaseState, addDiseaseState
 } from "./transmission.js";
+import { victimIdentityOf } from "./immunity.js";
 import { isWorn } from "../utils/equipment/equipment-utils.js";
 
 // Catalog memo: attacks are infrequent and the catalog is
@@ -139,6 +140,10 @@ export async function resolveDiseaseTransmission(ctx = {}) {
             raceName: attacker.system?.fixed_info?.race ?? "",
             storedDiseased: attacker.system?.details?.diseased ?? null
         },
+        // Stage 4C: the victim's identity for the immunity
+        // gate (ghosts / spectres / constructs / clockworks /
+        // skeletons / banshees never roll the Disease RR).
+        victim: victimIdentityOf(targetActor),
         weapon: {
             weaponType,
             weaponTemplate: sys.weaponTemplate ?? "",
