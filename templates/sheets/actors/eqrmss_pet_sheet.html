@@ -192,6 +192,46 @@
         </div>
       </div>
     </div>
+
+    {{!-- Diseases (Stage 4A): same rows as the player Status tab.
+         The GM guard reads the ROOT isGM, which the pet sheet's
+         context preparation sets explicitly (this context has no
+         items.isGM — do not copy that guard here). --}}
+    {{#if diseases.length}}
+    <div class="panel" style="margin-top: 10px;">
+      <h3>Diseases</h3>
+      {{#each diseases}}
+      <div class="disease-row" style="border-top: 1px solid rgba(0,0,0,0.1); padding: 6px 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <strong>{{this.name}}</strong>
+          <span>{{this.statusText}}</span>
+        </div>
+        <div style="font-size: 0.9em; opacity: 0.85;">
+          <span>Tier: {{this.tierLabel}}</span> &middot; <span>Counters: {{this.counters}}</span>{{#if this.nextDueText}} &middot; <span>{{this.nextDueText}}</span>{{/if}}
+        </div>
+        {{#if this.effectText}}
+        <p style="margin: 4px 0 0; font-size: 0.9em;"><em>{{this.effectText}}</em></p>
+        {{/if}}
+        {{#if ../isGM}}
+        <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px;">
+          <label style="font-size: 0.85em;">Care:
+            <select class="disease-care-select" data-disease-key="{{this.key}}">
+              {{#each this.careOptions}}
+              <option value="{{this.key}}"{{#if this.selected}} selected{{/if}}>{{this.label}} ({{#if this.modifier}}+{{/if}}{{this.modifier}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="minor" title="Cure Disease — Minor: removes up to 5 counters">Cure Minor</button>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="moderate" title="Cure Disease — Moderate: removes up to 12 counters">Cure Moderate</button>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="serious" title="Cure Disease — Serious: removes up to 20 counters">Cure Serious</button>
+          <button type="button" class="disease-treat-grade" data-disease-key="{{this.key}}" data-grade="critical" title="Cure Disease — Critical: removes all counters; the only grade that can treat a terminal disease">Cure Critical</button>
+          <button type="button" class="disease-treat-undisease" data-disease-key="{{this.key}}" title="Undisease: prompts for caster level, rolls the Disease RR, strips counters by the conversion">Undisease</button>
+        </div>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{/if}}
   </div>
 </section>
 </form>

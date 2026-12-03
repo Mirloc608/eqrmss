@@ -2,7 +2,8 @@
 // EQRMSS Pet Actor Sheet
 // ============================================================
 
-import EQRMSSActorSheet from "./eqrmss_actor_sheet.js";
+import EQRMSSActorSheet, { promptUndiseaseLevel } from "./eqrmss_actor_sheet.js";
+import { diseaseDisplayRow } from "../../diseases/progression.js";
 import { levelForXp, xpForLevel } from "../../progression/xp-engine.js";
 import { EQRMSSActorTabsHelper } from "./helpers/actor-sheet-tabs.js";
 import { dismissPet } from "../../spells/pets/summon-pet.js";
@@ -142,11 +143,30 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
                 };
             });
 
+        // Diseases (Stage 4A, 2026-12-02): pets progress on the
+        // world-time hook like any actor, but this sheet builds
+        // its own context — mirror the player sheet's rows here.
+        // States live on the BASE actor (Stage 2 pattern), so a
+        // token pet resolves to it. isGM is set at the ROOT of
+        // this context (the pet context has no items.isGM) so
+        // the template's {{#if ../isGM}} guard genuinely
+        // resolves — the Stage 3 cure-button bug was that guard
+        // reading a root isGM the player context never set.
+        const diseaseBase = this.actor?.isToken
+            ? (globalThis.game?.actors?.get(this.actor?.token?.actorId) ?? this.actor)
+            : this.actor;
+        const diseaseNow = Number(globalThis.game?.time?.worldTime) || 0;
+        const diseases = (Array.isArray(diseaseBase?.system?.status?.diseases)
+            ? diseaseBase.system.status.diseases
+            : []).map(s => diseaseDisplayRow(s, diseaseNow));
+
         return {
             ...context,
             actor: this.actor,
             system,
             pet,
+            isGM: !!globalThis.game?.user?.isGM,
+            diseases,
             ownerName,
             petLevel: Number(system.attributes?.level?.value) || 1,
             petXp,
@@ -320,6 +340,48 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
             const itemId = el.dataset.itemId;
             if (!itemId) return;
             await unequipPetItem(actor, itemId);
+        }));
+
+        // Diseases (Stage 4A): this sheet does NOT inherit the
+        // base actor sheet's _onRender, so the GM treatment
+        // handlers are wired here with the same shapes (care
+        // select, Cure Disease grades, Undisease). States live
+        // on the base actor — resolve it like the base sheet.
+        const diseaseBaseActor = () => actor?.isToken
+            ? (globalThis.game?.actors?.get(actor?.token?.actorId) ?? actor)
+            : actor;
+
+        html.querySelectorAll(".disease-care-select").forEach(el => el.addEventListener("change", async ev => {
+            ev.preventDefault();
+            if (!game.user?.isGM) return;
+            try {
+                const { setDiseaseCare } = await import("../../diseases/progression-hook.js");
+                await setDiseaseCare(diseaseBaseActor(), el.dataset.diseaseKey, el.value);
+            } catch (e) { console.error("EQRMSS | disease care set failed", e); }
+        }));
+
+        html.querySelectorAll(".disease-treat-grade").forEach(el => el.addEventListener("click", async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!game.user?.isGM) return;
+            try {
+                const { applyDiseaseTreatment } = await import("../../diseases/progression-hook.js");
+                const note = await applyDiseaseTreatment(diseaseBaseActor(), el.dataset.diseaseKey, { kind: "grade", grade: el.dataset.grade });
+                if (note) ui.notifications?.info(note);
+            } catch (e) { console.error("EQRMSS | disease treatment failed", e); }
+        }));
+
+        html.querySelectorAll(".disease-treat-undisease").forEach(el => el.addEventListener("click", async ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (!game.user?.isGM) return;
+            const casterLevel = await promptUndiseaseLevel();
+            if (casterLevel == null) return;
+            try {
+                const { applyDiseaseTreatment } = await import("../../diseases/progression-hook.js");
+                const note = await applyDiseaseTreatment(diseaseBaseActor(), el.dataset.diseaseKey, { kind: "undisease", casterLevel });
+                if (note) ui.notifications?.info(note);
+            } catch (e) { console.error("EQRMSS | Undisease failed", e); }
         }));
 
         // Drag & drop: drop an Item onto the sheet to add it to the pet

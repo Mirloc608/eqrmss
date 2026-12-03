@@ -40,7 +40,7 @@ const { DocumentSheetV2, HandlebarsApplicationMixin } = foundry.applications.api
  * JSON-string return; null when the GM cancels or no dialog
  * API is available.
  */
-async function promptUndiseaseLevel() {
+export async function promptUndiseaseLevel() {
     const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
     const promptFn = DialogV2?.input ?? DialogV2?.prompt;
     if (!promptFn) return null;

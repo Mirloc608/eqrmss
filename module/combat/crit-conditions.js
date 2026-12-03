@@ -1435,6 +1435,19 @@ export async function tickConditions(combat) {
             if (left <= 0) {
                 updates["system.status.actionPenalty"] = { value: 0, rounds: 0 };
                 notes.push(`${esc(actor.name)} recovers from their penalty.`);
+                // Disease (Stage 4A): the expired timed penalty may
+                // have been covering an active disease's indefinite
+                // activity penalty — restore the worst disease
+                // penalty from the surviving synthetic entries
+                // (the snare-recompute pattern, above). Disease
+                // entries are untimed, so the pre-tick snapshot
+                // carries them unchanged.
+                const dzPenalty = (Array.isArray(st.spellEffects) ? st.spellEffects : [])
+                    .filter(e => e?.source === "disease")
+                    .reduce((m, e) => Math.min(m, Number(e?.diseaseActivityPenalty) || 0), 0);
+                if (dzPenalty < 0) {
+                    updates["system.status.actionPenalty"] = { value: dzPenalty, rounds: 0 };
+                }
             }
         }
 

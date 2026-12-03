@@ -320,6 +320,19 @@ export function registerEQRMSSHooks() {
     } catch (e) { /* fail-open */ }
   });
 
+  // Disease live effects (Stage 4A, 2026-12-02): the synthetic
+  // spellEffects entries are persistent data and the sync runs
+  // on every disease-state mutation, so this ready pass is a
+  // safety net only — it repairs any drift (e.g. a catalog
+  // change while the server was down). GM-only, matching the
+  // progression executor's guard.
+  Hooks.once("ready", () => {
+    if (!game.user?.isGM) return;
+    import("../diseases/progression-hook.js")
+      .then(m => m.syncAllDiseaseEffects())
+      .catch(e => console.error("EQRMSS | disease effect sync (ready) failed", e));
+  });
+
   // ------------------------------------------------------------
   // Party HUD (native MMO-style overlay, 2026-10-17)
   // ------------------------------------------------------------

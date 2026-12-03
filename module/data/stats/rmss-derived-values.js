@@ -122,12 +122,16 @@ export function calculateArmorAndDefenses(actorData) {
     // Song + spell stat bonuses (2026-10-18): EQ stat names → RMSS keys.
     // Buffs stored in spellEffects with scaledTarget "statBonus" flow into
     // derived stats, which then feed OB/DB/RR. Follows the songDB/songMove pattern.
-    const EQ_TO_RMSS = { str: "St", sta: "Co", agi: "Ag", dex: "Qu", wis: "Em", int: "Me", cha: "Pr" };
+    // Stage 4A: disease entries (source "disease") join the same fold;
+    // sd/re are the RMSS-native stats diseases penalize (no EQ analog —
+    // spells/songs never emit them, so the map additions are inert for
+    // existing content).
+    const EQ_TO_RMSS = { str: "St", sta: "Co", agi: "Ag", dex: "Qu", wis: "Em", int: "Me", cha: "Pr", sd: "SD", re: "Re" };
     const buffFx = system.status?.spellEffects;
     if (Array.isArray(buffFx)) {
         for (const e of buffFx) {
             if (e?.scaledTarget !== "statBonus" || !e?.scaledStat) continue;
-            if (e?.source !== "song" && e?.source !== "spell") continue;
+            if (e?.source !== "song" && e?.source !== "spell" && e?.source !== "disease") continue;
             if (e?.source === "spell" && e?.kind === "regen") continue;
             const rmssKey = EQ_TO_RMSS[String(e.scaledStat).toLowerCase()];
             if (!rmssKey) continue;

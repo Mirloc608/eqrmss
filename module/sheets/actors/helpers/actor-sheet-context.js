@@ -134,7 +134,11 @@ export class EQRMSSActorContextHelper {
         const spellMods = getSpellModifiers(this.actor);
         const EQ_TO_RMSS = {
             str: "ST", sta: "CO", agi: "AG", dex: "QU",
-            wis: "EM", int: "ME", cha: "PR"
+            wis: "EM", int: "ME", cha: "PR",
+            // Stage 4A: disease stat penalties ride getSpellModifiers
+            // (source "disease"); SD/RE are RMSS-native keys with no
+            // EQ analog — spells/songs never emit them.
+            sd: "SD", re: "RE"
         };
         const songBonusFor = (rmssKey) => {
             let total = 0;

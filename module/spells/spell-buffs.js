@@ -25,7 +25,10 @@ export function getSpellModifiers(actor) {
     const fx = actor?.system?.status?.spellEffects;
     if (!Array.isArray(fx)) return out;
     for (const e of fx) {
-        if (e?.source !== "spell") continue;
+        // Stage 4A: disease synthetic entries (source "disease")
+        // ride this same channel — their stat/DB/OB components
+        // aggregate exactly like spell debuffs.
+        if (e?.source !== "spell" && e?.source !== "disease") continue;
         // Skip regen entries (they tick, not buff)
         if (e?.kind === "regen") continue;
         const target = e?.scaledTarget;
