@@ -807,6 +807,110 @@
   padding: 6px !important;
 }
 
+/* ============================================================
+   PET SHEET — RIGHT-EDGE TAB RAIL (David, 2026-12-02)
+   The same relocation the player sheet got: the tab nav moves
+   from the horizontal strip under the header to a vertical rail
+   on the right edge of the sheet, labels rotated binder-divider
+   style. Placement/style ONLY: the pet template's nav markup,
+   the data-tab wiring, and the shared tabs helper are untouched,
+   so tab behavior (set, order, the familiar Combat conditional,
+   active-tab logic) is unchanged. Scoped to .actor.pet-sheet —
+   the player rail and the item sheets are unreachable from here.
+
+   Layout: the pet sheet is a single-form sheet (unlike the
+   player's multi-PART window), so the grid is applied to the
+   FORM instead of .window-content: header across the top, the
+   .sheet-body in the body cell, and the nav in a fixed 36px
+   rail cell on the right. The form's flex-column rule above is
+   superseded for display by the grid rule below (later in the
+   cascade at equal specificity); the form's own flex sizing
+   within .window-content is unaffected.
+   ============================================================ */
+.application.sheet.eqrmss.actor.pet-sheet .window-content > form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "eqrmss-pet-header eqrmss-pet-header"
+    "eqrmss-pet-body eqrmss-pet-rail";
+}
+.application.sheet.eqrmss.actor.pet-sheet .sheet-header {
+  grid-area: eqrmss-pet-header;
+}
+.application.sheet.eqrmss.actor.pet-sheet .sheet-body {
+  grid-area: eqrmss-pet-body;
+  min-width: 0;
+}
+
+/* The rail itself: the player rail's leather gradient turned
+   sideways, its double border moved to the left seam — values
+   identical to the player block so both sheets read as one
+   family. The pet window is short (max-height 400px); the four
+   labels are compact and normally fit, but the rail still
+   scrolls internally (scrollbar hidden) if a short window
+   cannot fit every label — it never scrolls away with the
+   content and no label is permanently clipped. */
+.application.sheet.eqrmss.actor.pet-sheet .sheet-tabs {
+  grid-area: eqrmss-pet-rail;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 3px;
+  background: linear-gradient(90deg, #5d4827, #7d6540 55%, #4c3a1f);
+  border-bottom: none;
+  border-left: 3px double #3c2c14;
+  box-shadow: -2px 0 5px rgba(40,25,10,.35);
+  padding: 8px 2px 8px 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.application.sheet.eqrmss.actor.pet-sheet .sheet-tabs::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Binder tabs: labels read BOTTOM-TO-TOP, exactly as the player
+   rail — writing-mode vertical-rl lays text top-to-bottom and
+   the 180deg flip reverses it to the binder-divider convention
+   for a right-edge rail. The flip also mirrors physical edges,
+   so the border/radius below are declared pre-flip:
+   border-right:none and the left-hand radii land on the visual
+   right (outer) edge, and the tab's visual left (content) edge
+   stays borderless so the active tab reads as growing out of
+   the content area. Padding is symmetric so the flip cannot
+   unbalance it. */
+.application.sheet.eqrmss.actor.pet-sheet .sheet-tabs .item {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  flex: 0 0 auto;
+  text-align: center;
+  font-size: 0.8em;
+  letter-spacing: 0.5px;
+  color: #d9c08f;
+  background: linear-gradient(270deg, rgba(46,32,14,.5), rgba(46,32,14,.22));
+  padding: 10px 3px;
+  border: 1px solid rgba(60,44,20,.65);
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  box-shadow: inset 0 0 6px rgba(40,25,10,.35);
+}
+.application.sheet.eqrmss.actor.pet-sheet .sheet-tabs .item:hover {
+  color: #fff3cf;
+  background: linear-gradient(270deg, rgba(46,32,14,.32), rgba(46,32,14,.1));
+}
+.application.sheet.eqrmss.actor.pet-sheet .sheet-tabs .item.active {
+  color: #3a2a18;
+  background: linear-gradient(270deg, #f7eed3, #ecd9ab);
+  border: 1px solid #3c2c14;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  font-weight: bold;
+  box-shadow: inset 0 0 8px rgba(95,74,47,.25);
+}
+
 /* Pet panels, tables, headings: character-sheet parchment look */
 .application.sheet.eqrmss.actor.pet-sheet .panel {
   background: rgba(255,250,232,.5);
