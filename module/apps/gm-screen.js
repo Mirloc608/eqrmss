@@ -108,7 +108,8 @@ export class GMScreen extends BaseApplication {
             "open-scoreboard": this.#onOpenScoreboard,
             "seed-catalog": this.#onSeedCatalog,
             "reload-catalog": this.#onReloadCatalog,
-            "generate-player-catalog": this.#onGeneratePlayerCatalog
+            "generate-player-catalog": this.#onGeneratePlayerCatalog,
+            "rebuild-library": this.#onRebuildLibrary
         }
     };
 
@@ -175,6 +176,14 @@ export class GMScreen extends BaseApplication {
             };
         } catch (e) {
             ctx.catalog = { journalExists: false, journalName: "", guideExists: false, itemCount: 0 };
+        }
+
+        // Generated library status (spellbooks + bestiary).
+        try {
+            const { libraryStatus } = await import("../journals/library-generator.js");
+            ctx.library = libraryStatus();
+        } catch (e) {
+            ctx.library = { spellbooks: 0, bestiary: false };
         }
         return ctx;
     }
@@ -254,6 +263,22 @@ export class GMScreen extends BaseApplication {
         } catch (e) {
             console.error("EQRMSS | GM Screen: generate player catalog failed", e);
             ui.notifications?.error(`EQRMSS | Generating the player guide failed: ${e.message}`);
+        }
+    }
+
+    static async #onRebuildLibrary(event, target) {
+        try {
+            const { rebuildLibrary } = await import("../journals/library-generator.js");
+            const res = await rebuildLibrary({ force: true });
+            if (!res) {
+                ui.notifications?.warn("EQRMSS | Library rebuild skipped: a rebuild is already running, or no spell/creature data is loaded yet.");
+                return;
+            }
+            ui.notifications?.info(`EQRMSS | Library rebuilt: ${res.rebuilt} of ${res.journals} journals updated (${res.spells} spells, ${res.creatures} creatures).`);
+            this.render(false);
+        } catch (e) {
+            console.error("EQRMSS | GM Screen: library rebuild failed", e);
+            ui.notifications?.error(`EQRMSS | Rebuilding the library failed: ${e.message}`);
         }
     }
 }

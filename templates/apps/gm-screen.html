@@ -142,6 +142,12 @@
         <p>
             <button type="button" data-action="generate-player-catalog"><i class="fas fa-book-open"></i> {{#if catalog.guideExists}}Regenerate player guide{{else}}Generate player guide{{/if}}</button>
         </p>
+        <h4>Generated Library</h4>
+        <p class="gm-screen-hint">The class spellbooks and the NPC bestiary are generated from the loaded data into the "EQ-RMSS Library" journal folder, and rebuild themselves on world load when the data changes. Spellbooks are player-readable; the bestiary is GM-only, with a stats-free portrait page per creature for showing players. Rebuilding overwrites hand-edits to those journals.</p>
+        <p>Spellbooks present: <strong>{{library.spellbooks}}</strong> · Bestiary: {{#if library.bestiary}}<strong>present</strong>{{else}}<em>not generated yet</em>{{/if}}</p>
+        <p>
+            <button type="button" data-action="rebuild-library"><i class="fas fa-book"></i> Rebuild Library</button>
+        </p>
     </section>
 {{/if}}
 </div>

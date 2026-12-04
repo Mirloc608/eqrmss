@@ -5,12 +5,17 @@
 import { tickConditions } from "../combat/crit-conditions.js";
 import { openGMScreen } from "../apps/gm-screen.js";
 import { registerCatalogDrag } from "../utils/inventory/catalog-drag.js";
+import { registerLibraryHooks } from "../journals/library-generator.js";
 
 export function registerEQRMSSHooks() {
   console.info("EQRMSS | Registering hooks");
 
   // Player-guide catalog cards are draggable onto character sheets.
   registerCatalogDrag();
+
+  // Generated library (spellbooks + bestiary): on ready, the GM
+  // client rebuilds any journal whose source data has changed.
+  registerLibraryHooks();
 
   // Critical conditions tick: on each combat round change the GM ticks
   // stun pools (-1, most severe first), bleed, and death timers.
