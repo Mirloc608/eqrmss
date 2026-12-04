@@ -2539,7 +2539,7 @@
       "expansion": "sod",
       "advanced": false,
       "levelRequired": 75,
-      "maxRanks": 6,
+      "maxRanks": 9,
       "activation": "passive",
       "costPerRank": [
         6,
@@ -2547,7 +2547,10 @@
         6,
         6,
         6,
-        6
+        6,
+        80,
+        80,
+        80
       ],
       "prerequisites": [],
       "ranks": [
@@ -2616,11 +2619,48 @@
             "Limit Effect: Stun",
             "Limit Effect: Interrupt Casting"
           ]
+        },
+        {
+          "rank": 7,
+          "cost": 80,
+          "description": "This passive ability grants your stun spells and abilities a 20% chance to bless all group members within a 0 foot radius with Healing Light XLVII which heals 78000 health. (Rank 7 of 9)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 8,
+          "cost": 80,
+          "description": "This passive ability grants your stun spells and abilities a 20% chance to bless all group members within a 0 foot radius with Healing Light XLVII which heals 78000 health. (Rank 8 of 9)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 9,
+          "cost": 80,
+          "description": "This passive ability grants your stun spells and abilities a 20% chance to bless all group members within a 0 foot radius with Healing Light XLVII which heals 78000 health.",
+          "effects": [
+            "Cast: Healing Light XLVII on Spell Use (20% Chance)",
+            "Limit Max Level: 254 (lose 100% per level)",
+            "Limit Effect: Stun",
+            "Limit Effect: Interrupt Casting"
+          ]
         }
       ],
       "description": "Weave a little extra grace into every cast: 20% chance to trigger Healing Light I.",
       "aaNumber": 891,
-      "sourceCategory": "SoD"
+      "sourceCategory": "SoD",
+      "_fofRanks": {
+        "added": 3,
+        "rankNumbers": [
+          7,
+          8,
+          9
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -7401,7 +7441,7 @@
       "expansion": "tsof",
       "advanced": false,
       "levelRequired": 76,
-      "maxRanks": 9,
+      "maxRanks": 12,
       "activation": "passive",
       "costPerRank": [
         7,
@@ -7412,7 +7452,10 @@
         7,
         7,
         7,
-        7
+        7,
+        85,
+        85,
+        85
       ],
       "prerequisites": [],
       "ranks": [
@@ -7487,11 +7530,45 @@
           "effects": [
             "Add Melee Proc: Blessing of Life IX"
           ]
+        },
+        {
+          "rank": 10,
+          "cost": 85,
+          "description": "This passive ability grants your melee attacks a chance (with a 57% bonus) to bless you with Blessing of Life XLVII which heals 26000 health. (Rank 10 of 12)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 11,
+          "cost": 85,
+          "description": "This passive ability grants your melee attacks a chance (with a 57% bonus) to bless you with Blessing of Life XLVII which heals 26000 health. (Rank 11 of 12)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 12,
+          "cost": 85,
+          "description": "This passive ability grants your melee attacks a chance (with a 57% bonus) to bless you with Blessing of Life XLVII which heals 26000 health.",
+          "effects": [
+            "Add Melee Proc: Blessing of Life XLVII with 57% Rate Mod"
+          ]
         }
       ],
       "description": "Add Melee Proc: Blessing of Life I.",
       "aaNumber": 3820,
-      "sourceCategory": "SoF"
+      "sourceCategory": "SoF",
+      "_fofRanks": {
+        "added": 3,
+        "rankNumbers": [
+          10,
+          11,
+          12
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {

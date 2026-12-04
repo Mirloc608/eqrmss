@@ -848,7 +848,7 @@
       "expansion": "oow",
       "advanced": false,
       "levelRequired": 67,
-      "maxRanks": 18,
+      "maxRanks": 19,
       "activation": "passive",
       "costPerRank": [
         3,
@@ -868,7 +868,8 @@
         15,
         10,
         12,
-        15
+        15,
+        95
       ],
       "prerequisites": [],
       "ranks": [
@@ -1105,11 +1106,32 @@
             "Increase Critical Hand to Hand Damage by 165% of Base Damage",
             "Increase Critical 1H Pierce Damage by 165% of Base Damage"
           ]
+        },
+        {
+          "rank": 19,
+          "cost": 95,
+          "description": "This passive ability increases the damage of your critical melee attacks by 265%. This bonus applies to the 7 standard weapon skills.",
+          "effects": [
+            "Increase Critical 1H Blunt Damage by 265% of Base Damage",
+            "Increase Critical 1H Slash Damage by 265% of Base Damage",
+            "Increase Critical 2H Blunt Damage by 265% of Base Damage",
+            "Increase Critical 2H Slash Damage by 265% of Base Damage",
+            "Increase Critical Hand to Hand Damage by 265% of Base Damage",
+            "Increase Critical 1H Pierce Damage by 265% of Base Damage"
+          ]
         }
       ],
       "description": "Your critical 1h blunt strikes land with +25% more force. Your critical 1h slash strikes land with +25% more force. +25% critical 2h blunt damage \u2014 your enemies will feel the difference. +25% critical 2h slash damage \u2014 your enemies will feel the difference. +25% critical hand to hand damage \u2014 your enemies will feel the difference. +25% critical 1h pierce damage \u2014 your enemies will feel the difference.",
       "aaNumber": 339,
-      "sourceCategory": "OoW"
+      "sourceCategory": "OoW",
+      "_fofRanks": {
+        "added": 1,
+        "rankNumbers": [
+          19
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -7656,12 +7678,14 @@
       "expansion": "underfoot",
       "advanced": false,
       "levelRequired": 85,
-      "maxRanks": 3,
+      "maxRanks": 5,
       "activation": "passive",
       "costPerRank": [
         6,
         6,
-        6
+        6,
+        115,
+        115
       ],
       "prerequisites": [],
       "ranks": [
@@ -7703,11 +7727,47 @@
             "Limit Class: ROG",
             "Add Backstab Proc (10% Chance)"
           ]
+        },
+        {
+          "rank": 4,
+          "cost": 115,
+          "description": "Cast: Massive Strike XXXIV This passive ability grants your backstab skill and backstab skill attacks a 40% chance to trigger Massive Strike XXXIV, an additional backstab skill attack with a base damage of 3300 with a 30% chance to trigger twice. Massive Strike XXXIV has a 20% chance to bless you with Flurry of Daggers IV which increases the chance that your backstabs attacks will deal full damage from any angle by 5% and the chance that you will perform a triple backstab by 12% for 12 seconds. (Rank 4 of 5)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 5,
+          "cost": 115,
+          "description": "Cast: Massive Strike XXXIV This passive ability grants your backstab skill and backstab skill attacks a 40% chance to trigger Massive Strike XXXIV, an additional backstab skill attack with a base damage of 3300 with a 30% chance to trigger twice. Massive Strike XXXIV has a 20% chance to bless you with Flurry of Daggers IV which increases the chance that your backstabs attacks will deal full damage from any angle by 5% and the chance that you will perform a triple backstab by 12% for 12 seconds.",
+          "effects": [
+            "Cast: Massive Strike XXXIV on Spell Use (40% Chance)",
+            "Limit Casting Skill: Backstab",
+            "Limit Max Level: 253 (lose 100% per level)",
+            "Limit Effect: Skill Attack",
+            "Limit Class: ROG",
+            "Increase Chance to Twincast by 30%",
+            "Limit Spells: Massive Strike",
+            "Limit Class: ROG",
+            "Cast: Flurry of Daggers IV on Spell Use (20% Chance)",
+            "Limit Spells: Massive Strike",
+            "Limit Class: ROG",
+            "Add Backstab Proc (40% Chance)"
+          ]
         }
       ],
       "description": "Weave a little extra grace into every cast: 10% chance to trigger Massive Strike I. Add Backstab Proc (10% Chance).",
       "aaNumber": 9300,
-      "sourceCategory": "Uf"
+      "sourceCategory": "Uf",
+      "_fofRanks": {
+        "added": 2,
+        "rankNumbers": [
+          4,
+          5
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {

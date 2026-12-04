@@ -1321,10 +1321,11 @@
       "expansion": "hot",
       "advanced": false,
       "levelRequired": 86,
-      "maxRanks": 1,
+      "maxRanks": 2,
       "activation": "activated",
       "costPerRank": [
-        12
+        12,
+        55
       ],
       "prerequisites": [],
       "ranks": [
@@ -1335,11 +1336,27 @@
           "effects": [
             "Cast: Dimensional Shield I"
           ]
+        },
+        {
+          "rank": 2,
+          "cost": 55,
+          "description": "Cast: Dimensional Shield XIII Dimensional Shield XIII, when activated, blesses you with Dimensional Instability III and absorbs 50% of incoming melee damage up to 300000 total damage for 2 minutes.",
+          "effects": [
+            "PLACEHOLDER"
+          ]
         }
       ],
       "description": "Invoke Dimensional Shield I at will, bending its magic to your purpose.",
       "aaNumber": 492,
-      "sourceCategory": "HoT"
+      "sourceCategory": "HoT",
+      "_fofRanks": {
+        "added": 1,
+        "rankNumbers": [
+          2
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -8737,12 +8754,14 @@
       "expansion": "underfoot",
       "advanced": false,
       "levelRequired": 85,
-      "maxRanks": 3,
+      "maxRanks": 5,
       "activation": "passive",
       "costPerRank": [
         6,
         6,
-        6
+        6,
+        75,
+        75
       ],
       "prerequisites": [],
       "ranks": [
@@ -8778,11 +8797,41 @@
             "Limit Max Level: 253 (lose 100% per level)",
             "Limit Effect: Mesmerize"
           ]
+        },
+        {
+          "rank": 4,
+          "cost": 75,
+          "description": "This passive ability grants your mesmerization and stun spells a 16% chance to bless you with Phantasmic Reflex XXVII which absorbs 100% of incoming melee damage up to 54000 damage per hit up to 270000 total damage for 24 seconds. (Rank 4 of 5)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 5,
+          "cost": 75,
+          "description": "This passive ability grants your mesmerization and stun spells a 16% chance to bless you with Phantasmic Reflex XXVII which absorbs 100% of incoming melee damage up to 54000 damage per hit up to 270000 total damage for 24 seconds.",
+          "effects": [
+            "Cast: Phantasmic Reflex XXVII on Spell Use (16% Chance)",
+            "Limit Min Mana Cost: 10",
+            "Limit Max Level: 253 (lose 100% per level)",
+            "Limit Effect: Mesmerize",
+            "Limit Effect: Stun",
+            "Limit Effect: Stun Spin"
+          ]
         }
       ],
       "description": "10% of the time, casting a spell also calls down Phantasmic Reflex I.",
       "aaNumber": 8701,
-      "sourceCategory": "Uf"
+      "sourceCategory": "Uf",
+      "_fofRanks": {
+        "added": 2,
+        "rankNumbers": [
+          4,
+          5
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -10945,6 +10994,82 @@
       "description": "This active ability allows you to unleash Illusionary Army. Create phantoms: enemies must resist or attack illusions for 3 rounds. Spun from the fabric of dreams, this ability blurs the line between sleep and waking.",
       "aaNumber": 13970,
       "sourceCategory": "House of Thule"
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-enchant-refined-fossilized-kismet-x1",
+    "name": "Enchant Refined Fossilized Kismet (x1)",
+    "type": "aa",
+    "system": {
+      "slug": "enchant-refined-fossilized-kismet-x1",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "enchanter"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 115,
+      "maxRanks": 1,
+      "activation": "activated",
+      "costPerRank": [
+        0
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 0,
+          "description": "Cast: Enchant Refined Fossilized Kismet (x1)  (860 Mana) This ability, when activated, consumes 860 mana to enchant 1 Refined Fossilized Kismet. Activate the corresponding tome to obtain this ability.",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        }
+      ],
+      "description": "Cast: Enchant Refined Fossilized Kismet (x1)  (860 Mana) This ability, when activated, consumes 860 mana to enchant 1 Refined Fossilized Kismet. Activate the corresponding tome to obtain this ability.",
+      "sourceCategory": "Special",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); wholly new in Favors of Fortune; unlocked via crafted Spell Research tome, cost 0"
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-enchant-refined-fossilized-kismet-x10",
+    "name": "Enchant Refined Fossilized Kismet (x10)",
+    "type": "aa",
+    "system": {
+      "slug": "enchant-refined-fossilized-kismet-x10",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "enchanter"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 116,
+      "maxRanks": 1,
+      "activation": "activated",
+      "costPerRank": [
+        0
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 0,
+          "description": "Cast: Enchant Refined Fossilized Kismet (x10)  (6880 Mana) This ability, when activated, consumes 6880 mana to enchant 10 Refined Fossilized Kismet. Activate the corresponding tome to obtain this ability.",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        }
+      ],
+      "description": "Cast: Enchant Refined Fossilized Kismet (x10)  (6880 Mana) This ability, when activated, consumes 6880 mana to enchant 10 Refined Fossilized Kismet. Activate the corresponding tome to obtain this ability.",
+      "sourceCategory": "Special",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); wholly new in Favors of Fortune; unlocked via crafted Spell Research tome, cost 0"
+      }
     }
   }
 ]

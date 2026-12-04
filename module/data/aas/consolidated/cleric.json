@@ -7617,7 +7617,7 @@
       "expansion": "tsof",
       "advanced": false,
       "levelRequired": 72,
-      "maxRanks": 15,
+      "maxRanks": 17,
       "activation": "passive",
       "costPerRank": [
         6,
@@ -7634,7 +7634,9 @@
         6,
         6,
         6,
-        6
+        6,
+        85,
+        85
       ],
       "prerequisites": [],
       "ranks": [
@@ -7862,11 +7864,43 @@
             "Limit Effect: Current HP",
             "Limit Effect: Stun"
           ]
+        },
+        {
+          "rank": 16,
+          "cost": 85,
+          "description": "This passive ability grants your level 110 and higher direct damage or stun spells that cost at least 10 mana a 25% chance to bestow your group with Recourse of Life LIII, healing allies within a 0 foot radius for 90000 and protecting them against 100000 damage for up to 60 seconds. (Rank 16 of 17)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 17,
+          "cost": 85,
+          "description": "This passive ability grants your level 110 and higher direct damage or stun spells that cost at least 10 mana a 25% chance to bestow your group with Recourse of Life LIII, healing allies within a 0 foot radius for 90000 and protecting them against 100000 damage for up to 60 seconds.",
+          "effects": [
+            "Cast: Recourse of Life LIII on Spell Use (25% Chance)",
+            "Limit Type: Detrimental",
+            "Limit Max Duration: 0s",
+            "Limit Min Mana Cost: 10",
+            "Limit Min Level: 110",
+            "Limit Max Level: 253 (lose 100% per level)",
+            "Limit Effect: Current HP",
+            "Limit Effect: Stun"
+          ]
         }
       ],
       "description": "Your spells carry a hidden blessing \u2014 a 5% chance to invoke Recourse of Life I on cast.",
       "aaNumber": 3840,
-      "sourceCategory": "SoF"
+      "sourceCategory": "SoF",
+      "_fofRanks": {
+        "added": 2,
+        "rankNumbers": [
+          16,
+          17
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {

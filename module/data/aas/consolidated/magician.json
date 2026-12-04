@@ -3393,7 +3393,7 @@
       "expansion": "sod",
       "advanced": false,
       "levelRequired": 60,
-      "maxRanks": 6,
+      "maxRanks": 7,
       "activation": "passive",
       "costPerRank": [
         4,
@@ -3401,7 +3401,8 @@
         4,
         4,
         4,
-        4
+        4,
+        110
       ],
       "prerequisites": [],
       "ranks": [
@@ -3482,11 +3483,32 @@
             "Limit Spell Sub Category: Type 26 (v404)",
             "Limit: No Procs or Twincast"
           ]
+        },
+        {
+          "rank": 7,
+          "cost": 110,
+          "description": "This passive ability grants your Annihilate the Unnatural and Shock of Many spell lines a 100% chance to trigger Theft of Essence XVIII which empowers all standard pets within a *$1$2 foot radius of your pet with Theft of Essence Effect XVIII for *$1#2 seconds and all swarm pets with Enhanced Theft of Essence Effect XVIII for 4 minutes, which increases avoidance by 28%, current and maximum health by 55000 points, attack power by 2400 (4400 for swarm pets) points, and attack speed by 25%.",
+          "effects": [
+            "Cast: Theft of Essence XVIII on Spell Use (100% Chance)",
+            "Limit Max Level: 254 (lose 100% per level)",
+            "Limit Spell Category: Offensive Damage",
+            "Limit Spell Sub Category: Type 6 (v404)",
+            "Limit Spell Sub Category: Type 26 (v404)",
+            "Limit: No Procs or Twincast"
+          ]
         }
       ],
       "description": "100% of the time, casting a spell also calls down Theft of Essence I.",
       "aaNumber": 1040,
-      "sourceCategory": "SoD"
+      "sourceCategory": "SoD",
+      "_fofRanks": {
+        "added": 1,
+        "rankNumbers": [
+          7
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {

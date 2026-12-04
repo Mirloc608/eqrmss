@@ -60,10 +60,13 @@
       "expansion": "luclin",
       "advanced": false,
       "levelRequired": 59,
-      "maxRanks": 1,
+      "maxRanks": 4,
       "activation": "activated",
       "costPerRank": [
-        5
+        5,
+        50,
+        50,
+        50
       ],
       "prerequisites": [],
       "ranks": [
@@ -74,11 +77,45 @@
           "effects": [
             "Cast: Mend Companion I"
           ]
+        },
+        {
+          "rank": 2,
+          "cost": 50,
+          "description": "Cast: Mend Companion XLIII Mend Companion XLIII, when activated, instantly heals your pet for 160000 health and has a 95% chance to cure 1 detrimental effect. (Rank 2 of 4)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 3,
+          "cost": 50,
+          "description": "Cast: Mend Companion XLIII Mend Companion XLIII, when activated, instantly heals your pet for 160000 health and has a 95% chance to cure 1 detrimental effect. (Rank 3 of 4)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 4,
+          "cost": 50,
+          "description": "Cast: Mend Companion XLIII Mend Companion XLIII, when activated, instantly heals your pet for 160000 health and has a 95% chance to cure 1 detrimental effect.",
+          "effects": [
+            "PLACEHOLDER"
+          ]
         }
       ],
       "description": "This ability allows you to cast a quick healing spell on your pet.",
       "aaNumber": 58,
-      "sourceCategory": "SoL"
+      "sourceCategory": "SoL",
+      "_fofRanks": {
+        "added": 3,
+        "rankNumbers": [
+          2,
+          3,
+          4
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -2410,12 +2447,15 @@
       "expansion": "hot",
       "advanced": false,
       "levelRequired": 86,
-      "maxRanks": 3,
+      "maxRanks": 6,
       "activation": "passive",
       "costPerRank": [
         7,
         9,
-        12
+        12,
+        95,
+        95,
+        95
       ],
       "prerequisites": [],
       "ranks": [
@@ -2460,11 +2500,51 @@
             "Add Hand to Hand Proc (8% Chance)",
             "Add 1H Blunt Proc (8% Chance)"
           ]
+        },
+        {
+          "rank": 4,
+          "cost": 95,
+          "description": "Cast: Gelid Claw XXX This passive ability grants your Hand to Hand and 1-Hand Blunt melee and skill attacks a 80% chance to trigger Gelid Claw XXX which deals 27000 damage then reduces your target's attack power by 250 points for 60 seconds. (Rank 4 of 6)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 5,
+          "cost": 95,
+          "description": "Cast: Gelid Claw XXX This passive ability grants your Hand to Hand and 1-Hand Blunt melee and skill attacks a 80% chance to trigger Gelid Claw XXX which deals 27000 damage then reduces your target's attack power by 250 points for 60 seconds. (Rank 5 of 6)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 6,
+          "cost": 95,
+          "description": "Cast: Gelid Claw XXX This passive ability grants your Hand to Hand and 1-Hand Blunt melee and skill attacks a 80% chance to trigger Gelid Claw XXX which deals 27000 damage then reduces your target's attack power by 250 points for 60 seconds.",
+          "effects": [
+            "Cast: Gelid Claw XXX on Spell Use (8% Chance)",
+            "Limit Casting Skill: Hand to Hand",
+            "Limit Casting Skill: 1H Blunt",
+            "Limit Max Level: 253 (lose 100% per level)",
+            "Limit Effect: Skill Attack",
+            "Add Hand to Hand Proc (8% Chance)",
+            "Add 1H Blunt Proc (8% Chance)"
+          ]
         }
       ],
       "description": "2% of the time, casting a spell also calls down Gelid Claw I. Add Hand to Hand Proc (2% Chance). Add 1H Blunt Proc (2% Chance).",
       "aaNumber": 459,
-      "sourceCategory": "HoT"
+      "sourceCategory": "HoT",
+      "_fofRanks": {
+        "added": 3,
+        "rankNumbers": [
+          4,
+          5,
+          6
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -2720,13 +2800,14 @@
       "expansion": "tss",
       "advanced": false,
       "levelRequired": 75,
-      "maxRanks": 4,
+      "maxRanks": 5,
       "activation": "activated",
       "costPerRank": [
         5,
         5,
         12,
-        12
+        12,
+        85
       ],
       "prerequisites": [],
       "ranks": [
@@ -2761,11 +2842,27 @@
           "effects": [
             "Add Killshot Proc: Vicarious Blood Frenzy IV (75% Chance)"
           ]
+        },
+        {
+          "rank": 5,
+          "cost": 85,
+          "description": "Cast: Taste of Blood XVI Taste of Blood XVI, when activated, grants your pet a 80% chance to trigger Blood Frenzy XVI when landing a killing blow which increases its chance to perform a flurry of attacks (up to two additional attacks upon a successful primary slot double attack) by 2%, raises the minimum base damage of its melee hits to be 60, and increases the minimum damage of each hit by 4500 points for 60 seconds. As a passive effect this ability grants you a 80% chance to imbue your pet with Vicarious Blood Frenzy XVI when you land a killing blow.",
+          "effects": [
+            "Add Killshot Proc: Vicarious Blood Frenzy XVI (80% Chance)"
+          ]
         }
       ],
       "description": "Finish them in style \u2014 75% Chance chance for a killing blow to trigger Vicarious Blood Frenzy I.",
       "aaNumber": 666,
-      "sourceCategory": "TSS"
+      "sourceCategory": "TSS",
+      "_fofRanks": {
+        "added": 1,
+        "rankNumbers": [
+          5
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {

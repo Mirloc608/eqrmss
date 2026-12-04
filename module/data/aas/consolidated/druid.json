@@ -547,10 +547,15 @@
       "expansion": "hot",
       "advanced": false,
       "levelRequired": 0,
-      "maxRanks": 1,
+      "maxRanks": 6,
       "activation": "passive",
       "costPerRank": [
-        9
+        9,
+        85,
+        85,
+        85,
+        85,
+        85
       ],
       "prerequisites": [],
       "ranks": [
@@ -563,12 +568,66 @@
             "Limit Type: Detrimental",
             "Limit Max Level: 254 (lose 100% per level)"
           ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 13000 points. (Rank 2 of 6)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 3,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 13000 points. (Rank 3 of 6)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 4,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 13000 points. (Rank 4 of 6)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 5,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 13000 points. (Rank 5 of 6)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 6,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 13000 points.",
+          "effects": [
+            "Increase Spell Damage by 13000 (v286, After Crit)",
+            "Limit Type: Detrimental",
+            "Limit Max Level: 254 (lose 100% per level)"
+          ]
         }
       ],
       "description": "Your spell strikes land with +100 more force.",
       "aaNumber": 178,
       "sourceCategory": "HoT",
-      "rankCountUncertain": true
+      "rankCountUncertain": true,
+      "_fofRanks": {
+        "added": 5,
+        "rankNumbers": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -586,14 +645,19 @@
       "expansion": "voa",
       "advanced": false,
       "levelRequired": 91,
-      "maxRanks": 5,
+      "maxRanks": 10,
       "activation": "passive",
       "costPerRank": [
         9,
         9,
         9,
         9,
-        9
+        9,
+        75,
+        75,
+        75,
+        75,
+        75
       ],
       "prerequisites": [],
       "ranks": [
@@ -651,11 +715,66 @@
             "Limit Min Mana Cost: 1",
             "Limit Type: Beneficial"
           ]
+        },
+        {
+          "rank": 6,
+          "cost": 75,
+          "description": "This passive ability increases the total healing of your instant duration spells and abilities that have a mana cost by 14000 points. (Rank 6 of 10)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 7,
+          "cost": 75,
+          "description": "This passive ability increases the total healing of your instant duration spells and abilities that have a mana cost by 14000 points. (Rank 7 of 10)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 8,
+          "cost": 75,
+          "description": "This passive ability increases the total healing of your instant duration spells and abilities that have a mana cost by 14000 points. (Rank 8 of 10)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 9,
+          "cost": 75,
+          "description": "This passive ability increases the total healing of your instant duration spells and abilities that have a mana cost by 14000 points. (Rank 9 of 10)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 10,
+          "cost": 75,
+          "description": "This passive ability increases the total healing of your instant duration spells and abilities that have a mana cost by 14000 points.",
+          "effects": [
+            "Increase Healing by 14000 (v392, After Crit)",
+            "Limit Max Level: 254 (lose 100% per level)",
+            "Limit Min Mana Cost: 1",
+            "Limit Type: Beneficial"
+          ]
         }
       ],
       "description": "Sharpened through practice: Healing improves by 200.",
       "aaNumber": 179,
-      "sourceCategory": "VoA"
+      "sourceCategory": "VoA",
+      "_fofRanks": {
+        "added": 5,
+        "rankNumbers": [
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {

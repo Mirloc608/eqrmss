@@ -19,10 +19,13 @@
       "expansion": "luclin",
       "advanced": false,
       "levelRequired": 59,
-      "maxRanks": 1,
+      "maxRanks": 4,
       "activation": "passive",
       "costPerRank": [
-        9
+        9,
+        70,
+        70,
+        70
       ],
       "prerequisites": [],
       "ranks": [
@@ -33,11 +36,48 @@
           "effects": [
             "Dual Wield Amount (9)"
           ]
+        },
+        {
+          "rank": 2,
+          "cost": 70,
+          "description": "This passive ability increases your chance to successfully dual wield by 32%, allows your offhand weapon to utilize 170% of its minimum damage bonus, and makes your offhand attacks immune to damage shields and riposte. (Rank 2 of 4)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 3,
+          "cost": 70,
+          "description": "This passive ability increases your chance to successfully dual wield by 32%, allows your offhand weapon to utilize 170% of its minimum damage bonus, and makes your offhand attacks immune to damage shields and riposte. (Rank 3 of 4)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 4,
+          "cost": 70,
+          "description": "This passive ability increases your chance to successfully dual wield by 32%, allows your offhand weapon to utilize 170% of its minimum damage bonus, and makes your offhand attacks immune to damage shields and riposte.",
+          "effects": [
+            "Dual Wield Amount (32)",
+            "Increase Offhand Weapon Damage Bonus by 170%",
+            "Increase Chance to Avoid Offhand Riposte by 100%",
+            "Decrease Offhand Damage Shield Taken by 100%"
+          ]
         }
       ],
       "description": "Dual Wield Amount (9).",
       "aaNumber": 81,
-      "sourceCategory": "SoL"
+      "sourceCategory": "SoL",
+      "_fofRanks": {
+        "added": 3,
+        "rankNumbers": [
+          2,
+          3,
+          4
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -8815,10 +8855,11 @@
       "expansion": "underfoot",
       "advanced": false,
       "levelRequired": 85,
-      "maxRanks": 1,
+      "maxRanks": 2,
       "activation": "passive",
       "costPerRank": [
-        3
+        3,
+        85
       ],
       "prerequisites": [],
       "ranks": [
@@ -8829,11 +8870,35 @@
           "effects": [
             "Decrease Chance of Charm Breaking by 15%"
           ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability extends the duration of your charm spells by 30 seconds, your single target mesmerization spells by 60 seconds, and makes it 60% less likely that your charm spells will break early.",
+          "effects": [
+            "Increase Duration by 30s (v287)",
+            "Limit Effect: Charm",
+            "Limit Class: BRD",
+            "Increase Duration by 60s (v287)",
+            "Limit Effect: Mesmerize",
+            "Limit Target: Single",
+            "Limit Max Level: 250 (lose 100% per level)",
+            "Limit Class: BRD",
+            "Decrease Chance of Charm Breaking by 40%"
+          ]
         }
       ],
       "description": "You feel the weight lift: -15% Chance of Charm Breaking.",
       "aaNumber": 8203,
-      "sourceCategory": "Uf"
+      "sourceCategory": "Uf",
+      "_fofRanks": {
+        "added": 1,
+        "rankNumbers": [
+          2
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
@@ -8905,7 +8970,7 @@
       "expansion": "underfoot",
       "advanced": false,
       "levelRequired": 85,
-      "maxRanks": 9,
+      "maxRanks": 12,
       "activation": "activated",
       "costPerRank": [
         5,
@@ -8916,7 +8981,10 @@
         15,
         11,
         13,
-        15
+        15,
+        75,
+        75,
+        75
       ],
       "prerequisites": [],
       "ranks": [
@@ -9000,11 +9068,46 @@
             "Add Kick Proc (100% Chance)",
             "Increase Chance to Hit with Kick by 10000%"
           ]
+        },
+        {
+          "rank": 10,
+          "cost": 75,
+          "description": "Cast: Selo's Kick XLIV This passive ability causes your Kick skill to trigger Selo's Kick XLIV, an additional Kick skill attack with a base damage of 2050. (Rank 10 of 12)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 11,
+          "cost": 75,
+          "description": "Cast: Selo's Kick XLIV This passive ability causes your Kick skill to trigger Selo's Kick XLIV, an additional Kick skill attack with a base damage of 2050. (Rank 11 of 12)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 12,
+          "cost": 75,
+          "description": "Cast: Selo's Kick XLIV This passive ability causes your Kick skill to trigger Selo's Kick XLIV, an additional Kick skill attack with a base damage of 2050.",
+          "effects": [
+            "Add Kick Proc (100% Chance)",
+            "Increase Chance to Hit with Kick by 10000%"
+          ]
         }
       ],
       "description": "Add Kick Proc (100% Chance). 10000% better odds when it comes to Hit with Kick \u2014 fortune favors the prepared.",
       "aaNumber": 8205,
-      "sourceCategory": "Uf"
+      "sourceCategory": "Uf",
+      "_fofRanks": {
+        "added": 3,
+        "rankNumbers": [
+          10,
+          11,
+          12
+        ],
+        "minLevel": 130,
+        "source": "Raidloot AA search/pages (Live, 2026-12-04); per-rank effects only published for max rank \u2014 earlier FoF ranks carry PLACEHOLDER effects per 2026-10-23 enrichment precedent"
+      }
     }
   },
   {
