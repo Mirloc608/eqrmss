@@ -1,0 +1,704 @@
+[
+  {
+    "_id": "enc-diametric-reinforcement-126-r1",
+    "name": "Diametric Reinforcement",
+    "type": "spell",
+    "img": "icons/magic/arcane/disintegrate.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 126,
+      "school": "abjuration",
+      "target": "group",
+      "range": 100,
+      "castTime": 3.0,
+      "manaCost": 32612,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-reinforcement"
+        }
+      ],
+      "description": "Casts the highest rank you know of Diametric Reinforcement 1 on your group, restoring a small amount of mana, adding to the damage their spells do and adding an additional damaging spell to many damage spells they cast.",
+      "expansion": "fof",
+      "sourceId": 74544,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "enc-enticers-auspice-vi-127-r1",
+    "name": "Enticer's Auspice VI",
+    "type": "spell",
+    "img": "icons/magic/air/air-pressure-shield-blue.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 127,
+      "school": "abjuration",
+      "target": "group",
+      "range": 100,
+      "castTime": 2.0,
+      "manaCost": 6674,
+      "effects": [
+        {
+          "type": "debuff",
+          "stat": "damage-shield-taken",
+          "amount": -29446,
+          "duration": 2160
+        },
+        {
+          "type": "buff",
+          "stat": "absorb-dot-damage",
+          "percent": 25,
+          "cap": 349000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective aegis on your group. The aegis reduces the damage the bearer takes from damage shields by 29446 per strike and absorbs 25% of incoming DoT damage up to a total of 349000 points before dissipating.",
+      "expansion": "fof",
+      "sourceId": 74566
+    }
+  },
+  {
+    "_id": "enc-enticers-auspice-vi-127-r2",
+    "name": "Enticer's Auspice VI",
+    "type": "spell",
+    "img": "icons/magic/air/air-pressure-shield-blue.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 127,
+      "school": "abjuration",
+      "target": "group",
+      "range": 100,
+      "castTime": 2.0,
+      "manaCost": 7007,
+      "effects": [
+        {
+          "type": "debuff",
+          "stat": "damage-shield-taken",
+          "amount": -30918,
+          "duration": 2160
+        },
+        {
+          "type": "buff",
+          "stat": "absorb-dot-damage",
+          "percent": 25,
+          "cap": 377000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective aegis on your group. The aegis reduces the damage the bearer takes from damage shields by 30918 per strike and absorbs 25% of incoming DoT damage up to a total of 377000 points before dissipating.",
+      "expansion": "fof",
+      "sourceId": 74567
+    }
+  },
+  {
+    "_id": "enc-enticers-auspice-vi-127-r3",
+    "name": "Enticer's Auspice VI",
+    "type": "spell",
+    "img": "icons/magic/air/air-pressure-shield-blue.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 127,
+      "school": "abjuration",
+      "target": "group",
+      "range": 100,
+      "castTime": 2.0,
+      "manaCost": 7358,
+      "effects": [
+        {
+          "type": "debuff",
+          "stat": "damage-shield-taken",
+          "amount": -32464,
+          "duration": 2160
+        },
+        {
+          "type": "buff",
+          "stat": "absorb-dot-damage",
+          "percent": 25,
+          "cap": 403000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective aegis on your group. The aegis reduces the damage the bearer takes from damage shields by 32464 per strike and absorbs 25% of incoming DoT damage up to a total of 403000 points before dissipating.",
+      "expansion": "fof",
+      "sourceId": 74568
+    }
+  },
+  {
+    "_id": "enc-chromatic-pact-128-r1",
+    "name": "Chromatic Pact",
+    "type": "spell",
+    "img": "icons/magic/lightning/projectile-bolt-large.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 128,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 63347,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 278858,
+          "duration": 18,
+          "resist": "lowest",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -11100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: ENC"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "chromatic-fulmination-vi-azia-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a chromatic covenant over your target, adding 278858 damage to other Enchanter damage spells (levels 121 to 135 that deal at least 11100 damage) that land on that target for up to 18 seconds. If 6 spells land in that time, it will trigger Chromatic Fulmination VI Azia, dealing 13900000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74560
+    }
+  },
+  {
+    "_id": "enc-chromatic-pact-128-r2",
+    "name": "Chromatic Pact",
+    "type": "spell",
+    "img": "icons/magic/lightning/projectile-bolt-large.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 128,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 66515,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 292801,
+          "duration": 18,
+          "resist": "lowest",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -11100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: ENC"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "chromatic-fulmination-vi-beza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a chromatic covenant over your target, adding 292801 damage to other Enchanter damage spells (levels 121 to 135 that deal at least 11100 damage) that land on that target for up to 18 seconds. If 6 spells land in that time, it will trigger Chromatic Fulmination VI Beza, dealing 14595000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74561
+    }
+  },
+  {
+    "_id": "enc-chromatic-pact-128-r3",
+    "name": "Chromatic Pact",
+    "type": "spell",
+    "img": "icons/magic/lightning/projectile-bolt-large.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 128,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 69840,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 307441,
+          "duration": 18,
+          "resist": "lowest",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -11100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: ENC"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "chromatic-fulmination-vi-caza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a chromatic covenant over your target, adding 307441 damage to other Enchanter damage spells (levels 121 to 135 that deal at least 11100 damage) that land on that target for up to 18 seconds. If 6 spells land in that time, it will trigger Chromatic Fulmination VI Caza, dealing 15325000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74562
+    }
+  },
+  {
+    "_id": "enc-enticers-demand-vi-129-r1",
+    "name": "Enticer's Demand VI",
+    "type": "spell",
+    "img": "icons/magic/control/control-influence-crown-gold.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 129,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 5.0,
+      "manaCost": 12976,
+      "effects": [
+        {
+          "type": "control",
+          "effect": "charm",
+          "duration": 600,
+          "resist": "magic",
+          "resistMod": -50
+        },
+        {
+          "type": "buff",
+          "stat": "agi",
+          "amount": 595,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "dex",
+          "amount": 497,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "atk",
+          "amount": 386,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "melee-haste",
+          "amount": 68,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "chance-to-critical-hit",
+          "amount": 35,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "chance-to-triple-attack",
+          "amount": 22,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "critical-hit-damage",
+          "amount": 15,
+          "percent": true,
+          "duration": 600
+        }
+      ],
+      "description": "Subtly infests your target's mind with thoughts you choose, allowing you to control them for a short time and increasing their attack speed while you do. This spell works on creatures up to level 129.",
+      "expansion": "fof",
+      "sourceId": 74569
+    }
+  },
+  {
+    "_id": "enc-enticers-demand-vi-129-r2",
+    "name": "Enticer's Demand VI",
+    "type": "spell",
+    "img": "icons/magic/control/control-influence-crown-gold.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 129,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 5.0,
+      "manaCost": 13624,
+      "effects": [
+        {
+          "type": "control",
+          "effect": "charm",
+          "duration": 600,
+          "resist": "magic",
+          "resistMod": -60
+        },
+        {
+          "type": "buff",
+          "stat": "agi",
+          "amount": 595,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "dex",
+          "amount": 497,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "atk",
+          "amount": 386,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "melee-haste",
+          "amount": 68,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "chance-to-critical-hit",
+          "amount": 35,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "chance-to-triple-attack",
+          "amount": 22,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "critical-hit-damage",
+          "amount": 15,
+          "percent": true,
+          "duration": 600
+        }
+      ],
+      "description": "Subtly infests your target's mind with thoughts you choose, allowing you to control them for a short time and increasing their attack speed while you do. This spell works on creatures up to level 129.",
+      "expansion": "fof",
+      "sourceId": 74570
+    }
+  },
+  {
+    "_id": "enc-enticers-demand-vi-129-r3",
+    "name": "Enticer's Demand VI",
+    "type": "spell",
+    "img": "icons/magic/control/control-influence-crown-gold.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 129,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 5.0,
+      "manaCost": 14306,
+      "effects": [
+        {
+          "type": "control",
+          "effect": "charm",
+          "duration": 600,
+          "resist": "magic",
+          "resistMod": -75
+        },
+        {
+          "type": "buff",
+          "stat": "agi",
+          "amount": 595,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "dex",
+          "amount": 497,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "atk",
+          "amount": 386,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "melee-haste",
+          "amount": 68,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "chance-to-critical-hit",
+          "amount": 35,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "chance-to-triple-attack",
+          "amount": 22,
+          "percent": true,
+          "duration": 600
+        },
+        {
+          "type": "buff",
+          "stat": "critical-hit-damage",
+          "amount": 15,
+          "percent": true,
+          "duration": 600
+        }
+      ],
+      "description": "Subtly infests your target's mind with thoughts you choose, allowing you to control them for a short time and increasing their attack speed while you do. This spell works on creatures up to level 129.",
+      "expansion": "fof",
+      "sourceId": 74571
+    }
+  },
+  {
+    "_id": "enc-gravity-flux-vi-130-r1",
+    "name": "Gravity Flux VI",
+    "type": "spell",
+    "img": "icons/magic/control/energy-stream-link-blue.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 130,
+      "school": "alteration",
+      "target": "area",
+      "range": 200,
+      "castTime": 3.9,
+      "manaCost": 9011,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 143822,
+          "radius": 35,
+          "resist": "magic",
+          "resistMod": -10
+        }
+      ],
+      "description": "Causes a sudden reversal in the gravity around your target, doing between 143822 and 143822 damage to up to 4 entities, pushing them upwards and backwards.",
+      "expansion": "fof",
+      "sourceId": 74557
+    }
+  },
+  {
+    "_id": "enc-gravity-flux-vi-130-r2",
+    "name": "Gravity Flux VI",
+    "type": "spell",
+    "img": "icons/magic/control/energy-stream-link-blue.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 130,
+      "school": "alteration",
+      "target": "area",
+      "range": 200,
+      "castTime": 3.9,
+      "manaCost": 9551,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 151013,
+          "radius": 35,
+          "resist": "magic",
+          "resistMod": -15
+        }
+      ],
+      "description": "Causes a sudden reversal in the gravity around your target, doing between 151013 and 151013 damage to up to 4 entities, pushing them upwards and backwards.",
+      "expansion": "fof",
+      "sourceId": 74558
+    }
+  },
+  {
+    "_id": "enc-gravity-flux-vi-130-r3",
+    "name": "Gravity Flux VI",
+    "type": "spell",
+    "img": "icons/magic/control/energy-stream-link-blue.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 130,
+      "school": "alteration",
+      "target": "area",
+      "range": 200,
+      "castTime": 3.9,
+      "manaCost": 10125,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 158564,
+          "radius": 35,
+          "resist": "magic",
+          "resistMod": -20
+        }
+      ],
+      "description": "Causes a sudden reversal in the gravity around your target, doing between 158564 and 158564 damage to up to 4 entities, pushing them upwards and backwards.",
+      "expansion": "fof",
+      "sourceId": 74559
+    }
+  },
+  {
+    "_id": "enc-illusion-oakstead-citizen-130-r1",
+    "name": "Illusion: Oakstead Citizen",
+    "type": "spell",
+    "img": "icons/magic/debuff/poison-bolt-green.webp",
+    "system": {
+      "class": "enchanter",
+      "level": 130,
+      "school": "divination",
+      "target": "self",
+      "range": 0,
+      "castTime": 3.0,
+      "manaCost": 375,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "illusion",
+          "detail": "Illusion: Elddar (4)"
+        }
+      ],
+      "description": "Changes your form to one of the Elddar citizens of Oakstead in the Plane of Love.",
+      "expansion": "fof",
+      "sourceId": 74572
+    }
+  }
+]

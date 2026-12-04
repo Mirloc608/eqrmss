@@ -1,0 +1,452 @@
+[
+  {
+    "_id": "pal-diametric-force-126-r1",
+    "name": "Diametric Force",
+    "type": "spell",
+    "img": "icons/magic/defense/shield-reflect.webp",
+    "system": {
+      "class": "paladin",
+      "level": 126,
+      "school": "evocation",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.0,
+      "manaCost": 28013,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-force-stun"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-force-healing"
+        },
+        {
+          "type": "utility",
+          "effect": "interrupt-casting",
+          "detail": "Interrupt Casting"
+        }
+      ],
+      "description": "Casts the highest rank you know of Diametric Force Stun 1, which stuns your target and inspires hatred for you, while casting the highest rank you know of Diametric Force Healing 1, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74099,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "pal-reverent-penitence-vii-127-r1",
+    "name": "Reverent Penitence VII",
+    "type": "spell",
+    "img": "icons/magic/light/swords-light-glowing-white.webp",
+    "system": {
+      "class": "paladin",
+      "level": 127,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "ac",
+          "min": 712,
+          "max": 940,
+          "duration": 120
+        },
+        {
+          "type": "buff",
+          "stat": "absorb-melee-damage",
+          "percent": 20,
+          "cap": 2896000,
+          "duration": 120
+        },
+        {
+          "type": "utility",
+          "effect": "add-defensive-proc",
+          "detail": "Add Defensive Proc: Penitent Mending VII Azia with 250% Rate Mod"
+        }
+      ],
+      "description": "Covers your body in armor, adding 10751 to your armor class, healing you and your group with Penitent Mending VII Azia when you are struck, and absorbing 20% of incoming melee damage for 2 minutes. The armor will dissipate when it has absorbed 2896000 damage or it has healed your group 48 times.",
+      "expansion": "fof",
+      "sourceId": 74090
+    }
+  },
+  {
+    "_id": "pal-reverent-penitence-vii-127-r2",
+    "name": "Reverent Penitence VII",
+    "type": "spell",
+    "img": "icons/magic/light/swords-light-glowing-white.webp",
+    "system": {
+      "class": "paladin",
+      "level": 127,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "ac",
+          "min": 748,
+          "max": 988,
+          "duration": 120
+        },
+        {
+          "type": "buff",
+          "stat": "absorb-melee-damage",
+          "percent": 20,
+          "cap": 3114000,
+          "duration": 120
+        },
+        {
+          "type": "utility",
+          "effect": "add-defensive-proc",
+          "detail": "Add Defensive Proc: Penitent Mending VII Beza with 250% Rate Mod"
+        }
+      ],
+      "description": "Covers your body in armor, adding 11289 to your armor class, healing you and your group with Penitent Mending VII Beza when you are struck, and absorbing 20% of incoming melee damage for 2 minutes. The armor will dissipate when it has absorbed 3114000 damage or it has healed your group 48 times.",
+      "expansion": "fof",
+      "sourceId": 74091
+    }
+  },
+  {
+    "_id": "pal-reverent-penitence-vii-127-r3",
+    "name": "Reverent Penitence VII",
+    "type": "spell",
+    "img": "icons/magic/light/swords-light-glowing-white.webp",
+    "system": {
+      "class": "paladin",
+      "level": 127,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "ac",
+          "min": 785,
+          "max": 1037,
+          "duration": 120
+        },
+        {
+          "type": "buff",
+          "stat": "absorb-melee-damage",
+          "percent": 20,
+          "cap": 3348000,
+          "duration": 120
+        },
+        {
+          "type": "utility",
+          "effect": "add-defensive-proc",
+          "detail": "Add Defensive Proc: Penitent Mending VII Caza with 250% Rate Mod"
+        }
+      ],
+      "description": "Covers your body in armor, adding 11853 to your armor class, healing you and your group with Penitent Mending VII Caza when you are struck, and absorbing 20% of incoming melee damage for 2 minutes. The armor will dissipate when it has absorbed 3348000 damage or it has healed your group 48 times.",
+      "expansion": "fof",
+      "sourceId": 74092
+    }
+  },
+  {
+    "_id": "pal-harmonious-blessing-vi-128-r1",
+    "name": "Harmonious Blessing VI",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "paladin",
+      "level": 128,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.5,
+      "manaCost": 13194,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "harmonious-illumination-vi-azia-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Beneficial"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP greater than 8900"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        }
+      ],
+      "description": "Places a blessing on yourself which will cause you to automatically attempt to stun your target with Harmonious Illumination VI Azia and heal your group with Harmonious Light VI Azia whenever another caster's heals (between levels 121 and 135) land on you. This blessing will fade after 2 minutes or after you have attempted 40 stuns.",
+      "expansion": "fof",
+      "sourceId": 74112
+    }
+  },
+  {
+    "_id": "pal-harmonious-blessing-vi-128-r2",
+    "name": "Harmonious Blessing VI",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "paladin",
+      "level": 128,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.5,
+      "manaCost": 13854,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "harmonious-illumination-vi-beza-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Beneficial"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP greater than 8900"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        }
+      ],
+      "description": "Places a blessing on yourself which will cause you to automatically attempt to stun your target with Harmonious Illumination VI Beza and heal your group with Harmonious Light VI Beza whenever another caster's heals (between levels 121 and 135) land on you. This blessing will fade after 2 minutes or after you have attempted 40 stuns.",
+      "expansion": "fof",
+      "sourceId": 74113
+    }
+  },
+  {
+    "_id": "pal-harmonious-blessing-vi-128-r3",
+    "name": "Harmonious Blessing VI",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "paladin",
+      "level": 128,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.5,
+      "manaCost": 14546,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "harmonious-illumination-vi-caza-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Beneficial"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP greater than 8900"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        }
+      ],
+      "description": "Places a blessing on yourself which will cause you to automatically attempt to stun your target with Harmonious Illumination VI Caza and heal your group with Harmonious Light VI Caza whenever another caster's heals (between levels 121 and 135) land on you. This blessing will fade after 2 minutes or after you have attempted 40 stuns.",
+      "expansion": "fof",
+      "sourceId": 74114
+    }
+  },
+  {
+    "_id": "pal-valiant-deflection-vii-129-r1",
+    "name": "Valiant Deflection VII",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "paladin",
+      "level": 129,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.25,
+      "manaCost": 9243,
+      "effects": [
+        {
+          "type": "hate",
+          "amount": 250468
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "valiant-healing-vii-azia"
+        }
+      ],
+      "description": "You shout valiantly at your target, inspiring 250468 hatred in them and healing their current target with Valiant Healing VII Azia.",
+      "expansion": "fof",
+      "sourceId": 74084
+    }
+  },
+  {
+    "_id": "pal-valiant-deflection-vii-129-r2",
+    "name": "Valiant Deflection VII",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "paladin",
+      "level": 129,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.25,
+      "manaCost": 9659,
+      "effects": [
+        {
+          "type": "hate",
+          "amount": 262991
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "valiant-healing-vii-beza"
+        }
+      ],
+      "description": "You shout valiantly at your target, inspiring 262991 hatred in them and healing their current target with Valiant Healing VII Beza.",
+      "expansion": "fof",
+      "sourceId": 74085
+    }
+  },
+  {
+    "_id": "pal-valiant-deflection-vii-129-r3",
+    "name": "Valiant Deflection VII",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "paladin",
+      "level": 129,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.25,
+      "manaCost": 10094,
+      "effects": [
+        {
+          "type": "hate",
+          "amount": 276141
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "valiant-healing-vii-caza"
+        }
+      ],
+      "description": "You shout valiantly at your target, inspiring 276141 hatred in them and healing their current target with Valiant Healing VII Caza.",
+      "expansion": "fof",
+      "sourceId": 74086
+    }
+  }
+]

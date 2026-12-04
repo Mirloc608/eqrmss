@@ -1,0 +1,517 @@
+[
+  {
+    "_id": "shm-diametric-roar-126-r1",
+    "name": "Diametric Roar",
+    "type": "spell",
+    "img": "icons/magic/fire/projectile-fireball-large.webp",
+    "system": {
+      "class": "shaman",
+      "level": 126,
+      "school": "alteration",
+      "target": "group",
+      "range": 100,
+      "castTime": 3.0,
+      "manaCost": 39718,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-roar"
+        }
+      ],
+      "description": "Fills your group with the highest rank you know of Diametric Roar 1, empowering their melee attacks and healing them every 6 seconds.",
+      "expansion": "fof",
+      "sourceId": 74386,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "shm-responsive-spirit-v-127-r1",
+    "name": "Responsive Spirit V",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "shaman",
+      "level": 127,
+      "school": "alteration",
+      "target": "self",
+      "range": 0,
+      "castTime": 6.5,
+      "manaCost": 32243,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "spiritual-restitution-v-azia-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist2"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB Players"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Directional AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Frontal AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Target AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -41000"
+        }
+      ],
+      "description": "Places a mantle of watchfulness on your shoulders, which will respond to area affect spells that deal more than 41000 damage with Spiritual Restitution V Azia, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74400
+    }
+  },
+  {
+    "_id": "shm-responsive-spirit-v-127-r2",
+    "name": "Responsive Spirit V",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "shaman",
+      "level": 127,
+      "school": "alteration",
+      "target": "self",
+      "range": 0,
+      "castTime": 6.5,
+      "manaCost": 33856,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "spiritual-restitution-v-beza-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist2"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB Players"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Directional AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Frontal AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Target AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -41000"
+        }
+      ],
+      "description": "Places a mantle of watchfulness on your shoulders, which will respond to area affect spells that deal more than 41000 damage with Spiritual Restitution V Beza, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74401
+    }
+  },
+  {
+    "_id": "shm-responsive-spirit-v-127-r3",
+    "name": "Responsive Spirit V",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "shaman",
+      "level": 127,
+      "school": "alteration",
+      "target": "self",
+      "range": 0,
+      "castTime": 6.5,
+      "manaCost": 35548,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "spiritual-restitution-v-caza-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist2"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB Players"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Directional AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Frontal AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Target AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -41000"
+        }
+      ],
+      "description": "Places a mantle of watchfulness on your shoulders, which will respond to area affect spells that deal more than 41000 damage with Spiritual Restitution V Caza, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74402
+    }
+  },
+  {
+    "_id": "shm-spiritual-surge-v-128-r1",
+    "name": "Spiritual Surge V",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "shaman",
+      "level": 128,
+      "school": "alteration",
+      "target": "area",
+      "range": 150,
+      "castTime": 3.0,
+      "manaCost": 5854,
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 6848
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Heals allies around your target for up to 6848 hit points every three seconds for 3. Type 39.",
+      "expansion": "fof",
+      "sourceId": 74383
+    }
+  },
+  {
+    "_id": "shm-spiritual-surge-v-128-r2",
+    "name": "Spiritual Surge V",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "shaman",
+      "level": 128,
+      "school": "alteration",
+      "target": "area",
+      "range": 150,
+      "castTime": 3.0,
+      "manaCost": 6205,
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 7190
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Heals allies around your target for up to 7190 hit points every three seconds for 3. Type 39.",
+      "expansion": "fof",
+      "sourceId": 74384
+    }
+  },
+  {
+    "_id": "shm-spiritual-surge-v-128-r3",
+    "name": "Spiritual Surge V",
+    "type": "spell",
+    "img": "icons/magic/life/heart-hand-gold-green.webp",
+    "system": {
+      "class": "shaman",
+      "level": 128,
+      "school": "alteration",
+      "target": "area",
+      "range": 150,
+      "castTime": 3.0,
+      "manaCost": 6578,
+      "effects": [
+        {
+          "type": "heal",
+          "amount": 7550
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Heals allies around your target for up to 7550 hit points every three seconds for 3. Type 39.",
+      "expansion": "fof",
+      "sourceId": 74385
+    }
+  },
+  {
+    "_id": "shm-pustims-pandemic-129-r1",
+    "name": "Pustim's Pandemic",
+    "type": "spell",
+    "img": "icons/magic/debuff/disease-cloud-green.webp",
+    "system": {
+      "class": "shaman",
+      "level": 129,
+      "school": "conjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 1650,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-breath-of-pustim"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-irdraths-pandemic"
+        },
+        {
+          "type": "dot",
+          "element": "disease",
+          "min": 1,
+          "max": 1,
+          "duration": 6
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Triggers the highest ranks you know of Breath of Pustim and Irdrath's Pandemic on your target.",
+      "expansion": "fof",
+      "sourceId": 74399
+    }
+  },
+  {
+    "_id": "shm-chaotic-venom-vi-130-r1",
+    "name": "Chaotic Venom VI",
+    "type": "spell",
+    "img": "icons/magic/control/hypnosis-mesmerism-eye-tan.webp",
+    "system": {
+      "class": "shaman",
+      "level": 130,
+      "school": "conjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.1,
+      "manaCost": 2518,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-blood-of-torrentclaw"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-nectar-of-pain"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "tseriks-bite-chance-10-chance"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "tseriks-spear-of-venom-chance-10-chance"
+        }
+      ],
+      "description": "Casts the highest rank you know of Blood of Torrentclaw and Nectar of Pain XIII on your target, with an additional 10% chance to cast the best rank you know of *$3*$1+G and a 10% chance to cast the best rank you know of *$4*$1+G.",
+      "expansion": "fof",
+      "sourceId": 74406
+    }
+  },
+  {
+    "_id": "shm-chaotic-venom-vi-130-r2",
+    "name": "Chaotic Venom VI",
+    "type": "spell",
+    "img": "icons/magic/control/hypnosis-mesmerism-eye-tan.webp",
+    "system": {
+      "class": "shaman",
+      "level": 130,
+      "school": "conjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.1,
+      "manaCost": 2644,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-blood-of-torrentclaw"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-nectar-of-pain"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "tseriks-bite-chance-15-chance"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "tseriks-spear-of-venom-chance-15-chance"
+        }
+      ],
+      "description": "Casts the highest rank you know of Blood of Torrentclaw and Nectar of Pain XIII on your target, with an additional 15% chance to cast the best rank you know of *$3*$1+G and a 15% chance to cast the best rank you know of *$4*$1+G.",
+      "expansion": "fof",
+      "sourceId": 74407
+    }
+  },
+  {
+    "_id": "shm-chaotic-venom-vi-130-r3",
+    "name": "Chaotic Venom VI",
+    "type": "spell",
+    "img": "icons/magic/control/hypnosis-mesmerism-eye-tan.webp",
+    "system": {
+      "class": "shaman",
+      "level": 130,
+      "school": "conjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.1,
+      "manaCost": 2776,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-blood-of-torrentclaw"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-nectar-of-pain"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "tseriks-bite-chance-20-chance"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "tseriks-spear-of-venom-chance-20-chance"
+        }
+      ],
+      "description": "Casts the highest rank you know of Blood of Torrentclaw and Nectar of Pain XIII on your target, with an additional 20% chance to cast the best rank you know of *$3*$1+G and a 20% chance to cast the best rank you know of *$4*$1+G.",
+      "expansion": "fof",
+      "sourceId": 74408
+    }
+  }
+]

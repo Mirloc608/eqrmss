@@ -1,0 +1,607 @@
+[
+  {
+    "_id": "nec-diametric-paroxysm-126-r1",
+    "name": "Diametric Paroxysm",
+    "type": "spell",
+    "img": "icons/magic/lightning/projectile-bolt-large.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 126,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 43790,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-paroxysm"
+        },
+        {
+          "type": "dot",
+          "element": "magic",
+          "min": 1,
+          "max": 1,
+          "duration": 6
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Inflicts the highest rank you know of Diametric Paroxysm 1 on your target, causing great damage to them and restoring your own health.",
+      "expansion": "fof",
+      "sourceId": 74433,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "nec-malevolent-pact-127-r1",
+    "name": "Malevolent Pact",
+    "type": "spell",
+    "img": "icons/magic/arcane/eye.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 127,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 63923,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 235997,
+          "duration": 18,
+          "resist": "magic",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 18s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -2800"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: NEC"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "malevolent-fulmination-vi-azia-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a malevolent covenant over your target, adding 235997 damage to other Necromancer Damage-over-Time spells (levels 121 to 135 that deal at least 2800 damage) that land on that target for up to 18 seconds. If 4 spells land in that time, it will trigger Malevolent Fulmination VI Azia, dealing 12725000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74441
+    }
+  },
+  {
+    "_id": "nec-malevolent-pact-127-r2",
+    "name": "Malevolent Pact",
+    "type": "spell",
+    "img": "icons/magic/arcane/eye.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 127,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 67120,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 247797,
+          "duration": 18,
+          "resist": "magic",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 18s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -2800"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: NEC"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "malevolent-fulmination-vi-beza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a malevolent covenant over your target, adding 247797 damage to other Necromancer Damage-over-Time spells (levels 121 to 135 that deal at least 2800 damage) that land on that target for up to 18 seconds. If 4 spells land in that time, it will trigger Malevolent Fulmination VI Beza, dealing 13361000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74442
+    }
+  },
+  {
+    "_id": "nec-malevolent-pact-127-r3",
+    "name": "Malevolent Pact",
+    "type": "spell",
+    "img": "icons/magic/arcane/eye.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 127,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 70477,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 260187,
+          "duration": 18,
+          "resist": "magic",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 18s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -2800"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: NEC"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "malevolent-fulmination-vi-caza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a malevolent covenant over your target, adding 260187 damage to other Necromancer Damage-over-Time spells (levels 121 to 135 that deal at least 2800 damage) that land on that target for up to 18 seconds. If 4 spells land in that time, it will trigger Malevolent Fulmination VI Caza, dealing 14029000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74443
+    }
+  },
+  {
+    "_id": "nec-remote-sphere-of-decay-x-128-r1",
+    "name": "Remote Sphere of Decay X",
+    "type": "spell",
+    "img": "icons/magic/death/skull-energy-light-purple.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 128,
+      "school": "conjuration",
+      "target": "area",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 25515,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "aura-effect",
+          "detail": "Aura Effect: Decay Effect X Azia (PCIObNecS26L128EchoDmgPulseRk1)"
+        }
+      ],
+      "description": "Places an aura at a spot of your choosing that will periodically cast Decay Effect X Azia on all enemies within it.",
+      "expansion": "fof",
+      "sourceId": 74421
+    }
+  },
+  {
+    "_id": "nec-remote-sphere-of-decay-x-128-r2",
+    "name": "Remote Sphere of Decay X",
+    "type": "spell",
+    "img": "icons/magic/death/skull-energy-light-purple.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 128,
+      "school": "conjuration",
+      "target": "area",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 26791,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "aura-effect",
+          "detail": "Aura Effect: Decay Effect X Beza (PCIObNecS26L128EchoDmgPulseRk2)"
+        }
+      ],
+      "description": "Places an aura at a spot of your choosing that will periodically cast Decay Effect X Beza on all enemies within it.",
+      "expansion": "fof",
+      "sourceId": 74422
+    }
+  },
+  {
+    "_id": "nec-remote-sphere-of-decay-x-128-r3",
+    "name": "Remote Sphere of Decay X",
+    "type": "spell",
+    "img": "icons/magic/death/skull-energy-light-purple.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 128,
+      "school": "conjuration",
+      "target": "area",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 28130,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "aura-effect",
+          "detail": "Aura Effect: Decay Effect X Caza (PCIObNecS26L128EchoDmgPulseRk3)"
+        }
+      ],
+      "description": "Places an aura at a spot of your choosing that will periodically cast Decay Effect X Caza on all enemies within it.",
+      "expansion": "fof",
+      "sourceId": 74423
+    }
+  },
+  {
+    "_id": "nec-flesh-to-poison-iv-129-r1",
+    "name": "Flesh to Poison IV",
+    "type": "spell",
+    "img": "icons/magic/control/debuff-chains-purple.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 129,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 3.0,
+      "manaCost": 1825,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "burning-poison-iv-azia-on-spell-use-base1-200-e-g-cast-time-2s-50-3s-67-4s-100-5s-100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 140 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "dot",
+          "element": "magic",
+          "min": 6763,
+          "max": 6763,
+          "duration": 4320
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 114"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Casting Time: 1s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 12s"
+        }
+      ],
+      "description": "Imbues your body with poison, which can add additional 38475 poison damage when you cast Damage over Time spells between level 114 and level 140. This poison will deal 6763 damage to you every six seconds for 72 minutes or until 24 charges have been expended.",
+      "expansion": "fof",
+      "sourceId": 74427
+    }
+  },
+  {
+    "_id": "nec-flesh-to-poison-iv-129-r2",
+    "name": "Flesh to Poison IV",
+    "type": "spell",
+    "img": "icons/magic/control/debuff-chains-purple.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 129,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 3.0,
+      "manaCost": 1935,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "burning-poison-iv-beza-on-spell-use-base1-200-e-g-cast-time-2s-50-3s-67-4s-100-5s-100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 140 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "dot",
+          "element": "magic",
+          "min": 7101,
+          "max": 7101,
+          "duration": 4320
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 114"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Casting Time: 1s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 12s"
+        }
+      ],
+      "description": "Imbues your body with poison, which can add additional 40399 poison damage when you cast Damage over Time spells between level 114 and level 140. This poison will deal 7101 damage to you every six seconds for 72 minutes or until 24 charges have been expended.",
+      "expansion": "fof",
+      "sourceId": 74428
+    }
+  },
+  {
+    "_id": "nec-flesh-to-poison-iv-129-r3",
+    "name": "Flesh to Poison IV",
+    "type": "spell",
+    "img": "icons/magic/control/debuff-chains-purple.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 129,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 3.0,
+      "manaCost": 2052,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "burning-poison-iv-caza-on-spell-use-base1-200-e-g-cast-time-2s-50-3s-67-4s-100-5s-100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 140 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "dot",
+          "element": "magic",
+          "min": 7456,
+          "max": 7456,
+          "duration": 4320
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 114"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Casting Time: 1s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 100"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 12s"
+        }
+      ],
+      "description": "Imbues your body with poison, which can add additional 42419 poison damage when you cast Damage over Time spells between level 114 and level 140. This poison will deal 7456 damage to you every six seconds for 72 minutes or until 24 charges have been expended.",
+      "expansion": "fof",
+      "sourceId": 74429
+    }
+  },
+  {
+    "_id": "nec-pustims-grip-of-decay-130-r1",
+    "name": "Pustim's Grip of Decay",
+    "type": "spell",
+    "img": "icons/magic/debuff/disease-green.webp",
+    "system": {
+      "class": "necromancer",
+      "level": 130,
+      "school": "conjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 1050,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-pustims-decay"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-grip-of-pustim"
+        },
+        {
+          "type": "dot",
+          "element": "disease",
+          "min": 1,
+          "max": 1,
+          "duration": 6
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Inflicts your target with the highest ranks of Pustim's Decay and Grip of Pustim that you know. Type 39.",
+      "expansion": "fof",
+      "sourceId": 74440
+    }
+  }
+]

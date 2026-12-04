@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "diametric_psalm_1",
+    "name": "Diametric Psalm",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "Triggers the highest ranks you know of Diametric Psalm of Potential 1 and Diametric Psalm of Empowerment 1 to assist your group.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 60,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "highest-rank-of-diametric-psalm-of-potential",
+        "duration": 12
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "highest-rank-of-diametric-psalm-of-empowerment",
+        "duration": 12
+      }
+    ],
+    "stacking": {
+      "group": "diametric_psalm",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "diametric_psalm",
+      "voice"
+    ],
+    "expansion": "fof",
+    "sourceId": 74300,
+    "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+  },
+  {
+    "id": "requiem_for_the_lost_iii_1",
+    "name": "Requiem for the Lost III",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "If any member of your group dies with this song active, they will provide Requiem for the Lost Effect III Azia to the remainder of the group, absorbing incoming melee and magical damage.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 60,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "requiem-for-the-lost-effect-iii-azia-on-death-100-chance",
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "requiem_for_the_lost",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "requiem_for_the_lost",
+      "lute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74291
+  },
+  {
+    "id": "requiem_for_the_lost_iii_2",
+    "name": "Requiem for the Lost III",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "If any member of your group dies with this song active, they will provide Requiem for the Lost Effect III Beza to the remainder of the group, absorbing incoming melee and magical damage.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 60,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "requiem-for-the-lost-effect-iii-beza-on-death-100-chance",
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "requiem_for_the_lost",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "requiem_for_the_lost",
+      "lute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74292
+  },
+  {
+    "id": "requiem_for_the_lost_iii_3",
+    "name": "Requiem for the Lost III",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "If any member of your group dies with this song active, they will provide Requiem for the Lost Effect III Caza to the remainder of the group, absorbing incoming melee and magical damage.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 60,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "requiem-for-the-lost-effect-iii-caza-on-death-100-chance",
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "requiem_for_the_lost",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "requiem_for_the_lost",
+      "lute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74293
+  },
+  {
+    "id": "troubadours_demeanor_1",
+    "name": "Troubadour's Demeanor",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "Fills you with a maestro's demeanor that has a 14% chance to grant you Troubadour's Demeanor Effect each time you use chants between levels 121 and 140 from the {27}100080160, {27}100080170, {27}100080180, or {27}100080190 lines.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "self",
+      "range": 0,
+      "targets": "self"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "buff-blocker-c-2",
+        "detail": "Buff Blocker C (2)",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "troubadours-demeanor-effect-on-spell-use-14-chance",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Min Level: 121",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Max Level: 140 (lose 100% per level)",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Class: BRD",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080160",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080170",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080180",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080190",
+        "duration": 2160
+      }
+    ],
+    "stacking": {
+      "group": "troubadours_demeanor",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "troubadours_demeanor",
+      "voice"
+    ],
+    "expansion": "fof",
+    "sourceId": 74322
+  },
+  {
+    "id": "troubadours_demeanor_2",
+    "name": "Troubadour's Demeanor",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "Fills you with a maestro's demeanor that has a 14% chance to grant you Troubadour's Demeanor Effect II each time you use chants between levels 121 and 140 from the {27}100080160, {27}100080170, {27}100080180, or {27}100080190 lines.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "self",
+      "range": 0,
+      "targets": "self"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "buff-blocker-c-2",
+        "detail": "Buff Blocker C (2)",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "troubadours-demeanor-effect-ii-on-spell-use-14-chance",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Min Level: 121",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Max Level: 140 (lose 100% per level)",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Class: BRD",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080160",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080170",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080180",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080190",
+        "duration": 2160
+      }
+    ],
+    "stacking": {
+      "group": "troubadours_demeanor",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "troubadours_demeanor",
+      "voice"
+    ],
+    "expansion": "fof",
+    "sourceId": 74323
+  },
+  {
+    "id": "troubadours_demeanor_3",
+    "name": "Troubadour's Demeanor",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 126,
+    "description": "Fills you with a maestro's demeanor that has a 14% chance to grant you Troubadour's Demeanor Effect III each time you use chants between levels 121 and 140 from the {27}100080160, {27}100080170, {27}100080180, or {27}100080190 lines.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "self",
+      "range": 0,
+      "targets": "self"
+    },
+    "effects": [
+      {
+        "type": "utility",
+        "effect": "buff-blocker-c-2",
+        "detail": "Buff Blocker C (2)",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "troubadours-demeanor-effect-iii-on-spell-use-14-chance",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Min Level: 121",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Max Level: 140 (lose 100% per level)",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Class: BRD",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080160",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080170",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080180",
+        "duration": 2160
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080190",
+        "duration": 2160
+      }
+    ],
+    "stacking": {
+      "group": "troubadours_demeanor",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "troubadours_demeanor",
+      "voice"
+    ],
+    "expansion": "fof",
+    "sourceId": 74324
+  },
+  {
+    "id": "dirge_of_the_dryads_ix_1",
+    "name": "Dirge of the Dryads IX",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 127,
+    "description": "Covers your group in wisps of ether, absorbing 10% of incoming melee and spell damage and increasing all stats by up to 17. This effect will fade after absorbing 50600 melee damage, 56500 spell damage, or after 60 seconds has passed.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 75,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "modifier",
+        "stat": "absorb-melee-damage",
+        "value": {
+          "base": 0
+        },
+        "duration": 60
+      },
+      {
+        "type": "modifier",
+        "stat": "absorb-spell-damage",
+        "value": {
+          "base": 0
+        },
+        "duration": 60
+      },
+      {
+        "type": "modifier",
+        "stat": "all-stats",
+        "value": {
+          "base": 17
+        },
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "dirge_of_the_dryads",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "dirge_of_the_dryads",
+      "flute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74288
+  },
+  {
+    "id": "dirge_of_the_dryads_ix_2",
+    "name": "Dirge of the Dryads IX",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 127,
+    "description": "Covers your group in wisps of ether, absorbing 10% of incoming melee and spell damage and increasing all stats by up to 17. This effect will fade after absorbing 54400 melee damage, 60700 spell damage, or after 60 seconds has passed.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 75,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "modifier",
+        "stat": "absorb-melee-damage",
+        "value": {
+          "base": 0
+        },
+        "duration": 60
+      },
+      {
+        "type": "modifier",
+        "stat": "absorb-spell-damage",
+        "value": {
+          "base": 0
+        },
+        "duration": 60
+      },
+      {
+        "type": "modifier",
+        "stat": "all-stats",
+        "value": {
+          "base": 17
+        },
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "dirge_of_the_dryads",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "dirge_of_the_dryads",
+      "flute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74289
+  },
+  {
+    "id": "dirge_of_the_dryads_ix_3",
+    "name": "Dirge of the Dryads IX",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 127,
+    "description": "Covers your group in wisps of ether, absorbing 10% of incoming melee and spell damage and increasing all stats by up to 17. This effect will fade after absorbing 58500 melee damage, 65300 spell damage, or after 60 seconds has passed.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "area",
+      "range": 75,
+      "targets": "allies"
+    },
+    "effects": [
+      {
+        "type": "modifier",
+        "stat": "absorb-melee-damage",
+        "value": {
+          "base": 0
+        },
+        "duration": 60
+      },
+      {
+        "type": "modifier",
+        "stat": "absorb-spell-damage",
+        "value": {
+          "base": 0
+        },
+        "duration": 60
+      },
+      {
+        "type": "modifier",
+        "stat": "all-stats",
+        "value": {
+          "base": 17
+        },
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "dirge_of_the_dryads",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "dirge_of_the_dryads",
+      "flute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74290
+  },
+  {
+    "id": "cutting_disdain_x_1",
+    "name": "Cutting Disdain X",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 128,
+    "description": "Words can hurt. These words will do up to 26961 damage to your target, but will not cause it to move.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 150,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "element": "magic",
+        "value": {
+          "base": 26961
+        }
+      }
+    ],
+    "stacking": {
+      "group": "cutting_disdain",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "cutting_disdain",
+      "horn"
+    ],
+    "expansion": "fof",
+    "sourceId": 74297
+  },
+  {
+    "id": "cutting_disdain_x_2",
+    "name": "Cutting Disdain X",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 128,
+    "description": "Words can hurt. These words will do up to 28309 damage to your target, but will not cause it to move.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 150,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "element": "magic",
+        "value": {
+          "base": 28309
+        }
+      }
+    ],
+    "stacking": {
+      "group": "cutting_disdain",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "cutting_disdain",
+      "horn"
+    ],
+    "expansion": "fof",
+    "sourceId": 74298
+  },
+  {
+    "id": "cutting_disdain_x_3",
+    "name": "Cutting Disdain X",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 128,
+    "description": "Words can hurt. These words will do up to 29724 damage to your target, but will not cause it to move.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 150,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "element": "magic",
+        "value": {
+          "base": 29724
+        }
+      }
+    ],
+    "stacking": {
+      "group": "cutting_disdain",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "cutting_disdain",
+      "horn"
+    ],
+    "expansion": "fof",
+    "sourceId": 74299
+  },
+  {
+    "id": "amalitheas_demand_1",
+    "name": "Amalithea's Demand",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 129,
+    "description": "A bewitching melody that charms the target, allowing you to command it. Affects creatures up to level 128.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 75,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "control",
+        "condition": "charm",
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "amalitheas_demand",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "amalitheas_demand",
+      "flute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74313
+  },
+  {
+    "id": "amalitheas_demand_2",
+    "name": "Amalithea's Demand",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 129,
+    "description": "A bewitching melody that charms the target, allowing you to command it. Affects creatures up to level 128.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 75,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "control",
+        "condition": "charm",
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "amalitheas_demand",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "amalitheas_demand",
+      "flute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74314
+  },
+  {
+    "id": "amalitheas_demand_3",
+    "name": "Amalithea's Demand",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 129,
+    "description": "A bewitching melody that charms the target, allowing you to command it. Affects creatures up to level 128.",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 75,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "control",
+        "condition": "charm",
+        "duration": 60
+      }
+    ],
+    "stacking": {
+      "group": "amalitheas_demand",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "amalitheas_demand",
+      "flute"
+    ],
+    "expansion": "fof",
+    "sourceId": 74315
+  },
+  {
+    "id": "pact_of_sticks_and_stones_1",
+    "name": "Pact of Sticks and Stones",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 130,
+    "description": "Forms an alliance of song over your target, causing other Bards' songs from the {27}100080310 and {27}100080500 lines (between levels 116 and 135) to deal between 120% and 130% more damage for 18 seconds. If 3 or more insults are focused in this time, it will trigger Fulmination of Broken Bones VI Azia, dealing 12796000 damage to the target!",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 200,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "debuff",
+        "effect": "spell-vulnerability",
+        "value": {
+          "base": 120
+        },
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080310",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080500",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Min Level: 116",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Max Level: 135 (lose 100% per level)",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Caster: Exclude Self",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "fulmination-of-broken-bones-vi-azia-if-max-hits-used",
+        "duration": 18
+      }
+    ],
+    "stacking": {
+      "group": "pact_of_sticks_and_stones",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "pact_of_sticks_and_stones",
+      "drum"
+    ],
+    "expansion": "fof",
+    "sourceId": 74316
+  },
+  {
+    "id": "pact_of_sticks_and_stones_2",
+    "name": "Pact of Sticks and Stones",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 130,
+    "description": "Forms an alliance of song over your target, causing other Bards' songs from the {27}100080310 and {27}100080500 lines (between levels 116 and 135) to deal between 120% and 130% more damage for 18 seconds. If 3 or more insults are focused in this time, it will trigger Fulmination of Broken Bones VI Beza, dealing 13436000 damage to the target!",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 200,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "debuff",
+        "effect": "spell-vulnerability",
+        "value": {
+          "base": 120
+        },
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080310",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080500",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Min Level: 116",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Max Level: 135 (lose 100% per level)",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Caster: Exclude Self",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "fulmination-of-broken-bones-vi-beza-if-max-hits-used",
+        "duration": 18
+      }
+    ],
+    "stacking": {
+      "group": "pact_of_sticks_and_stones",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "pact_of_sticks_and_stones",
+      "drum"
+    ],
+    "expansion": "fof",
+    "sourceId": 74317
+  },
+  {
+    "id": "pact_of_sticks_and_stones_3",
+    "name": "Pact of Sticks and Stones",
+    "type": "song",
+    "class": "Bard",
+    "level_required": 130,
+    "description": "Forms an alliance of song over your target, causing other Bards' songs from the {27}100080310 and {27}100080500 lines (between levels 116 and 135) to deal between 120% and 130% more damage for 18 seconds. If 3 or more insults are focused in this time, it will trigger Fulmination of Broken Bones VI Caza, dealing 14108000 damage to the target!",
+    "performance": {
+      "activation": "standard",
+      "maintained": true,
+      "pulse_interval": "round"
+    },
+    "targeting": {
+      "type": "single",
+      "range": 200,
+      "targets": "enemies"
+    },
+    "effects": [
+      {
+        "type": "debuff",
+        "effect": "spell-vulnerability",
+        "value": {
+          "base": 120
+        },
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080310",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Spell Line: 100080500",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Min Level: 116",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Max Level: 135 (lose 100% per level)",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "limit-rule",
+        "detail": "Limit Caster: Exclude Self",
+        "duration": 18
+      },
+      {
+        "type": "utility",
+        "effect": "trigger-spell",
+        "spell": "fulmination-of-broken-bones-vi-caza-if-max-hits-used",
+        "duration": 18
+      }
+    ],
+    "stacking": {
+      "group": "pact_of_sticks_and_stones",
+      "same_effect": "refresh"
+    },
+    "tags": [
+      "bard",
+      "song",
+      "pact_of_sticks_and_stones",
+      "drum"
+    ],
+    "expansion": "fof",
+    "sourceId": 74318
+  }
+]

@@ -1,0 +1,458 @@
+[
+  {
+    "_id": "clr-diametric-blessing-126-r1",
+    "name": "Diametric Blessing",
+    "type": "spell",
+    "img": "icons/magic/water/projectile-ice-shard.webp",
+    "system": {
+      "class": "cleric",
+      "level": 126,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.85,
+      "manaCost": 28617,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-lifespring"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-blessing"
+        },
+        {
+          "type": "heal",
+          "amount": 1,
+          "duration": 6
+        }
+      ],
+      "description": "Grants the highest rank you know of Diametric Blessing 1 to your target, healing them and increasing their maximum HP briefly, while casting the highest rank you know of Diametric Lifespring 1 on your group to heal them.",
+      "expansion": "fof",
+      "sourceId": 74053,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "clr-anticipated-interposition-vii-128-r1",
+    "name": "Anticipated Interposition VII",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 128,
+      "school": "abjuration",
+      "target": "single",
+      "range": 100,
+      "castTime": 7.0,
+      "manaCost": 3365,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "anticipated-healing-vii-azia-if-47600-melee-damage-taken-in-single-hit"
+        },
+        {
+          "type": "utility",
+          "effect": "buff-blocker-a-190",
+          "detail": "Buff Blocker A (190)"
+        }
+      ],
+      "description": "Places a ward upon your target that will cast Anticipated Healing VII Azia on them if they absorb a melee strike larger than 47600 hit points.",
+      "expansion": "fof",
+      "sourceId": 74047
+    }
+  },
+  {
+    "_id": "clr-anticipated-interposition-vii-128-r2",
+    "name": "Anticipated Interposition VII",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 128,
+      "school": "abjuration",
+      "target": "single",
+      "range": 100,
+      "castTime": 7.0,
+      "manaCost": 3534,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "anticipated-healing-vii-beza-if-47600-melee-damage-taken-in-single-hit"
+        },
+        {
+          "type": "utility",
+          "effect": "buff-blocker-a-200",
+          "detail": "Buff Blocker A (200)"
+        }
+      ],
+      "description": "Places a ward upon your target that will cast Anticipated Healing VII Beza on them if they absorb a melee strike larger than 47600 hit points.",
+      "expansion": "fof",
+      "sourceId": 74048
+    }
+  },
+  {
+    "_id": "clr-anticipated-interposition-vii-128-r3",
+    "name": "Anticipated Interposition VII",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 128,
+      "school": "abjuration",
+      "target": "single",
+      "range": 100,
+      "castTime": 7.0,
+      "manaCost": 3710,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "anticipated-healing-vii-caza-if-47600-melee-damage-taken-in-single-hit"
+        },
+        {
+          "type": "utility",
+          "effect": "buff-blocker-a-210",
+          "detail": "Buff Blocker A (210)"
+        }
+      ],
+      "description": "Places a ward upon your target that will cast Anticipated Healing VII Caza on them if they absorb a melee strike larger than 47600 hit points.",
+      "expansion": "fof",
+      "sourceId": 74049
+    }
+  },
+  {
+    "_id": "clr-divine-response-vi-129-r1",
+    "name": "Divine Response VI",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 129,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 6.5,
+      "manaCost": 18736,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "responsive-light-vi-azia-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist2"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB Players"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Directional AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Frontal AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Target AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -49000"
+        }
+      ],
+      "description": "Places a mantle of watchfulness on your shoulders, which will respond to area affect spells that deal more than 49000 damage with Responsive Light VI Azia, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74066
+    }
+  },
+  {
+    "_id": "clr-divine-response-vi-129-r2",
+    "name": "Divine Response VI",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 129,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 6.5,
+      "manaCost": 19673,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "responsive-light-vi-beza-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist2"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB Players"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Directional AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Frontal AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Target AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -49000"
+        }
+      ],
+      "description": "Places a mantle of watchfulness on your shoulders, which will respond to area affect spells that deal more than 49000 damage with Responsive Light VI Beza, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74067
+    }
+  },
+  {
+    "_id": "clr-divine-response-vi-129-r3",
+    "name": "Divine Response VI",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 129,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 6.5,
+      "manaCost": 20656,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "responsive-light-vi-caza-if-hit-by-spell"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Hatelist2"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster PB Players"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Directional AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Frontal AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Caster AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Target AE"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -49000"
+        }
+      ],
+      "description": "Places a mantle of watchfulness on your shoulders, which will respond to area affect spells that deal more than 49000 damage with Responsive Light VI Caza, which will heal your group.",
+      "expansion": "fof",
+      "sourceId": 74068
+    }
+  },
+  {
+    "_id": "clr-eruds-retort-x-130-r1",
+    "name": "Erud's Retort X",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 130,
+      "school": "abjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 1.5,
+      "manaCost": 3429,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "eruds-channeled-mark-x-azia"
+        },
+        {
+          "type": "utility",
+          "effect": "add-melee-proc",
+          "detail": "Add Melee Proc: Erud's Retort Effect X Azia with 400% Rate Mod"
+        }
+      ],
+      "description": "Adds a chance for your target to cast Erud's Retort Effect X Azia when striking enemies, and places Erud's Channeled Mark X Azia on your target's target, a mark that will deal damage to it when it strikes another creature and heal your allies when they strike it.",
+      "expansion": "fof",
+      "sourceId": 74038
+    }
+  },
+  {
+    "_id": "clr-eruds-retort-x-130-r2",
+    "name": "Erud's Retort X",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 130,
+      "school": "abjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 1.5,
+      "manaCost": 3600,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "eruds-channeled-mark-x-beza"
+        },
+        {
+          "type": "utility",
+          "effect": "add-melee-proc",
+          "detail": "Add Melee Proc: Erud's Retort Effect X Beza with 400% Rate Mod"
+        }
+      ],
+      "description": "Adds a chance for your target to cast Erud's Retort Effect X Beza when striking enemies, and places Erud's Channeled Mark X Beza on your target's target, a mark that will deal damage to it when it strikes another creature and heal your allies when they strike it.",
+      "expansion": "fof",
+      "sourceId": 74039
+    }
+  },
+  {
+    "_id": "clr-eruds-retort-x-130-r3",
+    "name": "Erud's Retort X",
+    "type": "spell",
+    "img": "icons/magic/perception/orb-crystal-ball-scrying-blue.webp",
+    "system": {
+      "class": "cleric",
+      "level": 130,
+      "school": "abjuration",
+      "target": "single",
+      "range": 200,
+      "castTime": 1.5,
+      "manaCost": 3780,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "eruds-channeled-mark-x-caza"
+        },
+        {
+          "type": "utility",
+          "effect": "add-melee-proc",
+          "detail": "Add Melee Proc: Erud's Retort Effect X Caza with 400% Rate Mod"
+        }
+      ],
+      "description": "Adds a chance for your target to cast Erud's Retort Effect X Caza when striking enemies, and places Erud's Channeled Mark X Caza on your target's target, a mark that will deal damage to it when it strikes another creature and heal your allies when they strike it.",
+      "expansion": "fof",
+      "sourceId": 74040
+    }
+  }
+]

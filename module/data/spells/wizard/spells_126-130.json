@@ -1,0 +1,596 @@
+[
+  {
+    "_id": "wiz-diametric-fire-126-r1",
+    "name": "Diametric Fire",
+    "type": "spell",
+    "img": "icons/magic/fire/projectile-sunbeam.webp",
+    "system": {
+      "class": "wizard",
+      "level": 126,
+      "school": "evocation",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 57087,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-fire"
+        },
+        {
+          "type": "utility",
+          "effect": "reduce-hate",
+          "percent": 25
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit: No Twincast"
+        }
+      ],
+      "description": "Triggers the highest rank you know of Diametric Fire 1 to burn your target, while simultaneously causing it to forget 25% of its hatred for you.",
+      "expansion": "fof",
+      "sourceId": 74460,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "wiz-frostbound-pact-127-r1",
+    "name": "Frostbound Pact",
+    "type": "spell",
+    "img": "icons/magic/light/exorcism-burst.webp",
+    "system": {
+      "class": "wizard",
+      "level": 127,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 61544,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 311296,
+          "duration": 18,
+          "resist": "cold",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -4450"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: WIZ"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "frostbound-fulmination-vi-azia-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a covenant over your target, adding 311296 damage to other Wizard damage spells (levels 121 to 135 that deal at least 4450 damage) that land on that target for up to 18 seconds. If 8 spells land in that time, it will trigger Frostbound Fulmination VI Azia, dealing 16205000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74467
+    }
+  },
+  {
+    "_id": "wiz-frostbound-pact-127-r2",
+    "name": "Frostbound Pact",
+    "type": "spell",
+    "img": "icons/magic/light/exorcism-burst.webp",
+    "system": {
+      "class": "wizard",
+      "level": 127,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 64622,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 326861,
+          "duration": 18,
+          "resist": "cold",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -4450"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: WIZ"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "frostbound-fulmination-vi-beza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a covenant over your target, adding 326861 damage to other Wizard damage spells (levels 121 to 135 that deal at least 4450 damage) that land on that target for up to 18 seconds. If 8 spells land in that time, it will trigger Frostbound Fulmination VI Beza, dealing 17015000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74468
+    }
+  },
+  {
+    "_id": "wiz-frostbound-pact-127-r3",
+    "name": "Frostbound Pact",
+    "type": "spell",
+    "img": "icons/magic/light/exorcism-burst.webp",
+    "system": {
+      "class": "wizard",
+      "level": 127,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 67853,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 343204,
+          "duration": 18,
+          "resist": "cold",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -4450"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: WIZ"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "frostbound-fulmination-vi-caza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a covenant over your target, adding 343204 damage to other Wizard damage spells (levels 121 to 135 that deal at least 4450 damage) that land on that target for up to 18 seconds. If 8 spells land in that time, it will trigger Frostbound Fulmination VI Caza, dealing 17866000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74469
+    }
+  },
+  {
+    "_id": "wiz-mana-vortex-ix-128-r1",
+    "name": "Mana Vortex IX",
+    "type": "spell",
+    "img": "icons/magic/control/energy-stream-link-blue.webp",
+    "system": {
+      "class": "wizard",
+      "level": 128,
+      "school": "evocation",
+      "target": "single",
+      "range": 200,
+      "castTime": 1.0,
+      "manaCost": 5166,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 128838,
+          "resist": "magic",
+          "resistMod": -50
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "mana-vortex-effect-ix"
+        }
+      ],
+      "description": "Surrounds your target in a magical vortex, dealing 128838 damage and inflicting Mana Vortex Effect IX, which makes them weaker to all direct damage spells for 18 seconds.",
+      "expansion": "fof",
+      "sourceId": 74447
+    }
+  },
+  {
+    "_id": "wiz-mana-vortex-ix-128-r2",
+    "name": "Mana Vortex IX",
+    "type": "spell",
+    "img": "icons/magic/control/energy-stream-link-blue.webp",
+    "system": {
+      "class": "wizard",
+      "level": 128,
+      "school": "evocation",
+      "target": "single",
+      "range": 200,
+      "castTime": 1.0,
+      "manaCost": 5424,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 135280,
+          "resist": "magic",
+          "resistMod": -50
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "mana-vortex-effect-ix"
+        }
+      ],
+      "description": "Surrounds your target in a magical vortex, dealing 135280 damage and inflicting Mana Vortex Effect IX, which makes them weaker to all direct damage spells for 18 seconds.",
+      "expansion": "fof",
+      "sourceId": 74448
+    }
+  },
+  {
+    "_id": "wiz-mana-vortex-ix-128-r3",
+    "name": "Mana Vortex IX",
+    "type": "spell",
+    "img": "icons/magic/control/energy-stream-link-blue.webp",
+    "system": {
+      "class": "wizard",
+      "level": 128,
+      "school": "evocation",
+      "target": "single",
+      "range": 200,
+      "castTime": 1.0,
+      "manaCost": 5696,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 142044,
+          "resist": "magic",
+          "resistMod": -50
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "mana-vortex-effect-ix"
+        }
+      ],
+      "description": "Surrounds your target in a magical vortex, dealing 142044 damage and inflicting Mana Vortex Effect IX, which makes them weaker to all direct damage spells for 18 seconds.",
+      "expansion": "fof",
+      "sourceId": 74449
+    }
+  },
+  {
+    "_id": "wiz-bucolic-gambit-vii-130-r1",
+    "name": "Bucolic Gambit VII",
+    "type": "spell",
+    "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
+    "system": {
+      "class": "wizard",
+      "level": 130,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 1.5,
+      "manaCost": 4294,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "spell-damage",
+          "amount": 47148,
+          "duration": 18
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "bucolic-refreshment-vii-azia-if-max-hits-used"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 140 (lose 10% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "bucolic-reflection-vii-azia-on-duration-fade"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 124"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Casting Time: 3s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 100"
+        }
+      ],
+      "description": "Adds 47148 damage to direct damage spells between levels 124 and 140 that have a base casting time less than 3 seconds and cost more than 100 mana. If all 4 charges are used before 18 seconds passes, Bucolic Refreshment VII Azia will restore a large amount of mana to you.",
+      "expansion": "fof",
+      "sourceId": 74451
+    }
+  },
+  {
+    "_id": "wiz-bucolic-gambit-vii-130-r2",
+    "name": "Bucolic Gambit VII",
+    "type": "spell",
+    "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
+    "system": {
+      "class": "wizard",
+      "level": 130,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 1.5,
+      "manaCost": 4508,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "spell-damage",
+          "amount": 49505,
+          "duration": 18
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "bucolic-refreshment-vii-beza-if-max-hits-used"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 140 (lose 10% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "bucolic-reflection-vii-beza-on-duration-fade"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 124"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Casting Time: 3s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 100"
+        }
+      ],
+      "description": "Adds 49505 damage to direct damage spells between levels 124 and 140 that have a base casting time less than 3 seconds and cost more than 100 mana. If all 4 charges are used before 18 seconds passes, Bucolic Refreshment VII Beza will restore a large amount of mana to you.",
+      "expansion": "fof",
+      "sourceId": 74452
+    }
+  },
+  {
+    "_id": "wiz-bucolic-gambit-vii-130-r3",
+    "name": "Bucolic Gambit VII",
+    "type": "spell",
+    "img": "icons/commodities/gems/gem-faceted-diamond-blue.webp",
+    "system": {
+      "class": "wizard",
+      "level": 130,
+      "school": "abjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 1.5,
+      "manaCost": 4734,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "spell-damage",
+          "amount": 51980,
+          "duration": 18
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "bucolic-refreshment-vii-caza-if-max-hits-used"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 140 (lose 10% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "bucolic-reflection-vii-caza-on-duration-fade"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 124"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Casting Time: 3s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 100"
+        }
+      ],
+      "description": "Adds 51980 damage to direct damage spells between levels 124 and 140 that have a base casting time less than 3 seconds and cost more than 100 mana. If all 4 charges are used before 18 seconds passes, Bucolic Refreshment VII Caza will restore a large amount of mana to you.",
+      "expansion": "fof",
+      "sourceId": 74453
+    }
+  }
+]

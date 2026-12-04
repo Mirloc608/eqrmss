@@ -1,0 +1,636 @@
+[
+  {
+    "_id": "mag-diametric-companion-126-r1",
+    "name": "Diametric Companion",
+    "type": "spell",
+    "img": "icons/magic/arcane/teleport-forest.webp",
+    "system": {
+      "class": "magician",
+      "level": 126,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 0.5,
+      "manaCost": 30214,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-companion"
+        }
+      ],
+      "description": "Enhances your companion with the highest rank you know of Diametric Companion 1, healing it, increasing its stats, increasing the damage it does with all melee skills, and adding a powerful spell proc.",
+      "expansion": "fof",
+      "sourceId": 74523,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "mag-summon-cauldron-of-xev-126-r1",
+    "name": "Summon Cauldron of Xev",
+    "type": "spell",
+    "img": "icons/magic/life/heart-cross-green.webp",
+    "system": {
+      "class": "magician",
+      "level": 126,
+      "school": "conjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 1.0,
+      "manaCost": 1042,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "summon-item",
+          "itemId": 160670,
+          "amount": 1
+        }
+      ],
+      "description": "Summons a [Item 160670], which can cast Cauldron Summoning V Azia.",
+      "expansion": "fof",
+      "sourceId": 74500
+    }
+  },
+  {
+    "_id": "mag-summon-cauldron-of-xev-126-r2",
+    "name": "Summon Cauldron of Xev",
+    "type": "spell",
+    "img": "icons/magic/life/heart-cross-green.webp",
+    "system": {
+      "class": "magician",
+      "level": 126,
+      "school": "conjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 1.0,
+      "manaCost": 1104,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "summon-item",
+          "itemId": 160671,
+          "amount": 1
+        }
+      ],
+      "description": "Summons a [Item 160671], which can cast Cauldron Summoning V Beza.",
+      "expansion": "fof",
+      "sourceId": 74501
+    }
+  },
+  {
+    "_id": "mag-summon-cauldron-of-xev-126-r3",
+    "name": "Summon Cauldron of Xev",
+    "type": "spell",
+    "img": "icons/magic/life/heart-cross-green.webp",
+    "system": {
+      "class": "magician",
+      "level": 126,
+      "school": "conjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 1.0,
+      "manaCost": 1170,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "summon-item",
+          "itemId": 160672,
+          "amount": 1
+        }
+      ],
+      "description": "Summons a [Item 160672], which can cast Cauldron Summoning V Caza.",
+      "expansion": "fof",
+      "sourceId": 74502
+    }
+  },
+  {
+    "_id": "mag-auspice-of-shadows-vii-127-r1",
+    "name": "Auspice of Shadows VII",
+    "type": "spell",
+    "img": "icons/magic/air/air-pressure-shield-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 127,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 1.0,
+      "manaCost": 4300,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "absorb-hits",
+          "amount": 5,
+          "cap": 530000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective auspice on your pet, absorbing up to 530000 damage from the next 5 melee or spell strikes that hit it.",
+      "expansion": "fof",
+      "sourceId": 74494
+    }
+  },
+  {
+    "_id": "mag-auspice-of-shadows-vii-127-r2",
+    "name": "Auspice of Shadows VII",
+    "type": "spell",
+    "img": "icons/magic/air/air-pressure-shield-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 127,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 1.0,
+      "manaCost": 4516,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "absorb-hits",
+          "amount": 5,
+          "cap": 570000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective auspice on your pet, absorbing up to 570000 damage from the next 5 melee or spell strikes that hit it.",
+      "expansion": "fof",
+      "sourceId": 74495
+    }
+  },
+  {
+    "_id": "mag-auspice-of-shadows-vii-127-r3",
+    "name": "Auspice of Shadows VII",
+    "type": "spell",
+    "img": "icons/magic/air/air-pressure-shield-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 127,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 1.0,
+      "manaCost": 4741,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "absorb-hits",
+          "amount": 5,
+          "cap": 613000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective auspice on your pet, absorbing up to 613000 damage from the next 5 melee or spell strikes that hit it.",
+      "expansion": "fof",
+      "sourceId": 74496
+    }
+  },
+  {
+    "_id": "mag-fossilized-kismet-bolt-128-r1",
+    "name": "Fossilized Kismet Bolt",
+    "type": "spell",
+    "img": "icons/magic/nature/totem-bear.webp",
+    "system": {
+      "class": "magician",
+      "level": 128,
+      "school": "conjuration",
+      "target": "single",
+      "range": 250,
+      "castTime": 3.0,
+      "manaCost": 6712,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 119588,
+          "resist": "magic"
+        }
+      ],
+      "description": "Conjures a bolt of iron and hurls it at your target, causing up to 119588 damage.",
+      "expansion": "fof",
+      "sourceId": 74497
+    }
+  },
+  {
+    "_id": "mag-fossilized-kismet-bolt-128-r2",
+    "name": "Fossilized Kismet Bolt",
+    "type": "spell",
+    "img": "icons/magic/nature/totem-bear.webp",
+    "system": {
+      "class": "magician",
+      "level": 128,
+      "school": "conjuration",
+      "target": "single",
+      "range": 250,
+      "castTime": 3.0,
+      "manaCost": 7048,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 125567,
+          "resist": "magic"
+        }
+      ],
+      "description": "Conjures a bolt of iron and hurls it at your target, causing up to 125567 damage.",
+      "expansion": "fof",
+      "sourceId": 74498
+    }
+  },
+  {
+    "_id": "mag-fossilized-kismet-bolt-128-r3",
+    "name": "Fossilized Kismet Bolt",
+    "type": "spell",
+    "img": "icons/magic/nature/totem-bear.webp",
+    "system": {
+      "class": "magician",
+      "level": 128,
+      "school": "conjuration",
+      "target": "single",
+      "range": 250,
+      "castTime": 3.0,
+      "manaCost": 7400,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "magic",
+          "amount": 131845,
+          "resist": "magic"
+        }
+      ],
+      "description": "Conjures a bolt of iron and hurls it at your target, causing up to 131845 damage.",
+      "expansion": "fof",
+      "sourceId": 74499
+    }
+  },
+  {
+    "_id": "mag-flame-arc-xi-129-r1",
+    "name": "Flame Arc XI",
+    "type": "spell",
+    "img": "icons/magic/fire/explosion-fireball-small-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 129,
+      "school": "evocation",
+      "target": "area",
+      "range": 0,
+      "castTime": 4.0,
+      "manaCost": 11876,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "fire",
+          "amount": 72407,
+          "radius": 25,
+          "resist": "fire"
+        }
+      ],
+      "description": "Creates a circle of scalding winds around you, causing 72407 fire damage to up to 30 nearby creatures.",
+      "expansion": "fof",
+      "sourceId": 74491
+    }
+  },
+  {
+    "_id": "mag-flame-arc-xi-129-r2",
+    "name": "Flame Arc XI",
+    "type": "spell",
+    "img": "icons/magic/fire/explosion-fireball-small-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 129,
+      "school": "evocation",
+      "target": "area",
+      "range": 0,
+      "castTime": 4.0,
+      "manaCost": 12470,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "fire",
+          "amount": 76027,
+          "radius": 25,
+          "resist": "fire"
+        }
+      ],
+      "description": "Creates a circle of scalding winds around you, causing 76027 fire damage to up to 30 nearby creatures.",
+      "expansion": "fof",
+      "sourceId": 74492
+    }
+  },
+  {
+    "_id": "mag-flame-arc-xi-129-r3",
+    "name": "Flame Arc XI",
+    "type": "spell",
+    "img": "icons/magic/fire/explosion-fireball-small-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 129,
+      "school": "evocation",
+      "target": "area",
+      "range": 0,
+      "castTime": 4.0,
+      "manaCost": 13094,
+      "effects": [
+        {
+          "type": "damage",
+          "element": "fire",
+          "amount": 79828,
+          "radius": 25,
+          "resist": "fire"
+        }
+      ],
+      "description": "Creates a circle of scalding winds around you, causing 79828 fire damage to up to 30 nearby creatures.",
+      "expansion": "fof",
+      "sourceId": 74493
+    }
+  },
+  {
+    "_id": "mag-firebound-pact-130-r1",
+    "name": "Firebound Pact",
+    "type": "spell",
+    "img": "icons/magic/fire/damage-shield.webp",
+    "system": {
+      "class": "magician",
+      "level": 130,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 53269,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 230836,
+          "duration": 18,
+          "resist": "fire",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Line of Sight"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -5400"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: MAG"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "firebound-fulmination-vi-azia-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a firebound covenant over your target, adding 230836 damage to other Magician damage spells (levels 121 to 135 that deal at least 5400 damage) that land on that target for up to 18 seconds. If 9 spells land in that time, it will trigger Firebound Fulmination VI Azia, dealing 12263000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74536
+    }
+  },
+  {
+    "_id": "mag-firebound-pact-130-r2",
+    "name": "Firebound Pact",
+    "type": "spell",
+    "img": "icons/magic/fire/damage-shield.webp",
+    "system": {
+      "class": "magician",
+      "level": 130,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 55933,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 242378,
+          "duration": 18,
+          "resist": "fire",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Line of Sight"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -5400"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: MAG"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "firebound-fulmination-vi-beza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a firebound covenant over your target, adding 242378 damage to other Magician damage spells (levels 121 to 135 that deal at least 5400 damage) that land on that target for up to 18 seconds. If 9 spells land in that time, it will trigger Firebound Fulmination VI Beza, dealing 12876000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74537
+    }
+  },
+  {
+    "_id": "mag-firebound-pact-130-r3",
+    "name": "Firebound Pact",
+    "type": "spell",
+    "img": "icons/magic/fire/damage-shield.webp",
+    "system": {
+      "class": "magician",
+      "level": 130,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 3.0,
+      "manaCost": 58730,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 254497,
+          "duration": 18,
+          "resist": "fire",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Line of Sight"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Duration: 0s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -5400"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: MAG"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "firebound-fulmination-vi-caza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a firebound covenant over your target, adding 254497 damage to other Magician damage spells (levels 121 to 135 that deal at least 5400 damage) that land on that target for up to 18 seconds. If 9 spells land in that time, it will trigger Firebound Fulmination VI Caza, dealing 13520000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74538
+    }
+  },
+  {
+    "_id": "mag-summon-orb-of-flame-xviii-130-r1",
+    "name": "Summon Orb of Flame XVIII",
+    "type": "spell",
+    "img": "icons/magic/water/orb-globe-blue.webp",
+    "system": {
+      "class": "magician",
+      "level": 130,
+      "school": "conjuration",
+      "target": "self",
+      "range": 0,
+      "castTime": 3.0,
+      "manaCost": 14896,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "summon-item",
+          "itemId": 160688,
+          "amount": 1
+        }
+      ],
+      "description": "Creates 1 [Item 160688] which has $2 charges of *#2%N.",
+      "expansion": "fof",
+      "sourceId": 74542
+    }
+  }
+]

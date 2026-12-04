@@ -1,0 +1,583 @@
+[
+  {
+    "_id": "bst-diametric-fury-126-r1",
+    "name": "Diametric Fury",
+    "type": "spell",
+    "img": "icons/magic/arcane/teleport-mountain-self.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 126,
+      "school": "abjuration",
+      "target": "group",
+      "range": 100,
+      "castTime": 0.5,
+      "manaCost": 29125,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "highest-rank-of-diametric-fury"
+        }
+      ],
+      "description": "Imbues your group with the highest rank you know of Diametric Fury 1, adding HP, Mana, and Endurance, increasing your damage mitigation and weapon speed, and increasing the chance for you and your pets to perform flurries of attacks, and adding to the amount of critical melee damage dealt by your pets.",
+      "expansion": "fof",
+      "sourceId": 74585,
+      "progression": "Diametric progressive (Reciprocal): sold by Leidan Aveedin in Amaranth; advances through 6 achievement ranks via Covariant Engrams granted by Xev's Lucky Coin \u2014 R2 Partisan of Amaranth, R3 Partisan of Bedlam, R4 Paragon of Favors of Fortune, R5 Conqueror of Plane of Desire: Siren Sisters (raid), R6 Conqueror of Plane of Greed: The Doorman (raid)."
+    }
+  },
+  {
+    "_id": "bst-auspice-of-shadows-vii-127-r1",
+    "name": "Auspice of Shadows VII",
+    "type": "spell",
+    "img": "icons/magic/light/orb-beams-green.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 127,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 1.0,
+      "manaCost": 4300,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "absorb-hits",
+          "amount": 5,
+          "cap": 530000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective auspice on your pet, absorbing up to 530000 damage from the next 5 melee or spell strikes that hit it.",
+      "expansion": "fof",
+      "sourceId": 74494
+    }
+  },
+  {
+    "_id": "bst-auspice-of-shadows-vii-127-r2",
+    "name": "Auspice of Shadows VII",
+    "type": "spell",
+    "img": "icons/magic/light/orb-beams-green.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 127,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 1.0,
+      "manaCost": 4516,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "absorb-hits",
+          "amount": 5,
+          "cap": 570000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective auspice on your pet, absorbing up to 570000 damage from the next 5 melee or spell strikes that hit it.",
+      "expansion": "fof",
+      "sourceId": 74495
+    }
+  },
+  {
+    "_id": "bst-auspice-of-shadows-vii-127-r3",
+    "name": "Auspice of Shadows VII",
+    "type": "spell",
+    "img": "icons/magic/light/orb-beams-green.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 127,
+      "school": "abjuration",
+      "target": "pet",
+      "range": 100,
+      "castTime": 1.0,
+      "manaCost": 4741,
+      "effects": [
+        {
+          "type": "buff",
+          "stat": "absorb-hits",
+          "amount": 5,
+          "cap": 613000,
+          "duration": 2160
+        }
+      ],
+      "description": "Places a protective auspice on your pet, absorbing up to 613000 damage from the next 5 melee or spell strikes that hit it.",
+      "expansion": "fof",
+      "sourceId": 74496
+    }
+  },
+  {
+    "_id": "bst-venomous-pact-128-r1",
+    "name": "Venomous Pact",
+    "type": "spell",
+    "img": "icons/magic/arcane/eye-floating.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 128,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.5,
+      "manaCost": 49977,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 244142,
+          "duration": 18,
+          "resist": "magic",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 18s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -5600"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: BST"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "venomous-fulmination-vi-azia-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a venomous covenant over your target, adding 244142 damage to other Beastlord Damage-over-Time spells (levels 121 to 135 that deal at least 5600 damage) that land on that target for up to 18 seconds. If 4 spells land in that time, it will trigger Venomous Fulmination VI Azia, dealing 11621000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74592
+    }
+  },
+  {
+    "_id": "bst-venomous-pact-128-r2",
+    "name": "Venomous Pact",
+    "type": "spell",
+    "img": "icons/magic/arcane/eye-floating.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 128,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.5,
+      "manaCost": 52477,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 256349,
+          "duration": 18,
+          "resist": "magic",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 18s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -5600"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: BST"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "venomous-fulmination-vi-beza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a venomous covenant over your target, adding 256349 damage to other Beastlord Damage-over-Time spells (levels 121 to 135 that deal at least 5600 damage) that land on that target for up to 18 seconds. If 4 spells land in that time, it will trigger Venomous Fulmination VI Beza, dealing 12202000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74593
+    }
+  },
+  {
+    "_id": "bst-venomous-pact-128-r3",
+    "name": "Venomous Pact",
+    "type": "spell",
+    "img": "icons/magic/arcane/eye-floating.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 128,
+      "school": "alteration",
+      "target": "single",
+      "range": 200,
+      "castTime": 0.5,
+      "manaCost": 55100,
+      "effects": [
+        {
+          "type": "debuff",
+          "effect": "spell-vulnerability",
+          "amount": 269166,
+          "duration": 18,
+          "resist": "magic",
+          "resistMod": -20
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Target: Single"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Type: Detrimental"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Level: 121"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Max Level: 135 (lose 100% per level)"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Duration: 18s"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Min Mana Cost: 10"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Effect: Current HP less than -5600"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster Class: BST"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Caster: Exclude Self"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "venomous-fulmination-vi-caza-if-max-hits-used"
+        }
+      ],
+      "description": "Forms a venomous covenant over your target, adding 269166 damage to other Beastlord Damage-over-Time spells (levels 121 to 135 that deal at least 5600 damage) that land on that target for up to 18 seconds. If 4 spells land in that time, it will trigger Venomous Fulmination VI Caza, dealing 12812000 damage to the target!",
+      "expansion": "fof",
+      "sourceId": 74594
+    }
+  },
+  {
+    "_id": "bst-apostetrios-demeanor-129-r1",
+    "name": "Apostetrios' Demeanor",
+    "type": "spell",
+    "img": "icons/magic/death/drain-life-purple.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 129,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "buff-blocker-d-2",
+          "detail": "Buff Blocker D (2)"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "apostetrios-demeanor-effect-on-skill-use-14"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Dragon Punch"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Eagle Strike"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Round Kick"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Tiger Claw"
+        }
+      ],
+      "description": "Fills you with a primalist's demeanor that has a chance to grant you Apostetrios' Demeanor Effect when you make Dragon Punch, Eagle Strike, Round Kick, or Tiger Claw attacks.",
+      "expansion": "fof",
+      "sourceId": 74607
+    }
+  },
+  {
+    "_id": "bst-apostetrios-demeanor-129-r2",
+    "name": "Apostetrios' Demeanor",
+    "type": "spell",
+    "img": "icons/magic/death/drain-life-purple.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 129,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "buff-blocker-d-2",
+          "detail": "Buff Blocker D (2)"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "apostetrios-demeanor-effect-ii-on-skill-use-14"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Dragon Punch"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Eagle Strike"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Round Kick"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Tiger Claw"
+        }
+      ],
+      "description": "Fills you with a primalist's demeanor that has a chance to grant you Apostetrios' Demeanor Effect II when you make Dragon Punch, Eagle Strike, Round Kick, or Tiger Claw attacks.",
+      "expansion": "fof",
+      "sourceId": 74608
+    }
+  },
+  {
+    "_id": "bst-apostetrios-demeanor-129-r3",
+    "name": "Apostetrios' Demeanor",
+    "type": "spell",
+    "img": "icons/magic/death/drain-life-purple.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 129,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "buff-blocker-d-2",
+          "detail": "Buff Blocker D (2)"
+        },
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "apostetrios-demeanor-effect-iii-on-skill-use-14"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Dragon Punch"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Eagle Strike"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Round Kick"
+        },
+        {
+          "type": "utility",
+          "effect": "limit-rule",
+          "detail": "Limit Skill: Tiger Claw"
+        }
+      ],
+      "description": "Fills you with a primalist's demeanor that has a chance to grant you Apostetrios' Demeanor Effect III when you make Dragon Punch, Eagle Strike, Round Kick, or Tiger Claw attacks.",
+      "expansion": "fof",
+      "sourceId": 74609
+    }
+  },
+  {
+    "_id": "bst-aleles-vindication-vi-130-r1",
+    "name": "Al`ele's Vindication VI",
+    "type": "spell",
+    "img": "icons/magic/perception/eye-ringed-green.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 130,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "aleles-vindication-effect-vi-azia"
+        }
+      ],
+      "description": "This discipline will trigger Al`ele's Vindictiveness VI Azia each time you cast Damage over Time spells and add a 30% chance for your melee attacks to trigger additional melee attacks for 90 seconds.",
+      "expansion": "fof",
+      "sourceId": 74598
+    }
+  },
+  {
+    "_id": "bst-aleles-vindication-vi-130-r2",
+    "name": "Al`ele's Vindication VI",
+    "type": "spell",
+    "img": "icons/magic/perception/eye-ringed-green.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 130,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "aleles-vindication-effect-vi-beza"
+        }
+      ],
+      "description": "This discipline will trigger Al`ele's Vindictiveness VI Beza each time you cast Damage over Time spells and add a 30% chance for your melee attacks to trigger additional melee attacks for 90 seconds.",
+      "expansion": "fof",
+      "sourceId": 74599
+    }
+  },
+  {
+    "_id": "bst-aleles-vindication-vi-130-r3",
+    "name": "Al`ele's Vindication VI",
+    "type": "spell",
+    "img": "icons/magic/perception/eye-ringed-green.webp",
+    "system": {
+      "class": "beastlord",
+      "level": 130,
+      "school": "discipline",
+      "target": "self",
+      "range": 0,
+      "castTime": 0.0,
+      "manaCost": 0,
+      "effects": [
+        {
+          "type": "utility",
+          "effect": "trigger-spell",
+          "spell": "aleles-vindication-effect-vi-caza"
+        }
+      ],
+      "description": "This discipline will trigger Al`ele's Vindictiveness VI Caza each time you cast Damage over Time spells and add a 30% chance for your melee attacks to trigger additional melee attacks for 90 seconds.",
+      "expansion": "fof",
+      "sourceId": 74600
+    }
+  }
+]
