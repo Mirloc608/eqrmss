@@ -10513,5 +10513,1606 @@
       "aaNumber": 13964,
       "sourceCategory": "House of Thule"
     }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-arcane-fusion",
+    "name": "Arcane Fusion",
+    "type": "aa",
+    "system": {
+      "slug": "arcane-fusion",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 1,
+      "activation": "passive",
+      "costPerRank": [
+        135
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 135,
+          "description": "This passive ability grants your level 100 and higher direct damage spells that have a cast time of at least 3 seconds and a mana cost of at least 10 with a 5% chance to trigger Arcane Fusion XII which critically deals 1200000 damage to your target.",
+          "effects": [
+            "Cast: Arcane Fusion XII on Spell Use (5% Chance)",
+            "Limit Max Duration: 0s",
+            "Limit Min Mana Cost: 10",
+            "Limit Min Level: 100",
+            "Limit Min Casting Time: 3s",
+            "Limit Type: Detrimental",
+            "Limit: No Procs or Twincast"
+          ]
+        }
+      ],
+      "description": "This passive ability grants your level 100 and higher direct damage spells that have a cast time of at least 3 seconds and a mana cost of at least 10 with a 5% chance to trigger Arcane Fusion XII which critically deals 1200000 damage to your target.",
+      "sourceCategory": "Class",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 12,
+            "minLevel": 130,
+            "cost": 135
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-evokers-synergy",
+    "name": "Evoker's Synergy",
+    "type": "aa",
+    "system": {
+      "slug": "evokers-synergy",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 1,
+      "activation": "passive",
+      "costPerRank": [
+        210
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 210,
+          "description": "This passive ability grants all spells in the *#2+B and *#3+B lines a 100% chance to trigger Evoker's Synergy X on all group members within a 0 foot radius for 12 seconds, which allows 1 non-fire direct damage or damage over time spell to trigger Evoker's Synergy Strike X, which deals 270000 damage.",
+          "effects": [
+            "Cast: Evoker's Synergy X on Spell Use (100% Chance)",
+            "Limit Spell Line: 100120440",
+            "Limit Spell Line: 100120420"
+          ]
+        }
+      ],
+      "description": "This passive ability grants all spells in the *#2+B and *#3+B lines a 100% chance to trigger Evoker's Synergy X on all group members within a 0 foot radius for 12 seconds, which allows 1 non-fire direct damage or damage over time spell to trigger Evoker's Synergy Strike X, which deals 270000 damage.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 19,
+            "minLevel": 130,
+            "cost": 210
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-beams",
+    "name": "Focus: Beams",
+    "type": "aa",
+    "system": {
+      "slug": "focus-beams",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120280",
+            "Limit Spell Line: 100120310"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-chaos-scintillation",
+    "name": "Focus: Chaos Scintillation",
+    "type": "aa",
+    "system": {
+      "slug": "focus-chaos-scintillation",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        135,
+        135
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line and all fire spells in the *#3+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line and all fire spells in the *#3+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120270",
+            "Limit Spell Line: 100120290",
+            "Limit Resist: Fire"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line and all fire spells in the *#3+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 135
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 135
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-claws",
+    "name": "Focus: Claws",
+    "type": "aa",
+    "system": {
+      "slug": "focus-claws",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        135,
+        135
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B, *#3+B, *#4+B, *#5+B, *#6+B, and *#7+B lines by 79%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B, *#3+B, *#4+B, *#5+B, *#6+B, and *#7+B lines by 79%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 79% (v413)",
+            "Limit Spell Line: 100120200",
+            "Limit Spell Line: 100120500",
+            "Limit Spell Line: 100120510",
+            "Limit Spell Line: 100120550",
+            "Limit Spell Line: 100120560",
+            "Limit Spell Line: 100120570"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B, *#3+B, *#4+B, *#5+B, *#6+B, and *#7+B lines by 79%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 135
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 135
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-cloudburst-stormstrike",
+    "name": "Focus: Cloudburst Stormstrike",
+    "type": "aa",
+    "system": {
+      "slug": "focus-cloudburst-stormstrike",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120080"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-corona-of-flame",
+    "name": "Focus: Corona of Flame",
+    "type": "aa",
+    "system": {
+      "slug": "focus-corona-of-flame",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120060"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-ethereal-flash",
+    "name": "Focus: Ethereal Flash",
+    "type": "aa",
+    "system": {
+      "slug": "focus-ethereal-flash",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 79% (v413)",
+            "Limit Spell Line: 100120480"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-ethereal-rimeblast",
+    "name": "Focus: Ethereal Rimeblast",
+    "type": "aa",
+    "system": {
+      "slug": "focus-ethereal-rimeblast",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        135,
+        135
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 79% (v413)",
+            "Limit Spell Line: 100120330"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 135
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 135
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-ethereal-skyblaze",
+    "name": "Focus: Ethereal Skyblaze",
+    "type": "aa",
+    "system": {
+      "slug": "focus-ethereal-skyblaze",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        135,
+        135
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 79% (v413)",
+            "Limit Spell Line: 100120010"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 79%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 135
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 135
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-flashchar",
+    "name": "Focus: Flashchar",
+    "type": "aa",
+    "system": {
+      "slug": "focus-flashchar",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120190"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-flashrime",
+    "name": "Focus: Flashrime",
+    "type": "aa",
+    "system": {
+      "slug": "focus-flashrime",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120140"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-forked-lightning",
+    "name": "Focus: Forked Lightning",
+    "type": "aa",
+    "system": {
+      "slug": "focus-forked-lightning",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Spell Damage by 67% (v302, Before Crit)",
+            "Limit Spell Line: 100120110"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-lightning-storm",
+    "name": "Focus: Lightning Storm",
+    "type": "aa",
+    "system": {
+      "slug": "focus-lightning-storm",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120120"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-narendis-fire",
+    "name": "Focus: Narendi's Fire",
+    "type": "aa",
+    "system": {
+      "slug": "focus-narendis-fire",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        135,
+        135
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 135,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120240"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 135
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 135
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-pillars",
+    "name": "Focus: Pillars",
+    "type": "aa",
+    "system": {
+      "slug": "focus-pillars",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120410",
+            "Limit Spell Line: 100120430"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-pure-wildflash",
+    "name": "Focus: Pure Wildflash",
+    "type": "aa",
+    "system": {
+      "slug": "focus-pure-wildflash",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of the Pure Wildmagic VII Azia component of your Wildflash Barrage spells, the Pure Wildmagic VIII Azia component of your Wildflash Strike spells, the Pure Wildmagic IX Azia component of your Wildscorch Strike spells, the Pure Wildmagic X Azia component of your Wildflame Strike spells, the Pure Wildmagic XI Azia component of your Wildspell Strike spells, and the Pure Wildmagic XII Azia component of your Wildmagic Strike XII spells by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of the Pure Wildmagic VII Azia component of your Wildflash Barrage spells, the Pure Wildmagic VIII Azia component of your Wildflash Strike spells, the Pure Wildmagic IX Azia component of your Wildscorch Strike spells, the Pure Wildmagic X Azia component of your Wildflame Strike spells, the Pure Wildmagic XI Azia component of your Wildspell Strike spells, and the Pure Wildmagic XII Azia component of your Wildmagic Strike XII spells by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spells: Pure Wildmagic VII Azia",
+            "Limit Spells: Pure Wildmagic VIII Azia",
+            "Limit Spells: Pure Wildmagic IX Azia",
+            "Limit Spells: Pure Wildmagic X Azia",
+            "Limit Spells: Pure Wildmagic XI Azia",
+            "Limit Spells: Pure Wildmagic XII Azia"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of the Pure Wildmagic VII Azia component of your Wildflash Barrage spells, the Pure Wildmagic VIII Azia component of your Wildflash Strike spells, the Pure Wildmagic IX Azia component of your Wildscorch Strike spells, the Pure Wildmagic X Azia component of your Wildflame Strike spells, the Pure Wildmagic XI Azia component of your Wildspell Strike spells, and the Pure Wildmagic XII Azia component of your Wildmagic Strike XII spells by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-rains",
+    "name": "Focus: Rains",
+    "type": "aa",
+    "system": {
+      "slug": "focus-rains",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B, *#3+B, and *#4+B lines by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B, *#3+B, and *#4+B lines by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120040",
+            "Limit Spell Line: 100120160",
+            "Limit Spell Line: 100120230"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B, *#3+B, and *#4+B lines by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-rimeblast-cascade",
+    "name": "Focus: Rimeblast Cascade",
+    "type": "aa",
+    "system": {
+      "slug": "focus-rimeblast-cascade",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line and all cold spells in the *#3+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line and all cold spells in the *#3+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120170",
+            "Limit Spell Line: 100120290",
+            "Limit Resist: Cold"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line and all cold spells in the *#3+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-self-combustion",
+    "name": "Focus: Self-Combustion",
+    "type": "aa",
+    "system": {
+      "slug": "focus-self-combustion",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        80,
+        80
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 80,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 80,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 67% (v413)",
+            "Limit Spell Line: 100120360"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 25,
+            "minLevel": 130,
+            "cost": 80
+          },
+          {
+            "rank": 2,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 80
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-synapsefreeze",
+    "name": "Focus: Synapsefreeze",
+    "type": "aa",
+    "system": {
+      "slug": "focus-synapsefreeze",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Spell Damage by 67% (v302, Before Crit)",
+            "Limit Spell Line: 100120460"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-telanara",
+    "name": "Focus: Telanara",
+    "type": "aa",
+    "system": {
+      "slug": "focus-telanara",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+          "effects": [
+            "Increase Spell Damage by 67% (v302, Before Crit)",
+            "Limit Spell Line: 100120210"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B line by 67%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 27,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-focus-vortexes",
+    "name": "Focus: Vortexes",
+    "type": "aa",
+    "system": {
+      "slug": "focus-vortexes",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 2,
+      "activation": "passive",
+      "costPerRank": [
+        80,
+        80
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 80,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 79%. (Rank 1 of 2)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 80,
+          "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 79%.",
+          "effects": [
+            "Increase Base Spell Effectiveness by 79% (v413)",
+            "Limit Spell Line: 100120420",
+            "Limit Spell Line: 100120440"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the base damage of all spells in the *#2+B and *#3+B lines by 79%.",
+      "sourceCategory": "Focus",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 25,
+            "minLevel": 130,
+            "cost": 80
+          },
+          {
+            "rank": 2,
+            "liveRank": 26,
+            "minLevel": 130,
+            "cost": 80
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
+  },
+  {
+    "schemaVersion": "1.0",
+    "id": "aa-sorcerers-vengeance",
+    "name": "Sorcerer's Vengeance",
+    "type": "aa",
+    "system": {
+      "slug": "sorcerers-vengeance",
+      "category": "class",
+      "archetype": null,
+      "classes": [
+        "wizard"
+      ],
+      "expansion": "fof",
+      "advanced": false,
+      "levelRequired": 130,
+      "maxRanks": 5,
+      "activation": "passive",
+      "costPerRank": [
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "prerequisites": [],
+      "ranks": [
+        {
+          "rank": 1,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 24250 points. (Rank 1 of 5)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 2,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 24250 points. (Rank 2 of 5)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 3,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 24250 points. (Rank 3 of 5)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 4,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 24250 points. (Rank 4 of 5)",
+          "effects": [
+            "PLACEHOLDER"
+          ]
+        },
+        {
+          "rank": 5,
+          "cost": 85,
+          "description": "This passive ability increases the damage done by your spells and abilities by 24250 points.",
+          "effects": [
+            "Increase Spell Damage by 24250 (v303, Before Crit)",
+            "Limit Type: Detrimental",
+            "Limit Max Level: 254 (lose 100% per level)"
+          ]
+        }
+      ],
+      "description": "This passive ability increases the damage done by your spells and abilities by 24250 points.",
+      "sourceCategory": "Class",
+      "_fofNew": {
+        "source": "Raidloot AA (Live, 2026-12-04); new eqrmss record created 2026-12-04 for a Favors of Fortune AA with no prior eqrmss counterpart, carrying only its FoF ranks renumbered 1..N per David's ruling",
+        "liveRankMap": [
+          {
+            "rank": 1,
+            "liveRank": 56,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 2,
+            "liveRank": 57,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 3,
+            "liveRank": 58,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 4,
+            "liveRank": 59,
+            "minLevel": 130,
+            "cost": 85
+          },
+          {
+            "rank": 5,
+            "liveRank": 60,
+            "minLevel": 130,
+            "cost": 85
+          }
+        ],
+        "censusClasses": [
+          "wizard"
+        ]
+      }
+    }
   }
 ]
