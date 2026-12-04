@@ -153,7 +153,10 @@ async function loadSpells() {
                 SPELLS[className] = spells;
                 SPELLS_BY_LEVEL[className] = {};
                 for (const s of spells) {
-                    const lvl = s.level || s.spellLevel || s.minLevel || 1;
+                    // Bundle records are Foundry-shaped: the level lives at
+                    // system.level, not top level. Reading only the flat
+                    // fields banded every spell into "01-05" (2026-12-04).
+                    const lvl = s.system?.level ?? s.level ?? s.spellLevel ?? s.minLevel ?? 1;
                     const rangeStart = Math.floor((lvl - 1) / 5) * 5 + 1;
                     const rangeEnd = rangeStart + 4;
                     const key = `${String(rangeStart).padStart(2,'0')}-${String(rangeEnd).padStart(2,'0')}`;
