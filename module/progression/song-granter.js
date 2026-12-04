@@ -37,7 +37,7 @@ export class EQRMSSSongGranter {
                         "song",
 
                     img:
-                        "systems/eqrmss/assets/Icons/game/song.png",
+                        "systems/eqrmss/assets/icons/game/song.webp",
 
                     system:
                     {

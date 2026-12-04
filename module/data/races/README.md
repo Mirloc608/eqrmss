@@ -174,7 +174,7 @@ Uses `race-schema.json` (Draft-07 JSON Schema) with Ajv.
 
 ## Notes
 
-- `img` path must be `systems/eqrmss/assets/Icons/race/<key>.png`
+- `img` path must be `systems/eqrmss/assets/icons/race/<key>.png`
 - `id` must match pattern `^eqrmss-[a-z-]+$`
 - `startingLanguages` rank: 3 = known, 5 = native fluency
 - No extra top-level keys allowed (additionalProperties: false)

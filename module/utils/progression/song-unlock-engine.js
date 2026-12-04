@@ -25,7 +25,7 @@ export class EQRMSSSongUnlockEngine {
     const items = unlocks.map(song => ({
       name: song.name,
       type: "song",
-      img: song.icon ?? "systems/eqrmss/assets/Icons/game/musical-notes.svg",
+      img: song.icon ?? "systems/eqrmss/assets/icons/game/musical-notes.svg",
       system: {
         level: song.level,
         durationRounds: song.durationRounds ?? 1,

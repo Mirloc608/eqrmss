@@ -77,7 +77,7 @@ const race = {
   type: "race",
   creatureType,
 
-  img: "systems/eqrmss/assets/Icons/race/placeholder.png",
+  img: "systems/eqrmss/assets/icons/race/placeholder.webp",
 
   description: `PLACEHOLDER — replace with a 20+ character description of ${name.toLowerCase()}.`,
 
@@ -185,7 +185,7 @@ if (!existsSync(typesPath)) {
 
 console.log(`
 Next steps for "${key}":
-  1. Add art at systems/eqrmss/assets/Icons/race/${key}.png and update the img field.
+  1. Add art at systems/eqrmss/assets/icons/race/${key}.webp and update the img field.
   2. Fill in description, lore, stats, racialTalents, movement, size, height, weight, lifespan.
   3. Set skillBonuses / skillCosts and favored/restricted professions${creatureType === "sentient" ? "" : " (non-sentients normally leave professions empty)"}.
   4. Confirm hitDie / maxBaseHits / roundsToSoulDeparture in base-hits.json${creatureType === "undead" ? " — undead soul departure needs a design ruling" : ""}.

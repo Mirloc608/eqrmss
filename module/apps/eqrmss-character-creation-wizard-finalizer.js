@@ -380,7 +380,7 @@ export class EQRMSSCharacterCreationWizardFinalizer {
         items.push({
           name,
           type: "skill",
-          img: "systems/eqrmss/assets/Icons/game/skills.svg",
+          img: "systems/eqrmss/assets/icons/game/skills.svg",
           system: {
             slug: skillKey,
             category,
@@ -527,7 +527,7 @@ export class EQRMSSCharacterCreationWizardFinalizer {
           items.push({
             name: doc.name,
             type: "song",
-            img: doc.img ?? "systems/eqrmss/assets/Icons/game/musical-notes.svg",
+            img: doc.img ?? "systems/eqrmss/assets/icons/game/musical-notes.svg",
             system: {
               level: doc.level_required ?? 1,
               active: false,

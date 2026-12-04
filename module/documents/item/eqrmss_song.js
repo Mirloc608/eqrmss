@@ -59,7 +59,7 @@ export class EQRMSSSong extends EQRMSSItem
     {
 
         if (this.img === "icons/svg/music.svg")
-            this.img = "systems/eqrmss/assets/Icons/game/musical-notes.svg";
+            this.img = "systems/eqrmss/assets/icons/game/musical-notes.svg";
 
     }
 

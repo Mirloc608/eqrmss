@@ -40,7 +40,7 @@ export class EQRMSSAbilityGranter {
                         "feature",
 
                     img:
-                        "systems/eqrmss/assets/Icons/game/ability.png",
+                        "systems/eqrmss/assets/icons/game/ability.webp",
 
                     system:
                     {
@@ -88,7 +88,7 @@ export class EQRMSSAbilityGranter {
                 "aa",
 
             img:
-                "systems/eqrmss/assets/Icons/game/aa.png",
+                "systems/eqrmss/assets/icons/game/aa.webp",
 
             system:
             {

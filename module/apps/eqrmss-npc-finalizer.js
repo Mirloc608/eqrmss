@@ -39,7 +39,7 @@ const WEAPON_TYPE_TO_CATEGORY = {
   "polearm": "poleArms"
 };
 
-const NPC_SKILL_ICON = "systems/eqrmss/assets/Icons/game/skills.svg";
+const NPC_SKILL_ICON = "systems/eqrmss/assets/icons/game/skills.svg";
 
 /** NPC level ceiling: the PC level cap for the active expansion + 10
  *  (user ruling 2026-10-20). Falls back to the xp-engine's 125 base,
@@ -400,7 +400,7 @@ export class EQRMSSNPCFinalizer {
         items.push({
           name: entry.name,
           type: "feature",
-          img: "systems/eqrmss/assets/Icons/game/ability.png",
+          img: "systems/eqrmss/assets/icons/game/ability.webp",
           system: {
             description: entry.desc ?? "",
             source: "npc-wizard",
@@ -788,7 +788,7 @@ function spellItemFromDoc(doc) {
     return {
       name: doc.name,
       type: "song",
-      img: doc.img ?? "systems/eqrmss/assets/Icons/game/musical-notes.svg",
+      img: doc.img ?? "systems/eqrmss/assets/icons/game/musical-notes.svg",
       system: {
         level: doc.level_required ?? 1,
         active: false,

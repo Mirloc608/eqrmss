@@ -57,7 +57,7 @@ no per-AA detail pages were fetched. Consequences:
   "id": "aa-first-aid",
   "name": "First Aid",
   "type": "aa",
-  "img": "systems/eqrmss/assets/Icons/aa/first-aid.svg",
+  "img": "systems/eqrmss/assets/icons/aa/first-aid.svg",
   "system": {
     "slug": "first-aid",
     "category": "general",

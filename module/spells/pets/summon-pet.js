@@ -567,10 +567,10 @@ const FAMILIAR_CREATURES = {
     greater: "imp",
 };
 const FAMILIAR_ICONS = {
-    minor: "systems/eqrmss/assets/Icons/pets/cat-familiar.png",
-    lesser: "systems/eqrmss/assets/Icons/pets/cat-familiar.png",
-    standard: "systems/eqrmss/assets/Icons/pets/imp-familiar.png",
-    greater: "systems/eqrmss/assets/Icons/pets/imp-familiar.png",
+    minor: "systems/eqrmss/assets/icons/pets/cat-familiar.webp",
+    lesser: "systems/eqrmss/assets/icons/pets/cat-familiar.webp",
+    standard: "systems/eqrmss/assets/icons/pets/imp-familiar.webp",
+    greater: "systems/eqrmss/assets/icons/pets/imp-familiar.webp",
 };
 const FAMILIAR_NAMES = {
     minor: "Minor Familiar",

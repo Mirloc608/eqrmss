@@ -9,7 +9,7 @@ import { raceSexImagePath } from "../utils/race-sex-image.js";
 export async function loadEQRMSSTemplates() {
     console.info("EQRMSS | Loading Handlebars templates");
 
-    const defaultPortrait = "systems/eqrmss/assets/Icons/class/default.png";
+    const defaultPortrait = "systems/eqrmss/assets/icons/class/default.webp";
 
     if (!Handlebars.helpers?.eqrmssRaceImage) {
         // Call shapes: (raceId, gender, races) shows the sex-specific
@@ -44,7 +44,7 @@ export async function loadEQRMSSTemplates() {
             if (!selected) return defaultPortrait;
             if (selected.img ?? selected.system?.img) return selected.img ?? selected.system.img;
             const key = String(selected.key ?? selected.id ?? selected._id).toLowerCase();
-            return `systems/eqrmss/assets/Icons/class/${key}.png`;
+            return `systems/eqrmss/assets/icons/class/${key}.webp`;
         });
     }
 

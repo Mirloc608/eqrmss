@@ -86,5 +86,5 @@ export function raceSexImagePath(race, sex) {
     if (RACE_SEX_IMAGE_STEMS.has(base)) resolved = base;
   }
   if (!RACE_SEX_IMAGE_STEMS.has(resolved)) return null;
-  return `systems/eqrmss/assets/races/${resolved}-${normalized}.png`;
+  return `systems/eqrmss/assets/races/${resolved}-${normalized}.webp`;
 }
