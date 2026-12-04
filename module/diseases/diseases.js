@@ -48,7 +48,8 @@ export const SEVERITY_COUNTERS = {
  *  later stages can key off the same parse. */
 const UNDEAD_FORMS = [
   "zombie", "ghoul", "vampire", "skeleton", "ghost", "mummy",
-  "spectre", "wraith", "lich", "revenant", "banshee", "shade", "spirit"
+  "spectre", "wraith", "lich", "revenant", "banshee", "shade", "spirit",
+  "desiccated"
 ];
 
 /**
@@ -171,9 +172,27 @@ export function undeadFormOf(raceKey, raceName) {
 }
 
 /**
+ * The disease-law form of an undead creature (Life Status
+ * build, 2026-12-04): an explicitly supplied form — the
+ * actor's eqrmss "undeadForm" flag, or the creation input —
+ * wins; the race key/name parse (undeadFormOf) is the legacy
+ * path for actors built from the retired form records.
+ * Desiccated reads as Mummy: the two are the same form under
+ * disease law (David's ruling, 2026-12-04).
+ */
+export function resolveDiseaseForm({ form = null, raceKey = "", raceName = "" } = {}) {
+  const explicit = String(form ?? "").trim().toLowerCase();
+  const resolved = explicit || undeadFormOf(raceKey, raceName);
+  return resolved === "desiccated" ? "mummy" : resolved;
+}
+
+/**
  * Resolve a creature's carrier state from the creation inputs.
  *
- * Input: { creatureType, raceKey, raceName, level, pickedKey }
+ * Input: { creatureType, raceKey, raceName, level, pickedKey,
+ *          form } — form is the Life Status flag's form when
+ * the caller has one (2026-12-04); the key/name parse remains
+ * as the legacy fallback.
  * plus the normalized catalog (may be null — the zombie-form
  * default and the construct exclusion do not need it; a GM
  * pick cannot be validated without it and is rejected).
@@ -187,10 +206,10 @@ export function undeadFormOf(raceKey, raceName) {
 export function carrierDiseaseFor(input = {}, catalog = null) {
   const {
     creatureType = "", raceKey = "", raceName = "",
-    level = 1, pickedKey = ""
+    level = 1, pickedKey = "", form: inputForm = null
   } = input ?? {};
   const type = String(creatureType ?? "").toLowerCase();
-  const form = type === "undead" ? undeadFormOf(raceKey, raceName) : null;
+  const form = type === "undead" ? resolveDiseaseForm({ form: inputForm, raceKey, raceName }) : null;
   const pick = String(pickedKey ?? "").trim().toLowerCase();
   const base = { diseased: false, diseaseKey: null, source: null, form, rejected: null, reason: null };
 

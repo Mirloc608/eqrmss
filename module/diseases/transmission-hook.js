@@ -138,7 +138,10 @@ export async function resolveDiseaseTransmission(ctx = {}) {
                 ?? attacker.getFlag?.("eqrmss", "creatureType") ?? attacker.type ?? "",
             raceKey: "",
             raceName: attacker.system?.fixed_info?.race ?? "",
-            storedDiseased: attacker.system?.details?.diseased ?? null
+            storedDiseased: attacker.system?.details?.diseased ?? null,
+            // Life Status build (2026-12-04): the flag-stamped
+            // form wins over the race-name parse downstream.
+            form: attacker.getFlag?.("eqrmss", "undeadForm") ?? null
         },
         // Stage 4C: the victim's identity for the immunity
         // gate (ghosts / spectres / constructs / clockworks /

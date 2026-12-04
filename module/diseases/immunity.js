@@ -34,11 +34,13 @@
 //   - pet family: system.pet.family (belt-and-braces for
 //     summoned constructs — a golem pet's details.creature
 //     Type already reads "construct").
-// Undead forms are parsed by the carrier law's own parser
-// (undeadFormOf in diseases.js) so the two can never drift.
+// Undead forms are resolved by the carrier law's own
+// resolver (resolveDiseaseForm in diseases.js — the actor's
+// eqrmss "undeadForm" flag first, the key/name parse as the
+// legacy path) so the two can never drift.
 // ============================================================
 
-import { undeadFormOf } from "./diseases.js";
+import { resolveDiseaseForm } from "./diseases.js";
 
 /** Undead forms immune under the ruling. The four forms
  *  David named in the original ruling, plus — Stage 4D
@@ -56,7 +58,7 @@ export const IMMUNE_UNDEAD_FORMS = ["ghost", "spectre", "skeleton", "banshee", "
  */
 export function victimIdentityOf(actor) {
     if (!actor || typeof actor !== "object") {
-        return { creatureType: "", raceKey: "", raceName: "", family: "" };
+        return { creatureType: "", raceKey: "", raceName: "", family: "", undeadForm: "" };
     }
     const flag = (key) => {
         try { return actor.getFlag?.("eqrmss", key) ?? ""; } catch { return ""; }
@@ -74,7 +76,11 @@ export function victimIdentityOf(actor) {
             ?? (actor.type === "pet" ? (actor.name ?? "") : "")
             ?? ""
         ),
-        family: String(actor.system?.pet?.family ?? "").toLowerCase()
+        family: String(actor.system?.pet?.family ?? "").toLowerCase(),
+        // Life Status build (2026-12-04): the flag-stamped
+        // undead form, when the actor carries one. It wins
+        // over the race key/name parse in diseaseImmunityFor.
+        undeadForm: String(flag("undeadForm") || "").toLowerCase()
     };
 }
 
@@ -116,7 +122,12 @@ export function diseaseImmunityFor(identity = {}) {
         return { immune: true, reason: "clockwork", form: null };
     }
     if (type === "undead") {
-        const form = undeadFormOf(raceKey, raceName);
+        // The flag's form wins; the key/name parse is the
+        // legacy path. Desiccated resolves to Mummy inside
+        // resolveDiseaseForm (the same form under disease
+        // law) — mummies are not gated, so desiccated victims
+        // are not gated either.
+        const form = resolveDiseaseForm({ form: identity?.undeadForm, raceKey, raceName });
         if (form && IMMUNE_UNDEAD_FORMS.includes(form)) {
             return { immune: true, reason: `form-${form}`, form };
         }

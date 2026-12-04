@@ -35,7 +35,7 @@
 
 import {
     getDisease, effectiveLevel, severityCountersFor,
-    undeadFormOf, SEVERITY_ORDER, ZOMBIE_ROT_KEY
+    resolveDiseaseForm, SEVERITY_ORDER, ZOMBIE_ROT_KEY
 } from "./diseases.js";
 import { diseaseImmunityFor } from "./immunity.js";
 
@@ -175,13 +175,15 @@ export function armorBypassFor(facts = {}) {
 /**
  * Resolve whether an attacker transmits a disease by attack,
  * and which one. Input facts come off the attacker actor:
- * { creatureType, raceKey, raceName, storedDiseased } where
- * storedDiseased is the Stage 1 designation
+ * { creatureType, raceKey, raceName, storedDiseased, form }
+ * where storedDiseased is the Stage 1 designation
  * (system.details.diseased = { diseaseKey, source }, absent
- * = healthy). The catalog may be null — the zombie-form
- * default still resolves (its record is then null and the
- * caller fails soft); a stored pick cannot be validated
- * without the catalog and does not transmit.
+ * = healthy) and form is the Life Status flag's undeadForm
+ * when the attacker carries one (2026-12-04 — it wins over
+ * the legacy race key/name parse). The catalog may be null —
+ * the zombie-form default still resolves (its record is then
+ * null and the caller fails soft); a stored pick cannot be
+ * validated without the catalog and does not transmit.
  *
  * Returns { transmits, diseaseKey, source, form, record,
  *           reason } — reason names the gate that stopped it:
@@ -189,9 +191,9 @@ export function armorBypassFor(facts = {}) {
  * "not-carriable" | "catalog-unavailable" | "carry-only".
  */
 export function transmitterFor(input = {}, catalog = null) {
-    const { creatureType = "", raceKey = "", raceName = "", storedDiseased = null } = input ?? {};
+    const { creatureType = "", raceKey = "", raceName = "", storedDiseased = null, form: inputForm = null } = input ?? {};
     const type = String(creatureType ?? "").toLowerCase();
-    const form = type === "undead" ? undeadFormOf(raceKey, raceName) : null;
+    const form = type === "undead" ? resolveDiseaseForm({ form: inputForm, raceKey, raceName }) : null;
     const base = { transmits: false, diseaseKey: null, source: null, form, record: null, reason: null };
 
     // Constructs can never be diseased (ruling 5).

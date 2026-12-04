@@ -24,6 +24,8 @@
 import { EQRMSSExpansionManager } from "../expansions/expansion-manager.js";
 import { extractRacialModifiers } from "../utils/actor/rmss-stats.js";
 import { raceSexImagePath } from "../utils/race-sex-image.js";
+import { raceFormImagePath, normalizeUndeadForm, UNDEAD_FORM_LABELS } from "../utils/race-form-image.js";
+import { undeadPackageFor } from "../utils/undead-forms.js";
 import { rmssRankBonus } from "../data/skills/rmss-rank-bonus.js";
 import { displayName } from "../development/dp-engine.js";
 import { simulateBuild, profileFor, buildCasts, spellClassFor, ROLE_PROFILES } from "./npc-build-engine.js";
@@ -120,10 +122,19 @@ function kitEntryName(entry, overrides) {
 
 export class EQRMSSNPCFinalizer {
 
-  constructor({ name = "", sex = "", raceId = "", classId = "", level = 1, creatureType = "sentient",
+  constructor({ name = "", sex = "", lifeStatus = "living", form = "", raceId = "", classId = "", level = 1, creatureType = "sentient",
                 buildMode = "", role = "", specialPicks = [], diseaseKey = "" } = {}) {
     this.name = String(name ?? "").trim();
     this.sex = String(sex ?? "");
+    // Life Status (2026-12-04): "undead" + a form id turns the
+    // living base race into an undead NPC — the actor is
+    // stamped creatureType "undead", carries the lifeStatus /
+    // undeadForm flags, wears the form portrait, and receives
+    // the undead package at the final step. creatureType here
+    // stays the BASE race's type: an undead sentient keeps its
+    // living build options (classes, starter kit) by ruling.
+    this.lifeStatus = String(lifeStatus ?? "living").toLowerCase() === "undead" ? "undead" : "living";
+    this.undeadForm = this.lifeStatus === "undead" ? (normalizeUndeadForm(form) ?? "") : "";
     this.raceId = String(raceId ?? "");
     this.classId = String(classId ?? "");
     this.level = Math.min(npcMaxLevel(), Math.max(1, Math.floor(Number(level) || 1)));
@@ -139,6 +150,15 @@ export class EQRMSSNPCFinalizer {
     // default to Zombie Rot, pick filtered by level).
     this.diseaseKey = String(diseaseKey ?? "").trim().toLowerCase();
     this._kitWeaponType = "";
+  }
+
+  /** The creature type stamped on the actor: "undead" for an
+   *  undead NPC (ruling 4), the base race's own type otherwise.
+   *  Build decisions (kit, attack package, weapon resolution)
+   *  keep reading this.creatureType — the base type — so an
+   *  undead sentient keeps its living options (ruling 5). */
+  #stampedCreatureType() {
+    return this.lifeStatus === "undead" ? "undead" : this.creatureType;
   }
 
   async finalize() {
@@ -185,11 +205,14 @@ export class EQRMSSNPCFinalizer {
       // and the construct exclusion do not need the catalog).
       const diseaseCatalog = await loadDiseaseCatalog();
       const carrier = carrierDiseaseFor({
-        creatureType: this.creatureType,
+        creatureType: this.#stampedCreatureType(),
         raceKey: raceHitsKey(race),
         raceName: race.name,
         level: this.level,
-        pickedKey: this.diseaseKey
+        pickedKey: this.diseaseKey,
+        // The flag's form, passed explicitly: the base race
+        // key encodes no form for the legacy parse to find.
+        form: this.undeadForm || null
       }, diseaseCatalog);
       if (carrier.rejected) {
         console.warn(`EQRMSS | NPC build | disease pick "${carrier.rejected}" not applied (${carrier.reason})`);
@@ -200,10 +223,27 @@ export class EQRMSSNPCFinalizer {
         ? (cls?.name ?? this.classId)
         : `${ROLE_PROFILES[this.role]?.name ?? this.role} (${effectiveCls?.name ?? profile.costsClass})`;
 
-      // Default portrait: the sex-specific race portrait for the
-      // chosen sex (legacy "other" normalises to androgynous),
-      // falling back to the race's paired image.
-      const portrait = raceSexImagePath(race, this.sex) ?? race.img ?? null;
+      // Default portrait: living NPCs take the sex-specific
+      // race portrait for the chosen sex (legacy "other"
+      // normalises to androgynous); undead NPCs take the
+      // form portrait from the harvested form map. Both fall
+      // back to the race's own image (David's ruling on the
+      // fallback: the base race's portrait).
+      const portrait = this.lifeStatus === "undead"
+        ? (raceFormImagePath(race, this.undeadForm) ?? race.img ?? null)
+        : (raceSexImagePath(race, this.sex) ?? race.img ?? null);
+
+      // Descriptor (Addendum 2, ruling 10): the field that
+      // holds the sex for the living holds the FORM for the
+      // undead, so "Zombie Human" composes like "Male Dwarf".
+      const descriptor = this.lifeStatus === "undead"
+        ? (UNDEAD_FORM_LABELS[this.undeadForm] ?? this.sex)
+        : this.sex;
+
+      // The undead package (class + stamped mechanics) is
+      // computed once and written into the actor flags below;
+      // its catalog traits are granted as items after creation.
+      const undeadPkg = this.lifeStatus === "undead" ? undeadPackageFor(this.undeadForm) : null;
 
       const actorData = {
         name: this.name || `Unnamed ${buildLabel} ${race.name}`,
@@ -215,7 +255,7 @@ export class EQRMSSNPCFinalizer {
           prototypeToken: { texture: { src: portrait } }
         } : {}),
         system: {
-          gender: this.sex,
+          gender: descriptor,
           stats,
           hits: { base: sim.baseHits, value: 0, stun: 0, bleeding: 0 },
           character: { level: this.level, experience: 0, developmentPoints: sim.dpLeftover },
@@ -224,11 +264,15 @@ export class EQRMSSNPCFinalizer {
           fixed_info: {
             race: race.name,
             profession: effectiveCls?.name ?? "",
-            sex: this.sex,
+            sex: descriptor,
             realm: effectiveCls?.realm ?? ""
           },
           details: {
-            creatureType: this.creatureType,
+            // An NPC elected undead IS undead and is stamped
+            // as such (Addendum 2, ruling 4): the existing
+            // disease gates read this field and engage
+            // unchanged, taking the form from the flag.
+            creatureType: this.#stampedCreatureType(),
             // Carrier designation (absent = healthy, per the
             // disease spec): { diseaseKey, source } where source
             // is "zombie-form" (inherent) or "gm-pick".
@@ -242,7 +286,16 @@ export class EQRMSSNPCFinalizer {
             createdByNPCWizard: true,
             raceId: race._id ?? race.id,
             classId: effectiveCls?._id ?? effectiveCls?.id ?? null,
-            creatureType: this.creatureType,
+            creatureType: this.#stampedCreatureType(),
+            baseCreatureType: this.creatureType,
+            lifeStatus: this.lifeStatus,
+            ...(this.lifeStatus === "undead" ? {
+              undeadForm: this.undeadForm,
+              ...(undeadPkg ? {
+                undeadClass: undeadPkg.undeadClass,
+                undead: undeadPkg.stamped
+              } : {})
+            } : {}),
             npcLevel: this.level,
             npcBuild: {
               mode: this.buildMode,
@@ -280,6 +333,7 @@ export class EQRMSSNPCFinalizer {
       }
       await this.#grantSimSkills(actor, sim);
       await this.#grantSpecialAttacks(actor);
+      if (undeadPkg) await this.#grantUndeadPackage(actor, undeadPkg);
       if (this.creatureType !== "sentient") {
         await this.#grantAttackPackage(actor, race);
       }
@@ -419,6 +473,65 @@ export class EQRMSSNPCFinalizer {
       }
     } catch (error) {
       console.warn("EQRMSS | NPC build | special attack grant failed (non-blocking)", error);
+    }
+  }
+
+  // ------------------------------------------------------------
+  // UNDEAD PACKAGE — the final-step stamp for an undead NPC
+  // (Life Status build, 2026-12-04): ONE package for all
+  // undead, the RMSS Class varying by form (module/utils/
+  // undead-forms.js is the single table). The package's
+  // catalog traits are granted as feature items through the
+  // same shape as step-3 picks (so hasSpecialTrait reads
+  // them), skipping any the GM already toggled in step 3;
+  // the package itself lands as one feature item carrying
+  // the Class and the full text. Mechanics with no engine
+  // (regeneration, fragmentation, harm requirement) were
+  // stamped as actor flag data at creation — not faked here.
+  // Fail-soft like every other grant.
+  // ------------------------------------------------------------
+
+  async #grantUndeadPackage(actor, pkg) {
+    try {
+      const data = await fetchJson("systems/eqrmss/module/data/creatures/special-attacks.json");
+      const catalog = data?.catalog ?? {};
+      const items = [];
+      for (const id of pkg.traitIds) {
+        if (this.specialPicks.includes(id)) continue; // already granted from step 3
+        const entry = catalog[id];
+        if (!entry) {
+          console.warn(`EQRMSS | NPC build | undead package trait "${id}" not in catalog — skipped`);
+          continue;
+        }
+        items.push({
+          name: entry.name,
+          type: "feature",
+          img: "systems/eqrmss/assets/icons/game/ability.webp",
+          system: {
+            description: entry.desc ?? "",
+            source: "npc-wizard",
+            category: "special-attack",
+            granted: true
+          },
+          flags: { eqrmss: { fromNPCWizard: true, specialAttack: id, specialKind: entry.kind ?? "trait", undeadPackage: true } }
+        });
+      }
+      items.push({
+        name: `Undead — Class ${pkg.undeadClassRoman}`,
+        type: "feature",
+        img: "systems/eqrmss/assets/icons/game/ability.webp",
+        system: {
+          description: pkg.description,
+          source: "npc-wizard",
+          category: "undead-package",
+          granted: true
+        },
+        flags: { eqrmss: { fromNPCWizard: true, undeadPackage: true, undeadClass: pkg.undeadClass, undeadForm: pkg.form } }
+      });
+      const created = await actor.createEmbeddedDocuments("Item", items);
+      console.log(`EQRMSS | NPC build | granted undead package (Class ${pkg.undeadClassRoman} ${pkg.form}: ${pkg.traitIds.join(", ")})`, created.map(i => i.name));
+    } catch (error) {
+      console.warn("EQRMSS | NPC build | undead package grant failed (non-blocking)", error);
     }
   }
 

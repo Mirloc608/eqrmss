@@ -25,17 +25,32 @@
     </div>
 
     <div class="form-group">
-      <label for="npc-name">Name</label>
-      <input type="text" id="npc-name" name="name" placeholder="Unnamed" />
+      <label for="npc-life-status">Life Status</label>
+      <select id="npc-life-status" name="lifeStatus">
+        <option value="living">Living</option>
+        <option value="undead">Undead</option>
+      </select>
     </div>
 
-    <div class="form-group">
+    <div class="form-group" id="npc-sex-row">
       <label for="npc-sex">Sex</label>
       <select id="npc-sex" name="sex">
         <option value="Male">Male</option>
         <option value="Female">Female</option>
         <option value="Androgynous">Androgynous</option>
       </select>
+    </div>
+
+    <div class="form-group" id="npc-form-row" style="display:none">
+      <label for="npc-form">Form</label>
+      <select id="npc-form" name="form">
+        <option value="">— select —</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="npc-name">Name</label>
+      <input type="text" id="npc-name" name="name" placeholder="Unnamed" />
     </div>
 
     <div class="form-group eqrmss-npc-wizard-actions">

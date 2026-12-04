@@ -2,7 +2,8 @@
 // EQRMSS — NPC Wizard (2026-10-20 rework: 3 steps)
 //
 // Step 1 — Race: creature type + race (the level-1 template),
-//   name, sex.
+//   Life Status (Living shows sex; Undead swaps it for the
+//   undead Form — Life Status build, 2026-12-04), name, sex.
 // Step 2 — Build: role (Striker/Defender/Caster/Healer) or PC
 //   class, plus target level. The finalizer simulates the build
 //   level-by-level with PC rules.
@@ -15,7 +16,8 @@
 
 import { EQRMSSNPCFinalizer, npcMaxLevel } from "./eqrmss-npc-finalizer.js";
 import { specialMenuUnion } from "./npc-build-engine.js";
-import { loadDiseaseCatalog, diseasesForCarrierPick, undeadFormOf } from "../diseases/diseases.js";
+import { loadDiseaseCatalog, diseasesForCarrierPick } from "../diseases/diseases.js";
+import { formMenuForCreatureType } from "../utils/undead-forms.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -48,6 +50,8 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(options = {}) {
     super(options);
     this.creatureType = "sentient";
+    this.lifeStatus = "living"; // "living" | "undead" (Life Status build)
+    this.undeadForm = ""; // form id when lifeStatus is "undead"
     this.step = 1;
     this._allRaces = [];
     this._specialData = null; // lazily fetched special-attacks.json
@@ -133,7 +137,12 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     this._allRaces = EQRMSSNPCWizard.#asList(game?.eqrmss?.races);
-    context.creatureTypes = await this.#loadCreatureTypes();
+    // The picker drops undead entirely (David's ruling,
+    // 2026-12-04): undead is a flag, not a race — no Undead
+    // creature type is offered, so neither the form records
+    // nor the standalone archetypes can be picked as a race.
+    context.creatureTypes = (await this.#loadCreatureTypes())
+      .filter(t => t.id !== "undead");
     if (!context.creatureTypes.some(t => t.id === this.creatureType)) {
       this.creatureType = "sentient";
     }
@@ -161,6 +170,12 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       this.creatureType = e.target.value || "sentient";
       this.#syncTypeUI();
     });
+    wire("[name=race]", "change", () => this.#syncLifeStatusUI());
+    wire("[name=lifeStatus]", "change", (e) => {
+      this.lifeStatus = e.target.value === "undead" ? "undead" : "living";
+      this.#syncLifeStatusUI();
+    });
+    wire("[name=form]", "change", (e) => { this.undeadForm = e.target.value || ""; });
     wire("#npc-next-1", "click", () => { if (this.#validateStep1()) this.#gotoStep(2); });
     wire("#npc-back-2", "click", () => this.#gotoStep(1));
     wire("#npc-next-2", "click", async () => { if (this.#validateStep2()) { await this.#buildSpecialStep(); this.#gotoStep(3); } });
@@ -183,6 +198,7 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     });
     this.#syncTypeUI();
     this.#syncBuildModeUI();
+    this.#syncLifeStatusUI();
     this.#gotoStep(this.step);
   }
 
@@ -216,6 +232,51 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
       if (matches.some(r => r.id === prev)) raceSel.value = prev;
     }
     this.#syncBuildModeUI();
+    this.#syncLifeStatusUI();
+  }
+
+  /** Life Status (2026-12-04): Living shows the Sex control;
+   *  Undead swaps it for the Form control, whose menu is
+   *  filtered by the selected race's class (David's unlife
+   *  law — sentient races get Ghost/Skeleton/Zombie/Mummy/
+   *  Vampire, non-sentient creatures Ghost/Skeleton/Decaying/
+   *  Desiccated). Non-living races (constructs, elementals)
+   *  cannot be undead: Life Status is locked to Living. Runs
+   *  in place, in the style of #syncTypeUI, so step-1 entries
+   *  survive. */
+  #syncLifeStatusUI() {
+    const root = this.element;
+    if (!root) return;
+    const raceId = this.#formValue("race");
+    const race = this._allRaces.find(r => r.id === raceId) ?? null;
+    const menu = race ? formMenuForCreatureType(race.creatureType) : null;
+
+    const statusSel = root.querySelector("[name=lifeStatus]");
+    const undeadOption = statusSel?.querySelector('option[value="undead"]');
+    if (undeadOption) undeadOption.disabled = !menu;
+    if (!menu && this.lifeStatus === "undead") this.lifeStatus = "living";
+    if (statusSel) statusSel.value = this.lifeStatus;
+
+    const undead = this.lifeStatus === "undead" && !!menu;
+    const sexRow = root.querySelector("#npc-sex-row");
+    const formRow = root.querySelector("#npc-form-row");
+    if (sexRow) sexRow.style.display = undead ? "none" : "";
+    if (formRow) formRow.style.display = undead ? "" : "none";
+
+    const formSel = root.querySelector("[name=form]");
+    if (formSel) {
+      if (undead) {
+        const prev = this.undeadForm;
+        formSel.innerHTML =
+          `<option value="">— select —</option>` +
+          menu.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.label)}</option>`).join("");
+        formSel.value = menu.some(f => f.id === prev) ? prev : "";
+        this.undeadForm = formSel.value || "";
+      } else {
+        this.undeadForm = "";
+        formSel.value = "";
+      }
+    }
   }
 
   /** Role vs class rows; class mode is sentient-only. */
@@ -245,6 +306,10 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   #validateStep1() {
     if (!this.#formValue("race")) {
       ui.notifications.warn("Pick a race first.");
+      return false;
+    }
+    if (this.lifeStatus === "undead" && !this.undeadForm) {
+      ui.notifications.warn("Pick an undead form, or switch Life Status back to Living.");
       return false;
     }
     return true;
@@ -278,7 +343,16 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const raceId = this.#formValue("race");
     const raceKey = String(raceId ?? "").toLowerCase().replace(/^eqrmss-/, "");
     const level = Math.min(npcMaxLevel(), Math.max(1, Number(this.#formValue("level")) || 1));
-    const { attacks, traits } = specialMenuUnion(data, { raceKey, creatureType: this.creatureType, level });
+    let { attacks, traits } = specialMenuUnion(data, { raceKey, creatureType: this.creatureType, level });
+    // Life Status (2026-12-04): an Undead NPC also draws from
+    // the byType.undead band menus — the undead menu follows
+    // the flag, not the race's own creature type (Design §4).
+    if (this.lifeStatus === "undead") {
+      const extra = specialMenuUnion(data, { raceKey, creatureType: "undead", level });
+      const seen = new Set([...attacks, ...traits].map(e => e.id));
+      for (const e of extra.attacks) if (!seen.has(e.id)) { attacks.push(e); seen.add(e.id); }
+      for (const e of extra.traits) if (!seen.has(e.id)) { traits.push(e); seen.add(e.id); }
+    }
 
     const available = new Set([...attacks, ...traits].map(e => e.id));
     this._specialPicks = new Set([...this._specialPicks].filter(id => available.has(id)));
@@ -309,8 +383,10 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
   async #buildDiseaseRow(raceKey, level) {
     const host = this.element?.querySelector("#npc-disease-row");
     if (!host) return;
-    const raceName = this._allRaces.find(r => r.id === this.#formValue("race"))?.name ?? "";
-    const form = this.creatureType === "undead" ? undeadFormOf(raceKey, raceName) : null;
+    // Life Status (2026-12-04): the form comes from the step-1
+    // flag, not from parsing the race key — the race is the
+    // living base now, and its key encodes no form.
+    const form = this.lifeStatus === "undead" ? (this.undeadForm || null) : null;
 
     if (this.creatureType === "construct") {
       this._diseasePick = "";
@@ -366,6 +442,8 @@ export class EQRMSSNPCWizard extends HandlebarsApplicationMixin(ApplicationV2) {
     const finalizer = new EQRMSSNPCFinalizer({
       name: String(data.get("name") ?? ""),
       sex: String(data.get("sex") ?? ""),
+      lifeStatus: this.lifeStatus,
+      form: this.lifeStatus === "undead" ? this.undeadForm : "",
       raceId,
       classId: buildMode === "class" ? String(data.get("class") ?? "").trim() : "",
       level: Number(data.get("level")) || 1,

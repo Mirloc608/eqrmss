@@ -36,6 +36,27 @@ function esc(s) {
 }
 
 /**
+ * Is this actor undead, for "affects only undead" capstones
+ * (Repel the Wicked, Turn Undead)? Life Status build
+ * (2026-12-04): the real test first — the eqrmss lifeStatus
+ * flag the NPC wizard stamps, or the actor's stamped
+ * creature type — with the original substring heuristic
+ * (race / actor type / name) kept for actors that carry
+ * neither (hand-built NPCs, older worlds).
+ */
+function actorIsUndead(actor) {
+    if (!actor) return false;
+    try {
+        if (actor.getFlag?.("eqrmss", "lifeStatus") === "undead") return true;
+    } catch (e) { /* fail-soft: fall through to the heuristic */ }
+    if (String(actor.system?.details?.creatureType ?? "").toLowerCase() === "undead") return true;
+    const race = String(actor.system?.race || "").toLowerCase();
+    const type = String(actor.type || "").toLowerCase();
+    return race.includes("undead") || type.includes("undead")
+        || String(actor.name || "").toLowerCase().includes("undead");
+}
+
+/**
  * Evaluate a damage/heal formula with variable substitution.
  * Supports: "500 + (level × 10)", "currentHP * 0.5", "currentMana * 2", etc.
  * Variables: level, currentHP, currentMana, maxHP, maxMana
@@ -440,11 +461,9 @@ export async function executeCapstoneMechanics(caster, capstone, target = null) 
                 const combatants = game.combat?.combatants ?? [];
                 for (const c of combatants) {
                     if (!c.actor || c.actor.id === caster.id) continue;
-                    // Check if undead (simplified: check race/type)
-                    const race = String(c.actor.system?.race || "").toLowerCase();
-                    const type = String(c.actor.type || "").toLowerCase();
-                    if (!race.includes("undead") && !type.includes("undead") && 
-                        !String(c.actor.name || "").toLowerCase().includes("undead")) continue;
+                    // Undead test: the Life Status flag first,
+                    // the legacy substring heuristic as fallback.
+                    if (!actorIsUndead(c.actor)) continue;
                     await applyCapstoneDamage(c.actor, riderDmg, "holy", notes, caster);
                     notes.push(`<em>${esc(c.actor.name)} is stunned for 1 round and knocked back.</em>`);
                     // Apply stun via status
@@ -500,10 +519,7 @@ export async function executeCapstoneMechanics(caster, capstone, target = null) 
             } else if (capName.includes("turn undead")) {
                 // Cleric: channeling spell damage vs undead only, unresistable + stun
                 if (actualTarget) {
-                    const race = String(actualTarget.system?.race || "").toLowerCase();
-                    const type = String(actualTarget.type || "").toLowerCase();
-                    if (race.includes("undead") || type.includes("undead") || 
-                        String(actualTarget.name || "").toLowerCase().includes("undead")) {
+                    if (actorIsUndead(actualTarget)) {
                         await applyCapstoneDamage(actualTarget, riderDmg, "holy", notes, caster);
                         notes.push(`<em>${esc(actualTarget.name)} is stunned for 1 round (unresistable).</em>`);
                         try {
