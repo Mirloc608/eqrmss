@@ -48,96 +48,173 @@ export const UNDEAD_FORM_LABELS = {
 export const RACE_FORM_IMAGE_MAP = {
   "alaran": {
     "ghost": "systems/eqrmss/assets/races/alaran_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/alaran_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/alaran_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/alaran_zombie.webp"
   },
   "bat": {
-    "decaying": "systems/eqrmss/assets/races/decaying_bat.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_bat.webp",
+    "desiccated": "systems/eqrmss/assets/races/bat_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/bat_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/bat_skeleton.webp"
   },
   "chokidai": {
-    "decaying": "systems/eqrmss/assets/races/decaying_chokidai.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_chokidai.webp",
+    "desiccated": "systems/eqrmss/assets/races/chokidai_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/chokidai_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/chokidai_skeleton.webp"
   },
   "dragon": {
-    "skeleton": "systems/eqrmss/assets/races/dragon_skeleton.webp"
+    "ghost": "systems/eqrmss/assets/races/dragon_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/dragon_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/dragon_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/dragon_zombie.webp"
   },
   "drake": {
-    "skeleton": "systems/eqrmss/assets/races/drake_skeleton.webp"
+    "ghost": "systems/eqrmss/assets/races/drake_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/drake_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/drake_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/drake_zombie.webp"
   },
   "drolvarg": {
-    "ghost": "systems/eqrmss/assets/races/drolvarg_ghost.webp"
+    "ghost": "systems/eqrmss/assets/races/drolvarg_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/drolvarg_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/drolvarg_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/drolvarg_zombie.webp"
   },
   "elddar": {
-    "mummy": "systems/eqrmss/assets/races/elddar_mummy.webp"
+    "ghost": "systems/eqrmss/assets/races/elddar_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/elddar_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/elddar_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/elddar_zombie.webp"
   },
   "froglok": {
     "ghost": "systems/eqrmss/assets/races/froglok_ghost.webp",
-    "skeleton": "systems/eqrmss/assets/races/froglok_skeleton.webp"
+    "mummy": "systems/eqrmss/assets/races/froglok_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/froglok_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/froglok_zombie.webp"
   },
   "giant": {
     "ghost": "systems/eqrmss/assets/races/giant_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/giant_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/giant_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/giant_zombie.webp"
   },
   "gorilla": {
-    "decaying": "systems/eqrmss/assets/races/decaying_gorilla.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_gorilla.webp",
+    "ghost": "systems/eqrmss/assets/races/gorilla_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/gorilla_skeleton.webp"
   },
   "horse": {
+    "desiccated": "systems/eqrmss/assets/races/horse_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/horse_ghost.webp",
     "skeleton": "systems/eqrmss/assets/races/skeletal-warhorse.webp"
   },
   "human": {
     "ghost": "systems/eqrmss/assets/races/human_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/human_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/human_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/human_zombie.webp"
   },
   "iksar": {
     "ghost": "systems/eqrmss/assets/races/iksar_ghost.webp",
-    "skeleton": "systems/eqrmss/assets/races/iksar_skeleton.webp"
+    "mummy": "systems/eqrmss/assets/races/iksar_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/iksar_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/iksar_zombie.webp"
   },
   "nightmare": {
-    "ghost": "systems/eqrmss/assets/races/nightmare_ghost.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_nightmare.webp",
+    "desiccated": "systems/eqrmss/assets/races/nightmare_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/nightmare_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/nightmare_skeleton.webp"
   },
   "nihil": {
-    "ghost": "systems/eqrmss/assets/races/nihil_ghost.webp"
+    "ghost": "systems/eqrmss/assets/races/nihil_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/nihil_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/nihil_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/nihil_zombie.webp"
   },
   "ogre": {
+    "ghost": "systems/eqrmss/assets/races/ogre_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/ogre_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/ogre_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/ogre_zombie.webp"
   },
   "pusling": {
+    "ghost": "systems/eqrmss/assets/races/pusling_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/pusling_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/pusling_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/decaying_pusling.webp"
   },
   "rat": {
-    "decaying": "systems/eqrmss/assets/races/decaying_rat.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_rat.webp",
+    "desiccated": "systems/eqrmss/assets/races/rat_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/rat_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/rat_skeleton.webp"
   },
   "sarnak": {
     "ghost": "systems/eqrmss/assets/races/sarnak_ghost.webp",
-    "skeleton": "systems/eqrmss/assets/races/sarnak_skeleton.webp"
+    "mummy": "systems/eqrmss/assets/races/sarnak_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/sarnak_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/sarnak_zombie.webp"
   },
   "scaled-wolf": {
-    "decaying": "systems/eqrmss/assets/races/decaying-scaled-wolf.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying-scaled-wolf.webp",
+    "desiccated": "systems/eqrmss/assets/races/scaled-wolf_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/scaled-wolf_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/scaled-wolf_skeleton.webp"
   },
   "selyrah": {
-    "ghost": "systems/eqrmss/assets/races/selyrah_ghost.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_selyrah.webp",
+    "desiccated": "systems/eqrmss/assets/races/selyrah_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/selyrah_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/selyrah_skeleton.webp"
   },
   "shissar": {
-    "ghost": "systems/eqrmss/assets/races/shissar_ghost.webp"
+    "ghost": "systems/eqrmss/assets/races/shissar_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/shissar_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/shissar_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/shissar_zombie.webp"
   },
   "treant": {
-    "decaying": "systems/eqrmss/assets/races/decaying_treant.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_treant.webp",
+    "desiccated": "systems/eqrmss/assets/races/treant_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/treant_ghost.webp",
+    "skeleton": "systems/eqrmss/assets/races/treant_skeleton.webp"
   },
   "troll": {
+    "ghost": "systems/eqrmss/assets/races/troll_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/troll_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/troll_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/troll_zombie.webp"
   },
   "trusik": {
+    "ghost": "systems/eqrmss/assets/races/trusik_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/trusik_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/trusik_skeleton.webp",
     "zombie": "systems/eqrmss/assets/races/trusik_zombie.webp"
   },
   "vah-shir": {
+    "ghost": "systems/eqrmss/assets/races/vah-shir_ghost.webp",
     "skeleton": "systems/eqrmss/assets/races/vah_shir_skeleton.webp"
   },
   "werewolf": {
-    "ghost": "systems/eqrmss/assets/races/werewolf_ghost.webp"
+    "ghost": "systems/eqrmss/assets/races/werewolf_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/werewolf_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/werewolf_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/werewolf_zombie.webp"
   },
   "wolf": {
-    "ghost": "systems/eqrmss/assets/races/spirit-wolf.webp"
+    "decaying": "systems/eqrmss/assets/races/decaying_wolf.webp",
+    "desiccated": "systems/eqrmss/assets/races/wolf_desiccated.webp",
+    "ghost": "systems/eqrmss/assets/races/spirit-wolf.webp",
+    "skeleton": "systems/eqrmss/assets/races/wolf_skeleton.webp"
   },
   "wyvern": {
-    "skeleton": "systems/eqrmss/assets/races/wyvern_skeleton.webp"
+    "ghost": "systems/eqrmss/assets/races/wyvern_ghost.webp",
+    "mummy": "systems/eqrmss/assets/races/wyvern_mummy.webp",
+    "skeleton": "systems/eqrmss/assets/races/wyvern_skeleton.webp",
+    "zombie": "systems/eqrmss/assets/races/wyvern_zombie.webp"
   }
 };
 
