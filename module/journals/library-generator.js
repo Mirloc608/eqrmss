@@ -229,7 +229,18 @@ export async function rebuildLibrary({ force = false } = {}) {
     }
     _rebuilding = true;
     try {
-        const specs = buildLibrary(spellsByLevel, creatures);
+        let specs = buildLibrary(spellsByLevel, creatures);
+        if (!spellCount) {
+            // Never stamp empty spellbooks over existing ones: with
+            // no spells loaded, the spellbook specs are index-only
+            // shells whose hashes would replace the real books'
+            // (2026-12-04: a ready-path rebuild that fired before
+            // the spell loader finished emptied every spellbook).
+            // The bestiary still rebuilds — it fetches its own
+            // data; the spellbooks wait for a loaded spell table.
+            specs = specs.filter(spec => !spec.key.startsWith("spellbook-"));
+            console.warn("EQRMSS | Library | no spells loaded; spellbooks left untouched this rebuild");
+        }
         const folder = await ensureLibraryFolder();
         const results = [];
         for (const spec of specs) {
@@ -250,18 +261,32 @@ export async function rebuildLibrary({ force = false } = {}) {
 }
 
 /**
- * Quiet ready-path: wait for the data loaders to populate
- * game.eqrmss, then rebuild only what is stale.
+ * Quiet ready-path: wait for the spell loader to populate
+ * game.eqrmss.spellsByLevel, then rebuild only what is stale.
+ * Spells are the gate: they are the one input the rebuild reads
+ * from the loaders (creatures are fetched fresh by the rebuild
+ * itself), and the spell loader finishes last. The old gate
+ * also accepted races, which land early — a rebuild that fired
+ * on races alone read an empty spell table and stamped empty
+ * spellbooks over the real ones (2026-12-04).
  */
 async function ensureLibraryWhenReady() {
     const deadline = Date.now() + 120000;
+    let hasSpells = false;
     while (Date.now() < deadline) {
         const spells = game.eqrmss?.spellsByLevel;
-        const hasSpells = spells && Object.values(spells)
-            .some(bands => bands && Object.values(bands).some(a => Array.isArray(a) && a.length));
-        const hasRaces = game.eqrmss?.races && Object.keys(game.eqrmss.races).length > 0;
-        if (hasSpells || hasRaces) break;
+        hasSpells = !!(spells && Object.values(spells)
+            .some(bands => bands && Object.values(bands).some(a => Array.isArray(a) && a.length)));
+        if (hasSpells) break;
         await new Promise(r => setTimeout(r, 500));
+    }
+    if (!hasSpells) {
+        // The spell table never populated (loader still running
+        // past the deadline, or failed). Do not rebuild: the
+        // spellbooks would be built from an empty table. The GM
+        // Screen's Rebuild Library button remains available.
+        console.warn("EQRMSS | Library | spells never loaded; skipping the automatic rebuild");
+        return;
     }
     try {
         await rebuildLibrary();
