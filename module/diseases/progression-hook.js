@@ -29,6 +29,7 @@
 import { rrTargetNumber, rrOpenEnded } from "../spells/base-spell.js";
 import { spellEffectsOf, casterLevelOf } from "../spells/spell-mapping.js";
 import { cureGradeForSpell, spellCuresDisease, planCastCure } from "./cast-cure.js";
+import { cureGradeForItem, planPotionCure } from "./potion-cure.js";
 import { spellLineTemplateFor, planSpellLineInfection } from "./spell-line.js";
 import { isEnvironmentalDisease, planExposure } from "./exposure.js";
 import { victimIdentityOf, diseaseImmunityFor, planImmuneStateClearing } from "./immunity.js";
@@ -479,6 +480,64 @@ export async function applyCastDiseaseCure(target, spellItem) {
         }
         lines.push(`<p><strong>${esc(grade.label)}</strong> strips <strong>${r.removed}</strong> Disease Counter${r.removed === 1 ? "" : "s"} from ${esc(r.name)} (${r.countersFrom} → ${r.countersTo}).</p>`);
         if (r.terminalCleared) lines.push(`<p>${esc(r.name)} is no longer terminal (${r.countersTo} counters).</p>`);
+        if (r.cured) lines.push(`<p><strong>${esc(r.name)} is cured.</strong></p>`);
+    }
+    return lines.join("");
+}
+
+// ------------------------------------------------------------
+// Alchemy curing (Stage 5): the consumable surface for the
+// same treatment engine. triggered-engine.js calls this from
+// the clicky path (via a dynamic import — the diseases chain
+// is heavy and the item-effects engine does not statically
+// depend on it) when a used item's name is in the potion
+// mapping (potion-cure.js). Returns HTML lines for the
+// CLICKY card (no card of its own), or "" when the item is
+// not a mapped potion. Unlike a cast cure, a drinker with
+// no diseases still gets a line: the potion was consumed
+// either way, and the card should say what it bought.
+// ------------------------------------------------------------
+
+/**
+ * Apply a drunk disease-cure potion to one recipient's
+ * disease states, through planPotionCure -> planCastCure ->
+ * applyCureGrade: identical caps / terminal rule /
+ * cure-at-zero as the sheet buttons and cure spells. No RR:
+ * a beneficial cure on a willing target. Potion grades cap
+ * at Serious by the map's construction, so a terminal
+ * disease always comes back blocked here. State writes go
+ * through the same write + Stage 4A effect sync as every
+ * other disease mutation. The ownership gate mirrors the
+ * cast cure (target.isOwner || GM): a drinker cures actors
+ * their client controls; curing someone else's actor is
+ * the GM's.
+ */
+export async function applyPotionDiseaseCure(target, item) {
+    const gradeKey = cureGradeForItem(item?.name);
+    if (!gradeKey) return "";
+    const base = baseActorOf(target);
+    if (!base) return "";
+    const gradeWord = gradeKey.charAt(0).toUpperCase() + gradeKey.slice(1);
+    const diseases = base.system?.status?.diseases;
+    if (!Array.isArray(diseases) || !diseases.length) {
+        return `<p><strong>${esc(item.name)} — ${gradeWord}</strong>: ${esc(base.name)} has no disease to cure.</p>`;
+    }
+    if (!(base.isOwner || globalThis.game?.user?.isGM)) {
+        return `<p><em>Disease cure not applied — you don't control ${esc(base.name)}.</em></p>`;
+    }
+    const plan = planPotionCure(diseases, item?.name);
+    if (!plan.results.length) return "";
+    if (plan.changed) {
+        await base.update({ "system.status.diseases": plan.states });
+        await syncDiseaseEffects(base);
+    }
+    const lines = [];
+    for (const r of plan.results) {
+        if (r.blocked) {
+            lines.push(`<p><strong>${esc(item.name)} — ${gradeWord}</strong> cannot treat <strong>${esc(r.name)}</strong> — the disease is <strong>terminal</strong>; only a Critical-grade cure (or Undisease) can.</p>`);
+            continue;
+        }
+        lines.push(`<p><strong>${esc(item.name)} — ${gradeWord}</strong> strips <strong>${r.removed}</strong> Disease Counter${r.removed === 1 ? "" : "s"} from ${esc(r.name)} (${r.countersFrom} → ${r.countersTo}).</p>`);
         if (r.cured) lines.push(`<p><strong>${esc(r.name)} is cured.</strong></p>`);
     }
     return lines.join("");

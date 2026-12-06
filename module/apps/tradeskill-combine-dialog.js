@@ -8,6 +8,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const BaseApplication = HandlebarsApplicationMixin(ApplicationV2);
 
 import { attemptCombine, getRecipesForSkill, canUseTradeskill, effectiveDifficulty } from "../tradeskills/tradeskill-engine.js";
+import { potionEffectIdForTemplate } from "../diseases/potion-cure.js";
 import { resolveSkillProfile } from "../utils/skills/skill-profile-resolver.js";
 
 export class TradeskillCombineDialog extends BaseApplication {
@@ -2158,6 +2159,10 @@ export class TradeskillCombineDialog extends BaseApplication {
             }
         }
         
+        // Disease-cure potions (Stage 5, 2026-12-06): stamp the
+        // clicky effect from the potion table so a brewed cure
+        // potion comes out usable, not bare.
+        const potionEffectId = potionEffectIdForTemplate(product.template);
         const itemData = {
             name: product.name ?? product.template ?? "Crafted Item",
             type: "item",
@@ -2166,6 +2171,7 @@ export class TradeskillCombineDialog extends BaseApplication {
                 description: `Crafted via tradeskill (${quality}).` + (enchantedBonus ? " Enchanted." : "") + (deityRestriction ? ` Imbued (${deityRestriction} only).` : ""),
                 ...(enchantedBonus ?? {}),
                 ...(deityRestriction ? { deityRestriction } : {}),
+                ...(potionEffectId ? { triggeredEffect: potionEffectId } : {}),
             }
         };
         await this.actor.createEmbeddedDocuments("Item", [itemData]);

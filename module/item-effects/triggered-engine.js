@@ -133,6 +133,40 @@ export async function activateClicky({ item }) {
 
     // Clickies cost 0 mana — never deduct anything.
 
+    // Disease-cure potions (Stage 5, 2026-12-06): a used item
+    // whose name is in the potion mapping (module/diseases/
+    // potion-cure.js) ALSO cures disease states on each
+    // recipient, through the diseases executor — and drinking
+    // consumes one from the stack. Both modules load
+    // dynamically: the diseases chain is heavy, and this
+    // engine must not statically depend on it. Non-potion
+    // clickies never enter either branch, so their behavior
+    // is unchanged.
+    let potionGrade = null;
+    let potionExecutor = null;
+    try {
+        const pc = await import("../diseases/potion-cure.js");
+        potionGrade = pc?.cureGradeForItem?.(itemName) ?? null;
+        if (potionGrade) {
+            const hook = await import("../diseases/progression-hook.js");
+            potionExecutor = hook?.applyPotionDiseaseCure ?? null;
+        }
+    } catch (e) { console.error("EQRMSS | potion cure wiring unavailable", e); }
+
+    const consumePotion = async () => {
+        if (!potionGrade) return;
+        try {
+            const q = Number(item?.system?.quantity);
+            if (Number.isFinite(q) && q > 1) {
+                await item.update({ "system.quantity": q - 1 });
+            } else {
+                // A single potion (or an item with no quantity
+                // field — a lone consumable) is used up.
+                await item.delete();
+            }
+        } catch (e) { console.error("EQRMSS | potion consumption failed", e); }
+    };
+
     const decrementCharges = async () => {
         const updates = {};
         const ch = item?.system?.charges;
@@ -149,11 +183,18 @@ export async function activateClicky({ item }) {
 
     const applyNow = async () => {
         const perTarget = [];
+        const potionLines = [];
         for (const tgt of recipients) {
             const fired = await fireTriggeredEffect({ user: actor, item, target: tgt });
             perTarget.push({ target: tgt, fired });
+            if (potionExecutor && fired?.fired) {
+                try {
+                    const html = await potionExecutor(tgt, item);
+                    if (html) potionLines.push(html);
+                } catch (e) { console.error("EQRMSS | potion disease cure failed", e); }
+            }
         }
-        postClickyResult({ actor, item, effect, perTarget });
+        postClickyResult({ actor, item, effect, perTarget, extraHtml: potionLines.join("") });
         return perTarget;
     };
 
@@ -161,6 +202,7 @@ export async function activateClicky({ item }) {
     if (!castTime || castTime === "instant") {
         await decrementCharges();
         const results = await applyNow();
+        await consumePotion();
         return { fired: true, effect, results };
     }
 
@@ -168,6 +210,7 @@ export async function activateClicky({ item }) {
     // Charges are consumed when casting starts, not when it fires.
     const delayMs = parseCastDelayMs(castTime);
     await decrementCharges();
+    await consumePotion();
     postClickyBeginsCasting({ actor, item, effect, castTime });
     setTimeout(() => {
         applyNow().catch(e => console.error("EQRMSS | delayed clicky fire failed", e));
@@ -186,7 +229,7 @@ function postClickyBeginsCasting({ actor, item, effect, castTime }) {
     } catch (e) { console.error("EQRMSS | clicky begins-casting chat failed", e); }
 }
 
-function postClickyResult({ actor, item, effect, perTarget }) {
+function postClickyResult({ actor, item, effect, perTarget, extraHtml = "" }) {
     try {
         const lines = perTarget.map(({ target, fired }) => {
             const tn = esc(target?.name ?? "?");
@@ -200,7 +243,7 @@ function postClickyResult({ actor, item, effect, perTarget }) {
             content: combatCard("Clicky", `
                 <h2>${esc(actor?.name ?? "?")} uses ${esc(item?.name ?? "?")}: ${esc(effect.name ?? "effect")}</h2>
                 <p><strong>Mana cost:</strong> 0</p>
-                <ul>${lines.join("")}</ul>`)
+                <ul>${lines.join("")}</ul>${extraHtml}`)
         });
     } catch (e) { console.error("EQRMSS | clicky result chat failed", e); }
 }
