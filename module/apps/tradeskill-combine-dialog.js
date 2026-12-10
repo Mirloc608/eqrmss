@@ -586,6 +586,10 @@ export class TradeskillCombineDialog extends BaseApplication {
     }
 
     async _prepareContext(options) {
+        // Stage 7b: recipe catalog loads deferred past ready; wait for
+        // it so an early dialog open doesn't show an empty list.
+        // recipesReady never rejects (fail-soft empty catalog).
+        if (game.eqrmss?.recipesReady) await game.eqrmss.recipesReady;
         const recipes = getRecipesForSkill(this.skillId);
         const skillName = this._getSkillName();
         const skillLevel = this._getSkillLevel();

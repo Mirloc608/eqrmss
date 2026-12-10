@@ -226,8 +226,7 @@ async function loadModules() {
         ["abilities", AbilityLoader], ["classes", ClassLoader],
         ["spells", SpellLoader], ["races", RaceLoader],
         ["skills", SkillLoader], ["songs", SongLoader],
-        ["items", ItemLoader],
-        ["tradeskills", TradeskillLoader]
+        ["items", ItemLoader]
     ]) _bootWrapLoader(label, loader);
     modulesLoaded = true;
 }
@@ -325,7 +324,9 @@ export async function initializeDataLoaders() {
     // Stage 5: AAs load deferred past ready; publish the readiness
     // promise now so consumers can await it whenever they run.
     if (AALoader && typeof AALoader.ensureReady === 'function') AALoader.ensureReady();
-    game.eqrmss._loadStatus = { classes:false, abilities:false, spells:false, races:false, skills:false, songs:false, aas:false, weapons:false, bows:false, arrows:false, darts:false, hafts:false, metals:false, crossbows:false, armor:false, shields:false, itemEffects:false, accessories:false, transports:false, herbs:false, poisons:false, combatTables:false };
+    // Stage 7b: tradeskill recipes likewise deferred past ready.
+    if (TradeskillLoader && typeof TradeskillLoader.ensureReady === 'function') TradeskillLoader.ensureReady();
+    game.eqrmss._loadStatus = { classes:false, abilities:false, spells:false, races:false, skills:false, songs:false, aas:false, tradeskills:false, weapons:false, bows:false, arrows:false, darts:false, hafts:false, metals:false, crossbows:false, armor:false, shields:false, itemEffects:false, accessories:false, transports:false, herbs:false, poisons:false, combatTables:false };
 
     // Parallel loader boot (2026-10-14): independent loaders run concurrently.
     // Each loader writes to its own game.eqrmss key; none read another's output.
@@ -389,23 +390,10 @@ export async function initializeDataLoaders() {
         }
     })());
 
-    // Tradeskill Recipes (2026-10-14). Stage 4: runs as a parallel task;
-    // previously awaited inline, which delayed starting the capstone /
-    // discipline / spell / skill / song tasks pushed after it.
-    _loadTasks.push((async () => {
-        if (TradeskillLoader) {
-            try {
-                if (typeof TradeskillLoader.load === 'function') await TradeskillLoader.load();
-                game.eqrmss.tradeskills = {
-                    recipes: TradeskillLoader.recipes,
-                    byId: TradeskillLoader.byId,
-                    bySkill: TradeskillLoader.bySkill
-                };
-                game.eqrmss._loadStatus.tradeskills = true;
-                console.log(`EQRMSS | Tradeskills ready: ${TradeskillLoader.recipes.length} recipes`);
-            } catch (e) { console.error("Tradeskill load failed", e); }
-        }
-    })());
+    // Stage 7b: tradeskill recipe load is deferred past ready (see
+    // ready pipeline) - sole catalog consumer is the combine dialog,
+    // and the cold data-service fetch gated the parallel block at
+    // ~2.35s. game.eqrmss.recipesReady resolves when it lands.
 
     // Era Capstones (2026-10-09)
     _loadTasks.push((async () => {
@@ -490,6 +478,7 @@ export async function initializeDataLoaders() {
     if (!game.eqrmss.abilities) game.eqrmss.abilities = {};
     if (!game.eqrmss.skills) game.eqrmss.skills = {};
     if (!game.eqrmss.aas) game.eqrmss.aas = { byId: {}, byClass: {}, byCategory: {} };
+    if (!game.eqrmss.tradeskills) game.eqrmss.tradeskills = { recipes: [], byId: {}, bySkill: {} };
 
     // Stage 4: composer/table blocks run in parallel. Each writes only its
     // own game.eqrmss key and imports its own module (shared imports are
@@ -924,6 +913,17 @@ Hooks.once("ready", async function () {
                     console.log(`EQRMSS | AAs ready: ${Object.keys(game.eqrmss.aas?.byId || {}).length} AAs`);
                 })
                 .catch(e => console.error("AA load failed", e));
+        }
+        // Stage 7b: deferred tradeskill recipe load, same pattern.
+        // Boot loader table gains a "tradeskills (deferred)" row on
+        // re-print via game.eqrmss.bootReport().
+        if (TradeskillLoader && typeof TradeskillLoader.loadDeferred === 'function') {
+            _bootTimed("tradeskills (deferred)", () => TradeskillLoader.loadDeferred())
+                .then(() => {
+                    game.eqrmss._loadStatus.tradeskills = true;
+                    console.log(`EQRMSS | Tradeskills ready: ${TradeskillLoader.recipes.length} recipes`);
+                })
+                .catch(e => console.error("Tradeskill load failed", e));
         }
     } catch (error) { console.error("EQRMSS | Ready failed", error); }
 });
