@@ -19,6 +19,7 @@ import {
     LIBRARY_FOLDER_NAME,
     buildLibrary
 } from "./library-content.js";
+import { fetchBestiary } from "../data/data-service.js";
 
 let _rebuilding = false;
 
@@ -54,20 +55,11 @@ async function collectCreatures() {
     try {
         const svcBase = game?.settings?.get("eqrmss", "dataServiceUrl") || "";
         if (svcBase) {
-            const base = String(svcBase).replace(/\/+$/, "");
-            const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 8000);
-            const r = await fetch(`${base}/api/v1/bestiary`, { signal: ctrl.signal });
-            clearTimeout(timer);
-            if (r.ok) {
-                const data = await r.json();
-                if (data && typeof data === "object" && !Array.isArray(data)) {
-                    const entries = Object.entries(data)
-                        .map(([slug, doc]) => ({ slug, doc: doc?.payload ?? doc }))
-                        .filter(e => e.doc && typeof e.doc === "object" && e.doc.name);
-                    if (entries.length) return entries;
-                }
-            }
+            const data = await fetchBestiary(svcBase);
+            const entries = Object.entries(data)
+                .map(([slug, doc]) => ({ slug, doc: doc?.payload ?? doc }))
+                .filter(e => e.doc && typeof e.doc === "object" && e.doc.name);
+            if (entries.length) return entries;
         }
     } catch (err) {
         console.warn(`EQRMSS | Library | bestiary service unavailable (${err.message}); using bundled creature files`);

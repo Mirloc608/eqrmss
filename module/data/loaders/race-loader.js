@@ -3,6 +3,8 @@
  * Wizard fails because race data missing
  * Structure: races/barbarian/barbarian.json or races/barbarian.json
  */
+import { fetchBestiary } from "../data-service.js";
+
 const RACES = {};
 let INDEX = null;
 
@@ -107,14 +109,7 @@ async function loadRaces() {
         try {
             const svcBase = game?.settings?.get("eqrmss", "dataServiceUrl") || "";
             if (svcBase) {
-                const base = String(svcBase).replace(/\/+$/, "");
-                const ctrl = new AbortController();
-                const timer = setTimeout(() => ctrl.abort(), 8000);
-                const r = await fetch(`${base}/api/v1/bestiary`, { signal: ctrl.signal });
-                clearTimeout(timer);
-                if (!r.ok) throw new Error(`HTTP ${r.status}`);
-                const data = await r.json();
-                if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("unexpected bestiary shape");
+                const data = await fetchBestiary(svcBase);
                 let added = 0;
                 for (const [key, json] of Object.entries(data)) {
                     if (json && !RACES[key]) { RACES[key] = json; added++; }
