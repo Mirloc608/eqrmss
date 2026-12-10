@@ -88,6 +88,74 @@ import "./module/data/stats/rmss-progression-engine.js";
 
 import { initializeSkillEngine } from "./module/utils/skills/index.js";
 
+
+// ---------- Boot timing instrumentation (Stage 1, 2026-12-10) ----------
+// performance.now() is ms since navigation start, so absolute marks also
+// show how long Foundry/world-payload took BEFORE this script evaluated.
+// Loader durations are wall time per loader (they overlap in parallel);
+// marks are sequential segment boundaries. Report prints at end of the
+// ready pipeline and is re-printable via game.eqrmss.bootReport().
+const _bootMarks = [];
+const _bootLoaders = [];
+function _bootMark(label) {
+    _bootMarks.push({ label, t: performance.now() });
+}
+async function _bootTimed(label, fn) {
+    const start = performance.now();
+    try { return await fn(); }
+    finally { _bootLoaders.push({ label, ms: performance.now() - start }); }
+}
+function _bootWrapLoader(label, loader) {
+    if (!loader || typeof loader.load !== 'function' || loader._bootWrapped) return;
+    const orig = loader.load.bind(loader);
+    loader.load = (...args) => _bootTimed(label, () => orig(...args));
+    loader._bootWrapped = true;
+}
+function _bootReport() {
+    const rows = [];
+    for (let i = 1; i < _bootMarks.length; i++) {
+        rows.push({ segment: `${_bootMarks[i - 1].label} -> ${_bootMarks[i].label}`,
+                    ms: Math.round(_bootMarks[i].t - _bootMarks[i - 1].t) });
+    }
+    console.log("EQRMSS | Boot timing: sequential segments (ms since navigation in marks)");
+    console.table(_bootMarks.map(m => ({ mark: m.label, atMs: Math.round(m.t) })));
+    console.table(rows);
+    console.log("EQRMSS | Boot timing: loader wall times (parallel loaders overlap; do not sum)");
+    console.table([..._bootLoaders].sort((a, b) => b.ms - a.ms)
+        .map(l => ({ loader: l.label, ms: Math.round(l.ms) })));
+    // Network truth: transferSize 0 = served from cache; encoded << decoded
+    // = compression is working; encoded ~= decoded = it is not.
+    try {
+        const res = performance.getEntriesByType('resource');
+        const groups = {};
+        for (const r of res) {
+            const key = r.name.includes('/systems/eqrmss/') ? 'eqrmss system files'
+                : r.name.includes('data.dmathome.com') ? 'eqrmss data service'
+                : r.name.includes('/modules/') ? 'modules'
+                : 'other (Foundry core/world)';
+            const g = groups[key] ??= { requests: 0, transferKB: 0, encodedKB: 0, decodedKB: 0, cached: 0 };
+            g.requests++;
+            g.transferKB += (r.transferSize || 0) / 1024;
+            g.encodedKB += (r.encodedBodySize || 0) / 1024;
+            g.decodedKB += (r.decodedBodySize || 0) / 1024;
+            if (!r.transferSize && r.decodedBodySize) g.cached++;
+        }
+        console.log("EQRMSS | Boot timing: network by source (KB)");
+        console.table(Object.entries(groups).map(([source, g]) => ({
+            source, requests: g.requests, cached: g.cached,
+            transferKB: Math.round(g.transferKB),
+            encodedKB: Math.round(g.encodedKB),
+            decodedKB: Math.round(g.decodedKB)
+        })));
+        console.log("EQRMSS | Boot timing: slowest 10 requests");
+        console.table([...res].sort((a, b) => b.duration - a.duration).slice(0, 10)
+            .map(r => ({ ms: Math.round(r.duration),
+                         transferKB: Math.round((r.transferSize || 0) / 1024),
+                         url: r.name.replace(/^https?:\/\/[^/]+/, '') })));
+    } catch (e) { console.warn("EQRMSS | Boot timing: resource summary failed", e); }
+}
+_bootMark("script-eval");
+
 // ---------- Part 2: v4.14 data loader (unchanged) ----------
 console.log("EQRMSS | Initialize Data Loaders v4.14 | Starting - Wizard+Sheet+LazyGeo fix - NO TLA");
 
@@ -146,6 +214,13 @@ async function loadModules() {
     ItemLoader = resolveLoader(ItemModule, 'ItemLoader','EQRMSSItemLoader');
     CapstoneLoader = resolveLoader(CapstoneModule, 'CapstoneLoader','loadCapstones');
     TradeskillLoader = resolveLoader(TradeskillModule, 'TradeskillLoader','EQRMSSRecipeLoader');
+    for (const [label, loader] of [
+        ["abilities", AbilityLoader], ["classes", ClassLoader],
+        ["spells", SpellLoader], ["races", RaceLoader],
+        ["skills", SkillLoader], ["songs", SongLoader],
+        ["aas", AALoader], ["items", ItemLoader],
+        ["tradeskills", TradeskillLoader]
+    ]) _bootWrapLoader(label, loader);
     modulesLoaded = true;
 }
 
@@ -235,7 +310,9 @@ async function manualLoadSkills() {
 
 export async function initializeDataLoaders() {
     console.log("EQRMSS | initializeDataLoaders() v4.14 | Starting");
+    _bootMark("data-loaders-start");
     await loadModules();
+    _bootMark("loader-modules-imported");
     game.eqrmss = game.eqrmss || {};
     game.eqrmss._loadStatus = { classes:false, abilities:false, spells:false, races:false, skills:false, songs:false, aas:false, weapons:false, bows:false, arrows:false, darts:false, hafts:false, metals:false, crossbows:false, armor:false, shields:false, itemEffects:false, accessories:false, transports:false, herbs:false, poisons:false, combatTables:false };
 
@@ -327,7 +404,7 @@ export async function initializeDataLoaders() {
             try {
                 const { loadCapstones } = CapstoneModule;
                 if (typeof loadCapstones === 'function') {
-                    game.eqrmss.capstones = await loadCapstones();
+                    game.eqrmss.capstones = await _bootTimed("capstones", () => loadCapstones());
                     game.eqrmss._loadStatus.capstones = true;
                     console.log(`EQRMSS | Capstones ready: ${Object.keys(game.eqrmss.capstones?.byId || {}).length} capstones`);
                 }
@@ -342,7 +419,7 @@ export async function initializeDataLoaders() {
             try {
                 const { DisciplineLoader } = DisciplineModule;
                 if (DisciplineLoader && typeof DisciplineLoader.load === 'function') {
-                    const discs = await DisciplineLoader.load();
+                    const discs = await _bootTimed("disciplines", () => DisciplineLoader.load());
                     game.eqrmss.disciplines = discs;
                     game.eqrmss._loadStatus.disciplines = true;
                     // Sheet context expects CONFIG.EQRMSS.data.results.disciplines.
@@ -396,6 +473,7 @@ export async function initializeDataLoaders() {
     })());
 
     await Promise.all(_loadTasks);
+    _bootMark("parallel-loaders-done");
 
     if (!game.eqrmss.races) game.eqrmss.races = {};
     if (!game.eqrmss.classes) game.eqrmss.classes = {};
@@ -404,6 +482,7 @@ export async function initializeDataLoaders() {
     if (!game.eqrmss.skills) game.eqrmss.skills = {};
     if (!game.eqrmss.aas) game.eqrmss.aas = { byId: {}, byClass: {}, byCategory: {} };
 
+    _bootMark("seq:weapons");
     // Weapons (template + material + condition composer)
     try {
         const weaponMod = await import('./module/data/weapons/weapon-composer.js');
@@ -422,6 +501,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.weapons = null;
     }
 
+    _bootMark("seq:bows");
     // Bows (wood + string + type + class composer, 2026-10-15)
     try {
         const bowMod = await import('./module/data/fletching/bow-composer.js');
@@ -448,6 +528,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.bows = null;
     }
 
+    _bootMark("seq:arrows");
     // Arrows (head + shaft + fletch + nock composer, 2026-10-15)
     try {
         const arrowMod = await import('./module/data/fletching/arrow-composer.js');
@@ -471,6 +552,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.arrows = null;
     }
 
+    _bootMark("seq:darts");
     // Darts (2026-10-15): single-component thrown weapons
     try {
         const dartRes = await fetch('systems/eqrmss/module/data/fletching/dart-materials.json');
@@ -489,6 +571,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.darts = null;
     }
 
+    _bootMark("seq:hafts");
     // Haft pieces (2026-10-15): wooden hafts/shafts for smiths, usable staves
     try {
         const haftRes = await fetch('systems/eqrmss/module/data/fletching/haft-pieces.json');
@@ -507,6 +590,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.hafts = null;
     }
 
+    _bootMark("seq:metals");
     // Metal tiers (2026-10-15): 5-tier system for smithing, like wood tiers
     try {
         const metalRes = await fetch('systems/eqrmss/module/data/smithing/metals.json');
@@ -526,6 +610,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.metals = null;
     }
 
+    _bootMark("seq:crossbows");
     // Crossbow types (2026-10-15)
     try {
         const xbowRes = await fetch('systems/eqrmss/module/data/fletching/crossbow-types.json');
@@ -544,6 +629,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.crossbows = null;
     }
 
+    _bootMark("seq:armor");
     // Armor (location + category + material + condition composer)
     try {
         const armorMod = await import('./module/data/armor/armor-composer.js');
@@ -563,6 +649,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.armor = null;
     }
 
+    _bootMark("seq:shields");
     // Shields (template + material + condition composer; DB not AT)
     try {
         const shieldMod = await import('./module/data/shields/shield-composer.js');
@@ -579,6 +666,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.shields = null;
     }
 
+    _bootMark("seq:item-effects");
     // Item effects (proc / worn / triggered catalog + engines).
     // Separate from spells: procs borrow no spell entry and reference no spell id.
     try {
@@ -603,6 +691,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.itemEffects = null;
     }
 
+    _bootMark("seq:reference-charts");
     // Reference charts: accessories, transport, herbs, poisons (plain data, no composer)
     const refCharts = [
         ["accessories", "items/accessories.json"],
@@ -622,6 +711,7 @@ export async function initializeDataLoaders() {
         }
     }
 
+    _bootMark("seq:combat-tables");
     // Combat tables: weapon attack tables + critical tables + weapon fumble table (plain data, no composer)
     try {
         const [wtR, ctR, fbR] = await Promise.all([
@@ -641,6 +731,7 @@ export async function initializeDataLoaders() {
         game.eqrmss.combatTables = null;
     }
 
+    _bootMark("seq:combat-rolls");
     // Combat rolls: Arms Law attack resolution (RMSS §6.2–6.4) and
     // initiative determination (RMSS §6.1).
     try {
@@ -689,6 +780,7 @@ export async function initializeDataLoaders() {
     game.eqrmss.data.poisons = game.eqrmss.poisons;
     game.eqrmss.data.combatTables = game.eqrmss.combatTables;
 
+    _bootMark("data-loaders-complete");
     console.log("EQRMSS | initializeDataLoaders() v4.14 complete", game.eqrmss._loadStatus);
     Hooks.callAll("eqrmss:dataLoadersReady", game.eqrmss);
     setTimeout(() => Hooks.callAll("eqrmss:dataLoadersReady", game.eqrmss), 500);
@@ -713,6 +805,7 @@ export default { initializeDataLoaders, initializeEQRMSSDataLoaders: initializeD
 
 // ---------- Part 3: init/ready pipeline ----------
 Hooks.once("init", async function () {
+    _bootMark("init-start");
     console.log("EQRMSS v4.15 | Initializing");
     try {
         registerEQRMSSSettings();
@@ -720,11 +813,13 @@ Hooks.once("init", async function () {
         await loadEQRMSSTemplates();
         registerEQRMSSDataLoaders();
         registerEQRMSSHooks();
+        _bootMark("init-complete");
         console.log("EQRMSS v4.15 | Init complete");
     } catch (error) { console.error("EQRMSS | Initialization failed", error); }
 });
 
 Hooks.once("ready", async function () {
+    _bootMark("ready-start");
     console.log("EQRMSS v4.15 | Starting ready pipeline");
     try {
         await initializeDataLoaders();
@@ -771,6 +866,11 @@ Hooks.once("ready", async function () {
             game.eqrmss.isBeastlord = isBeastlord;
         } catch (e) { console.warn("EQRMSS | Summon Warder API registration failed", e); }
 
+        _bootMark("ready-complete");
+        game.eqrmss.bootReport = _bootReport;
+        game.eqrmss.bootMarks = _bootMarks;
+        game.eqrmss.bootLoaders = _bootLoaders;
         console.log("EQRMSS v4.15 | Ready - Wizard:", !!globalThis.EQRMSSCharacterCreationWizard, "Races:", Object.keys(game.eqrmss?.races||{}).length);
+        _bootReport();
     } catch (error) { console.error("EQRMSS | Ready failed", error); }
 });
