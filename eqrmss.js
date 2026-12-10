@@ -226,7 +226,7 @@ async function loadModules() {
         ["abilities", AbilityLoader], ["classes", ClassLoader],
         ["spells", SpellLoader], ["races", RaceLoader],
         ["skills", SkillLoader], ["songs", SongLoader],
-        ["aas", AALoader], ["items", ItemLoader],
+        ["items", ItemLoader],
         ["tradeskills", TradeskillLoader]
     ]) _bootWrapLoader(label, loader);
     modulesLoaded = true;
@@ -322,6 +322,9 @@ export async function initializeDataLoaders() {
     await loadModules();
     _bootMark("loader-modules-imported");
     game.eqrmss = game.eqrmss || {};
+    // Stage 5: AAs load deferred past ready; publish the readiness
+    // promise now so consumers can await it whenever they run.
+    if (AALoader && typeof AALoader.ensureReady === 'function') AALoader.ensureReady();
     game.eqrmss._loadStatus = { classes:false, abilities:false, spells:false, races:false, skills:false, songs:false, aas:false, weapons:false, bows:false, arrows:false, darts:false, hafts:false, metals:false, crossbows:false, armor:false, shields:false, itemEffects:false, accessories:false, transports:false, herbs:false, poisons:false, combatTables:false };
 
     // Parallel loader boot (2026-10-14): independent loaders run concurrently.
@@ -372,15 +375,9 @@ export async function initializeDataLoaders() {
         }
     })());
 
-    _loadTasks.push((async () => {
-        if (AALoader) {
-            try {
-                if (typeof AALoader.load === 'function') await AALoader.load();
-                game.eqrmss._loadStatus.aas = true;
-                console.log(`EQRMSS | AAs ready: ${Object.keys(game.eqrmss.aas?.byId || {}).length} AAs`);
-            } catch (e) { console.error("AA load failed", e); }
-        }
-    })());
+    // Stage 5: AA load is deferred past ready (see ready pipeline) -
+    // no boot consumer needs the catalog, and it was the parallel
+    // gate at ~1.6s. game.eqrmss.aasReady resolves when it lands.
 
     _loadTasks.push((async () => {
         if (ItemLoader) {
@@ -916,5 +913,17 @@ Hooks.once("ready", async function () {
         game.eqrmss.bootLoaders = _bootLoaders;
         console.log("EQRMSS v4.15 | Ready - Wizard:", !!globalThis.EQRMSSCharacterCreationWizard, "Races:", Object.keys(game.eqrmss?.races||{}).length);
         _bootReport();
+        // Stage 5: start the deferred AA load now that ready is done.
+        // Idle-scheduled inside the loader (500ms timeout cap); the
+        // boot loader table gains an "aas (deferred)" row on re-print
+        // via game.eqrmss.bootReport().
+        if (AALoader && typeof AALoader.loadDeferred === 'function') {
+            _bootTimed("aas (deferred)", () => AALoader.loadDeferred())
+                .then(() => {
+                    game.eqrmss._loadStatus.aas = true;
+                    console.log(`EQRMSS | AAs ready: ${Object.keys(game.eqrmss.aas?.byId || {}).length} AAs`);
+                })
+                .catch(e => console.error("AA load failed", e));
+        }
     } catch (error) { console.error("EQRMSS | Ready failed", error); }
 });

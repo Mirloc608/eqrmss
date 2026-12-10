@@ -272,6 +272,9 @@ export class EQRMSSAAAdvancement {
      */
     static async autoGrantRanks(actor) {
         if (!actor) return [];
+        // Stage 5: AA catalog is deferred past ready; wait for it so a
+        // level-up in the first seconds cannot silently grant nothing.
+        try { await game?.eqrmss?.aasReady; } catch (e) { /* fail-soft */ }
         const level = this.getLevel(actor);
         const state = this.getAAState(actor);
         const granted = [];
@@ -343,6 +346,8 @@ export class EQRMSSAAAdvancement {
      */
     static async purchaseRank(actor, aaId) {
         if (!actor) return { ok: false, reason: "No actor." };
+        // Stage 5: wait for the deferred AA catalog (see autoGrantRanks).
+        try { await game?.eqrmss?.aasReady; } catch (e) { /* fail-soft */ }
 
         const def = this.getAADef(aaId);
         if (!def) {

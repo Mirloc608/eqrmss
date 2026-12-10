@@ -401,6 +401,10 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
         // ------------------------------------------------------------
         // AA Advancement Context
         // ------------------------------------------------------------
+        // Stage 5: AA catalog loads deferred past ready; if this sheet
+        // opened before it landed, wait for it (resolves immediately
+        // once loaded, and never rejects).
+        try { await game?.eqrmss?.aasReady; } catch (e) { /* fail-soft: empty AA tab */ }
         const aaState = EQRMSSAAAdvancement.getAAState(actor);
         const aaContext = {
             points: aaState.points,
