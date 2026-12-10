@@ -124,17 +124,24 @@ export const EQRMSSAALoader = {
                 console.warn("EQRMSS | AA Loader | expansion manager unavailable, gating disabled");
             }
 
-            // Load 19 consolidated files directly (2026-10-19)
-            const loadConsolidated = async (name) => {
+            // Load 19 consolidated files directly (2026-10-19).
+            // Stage 4: fetch in parallel (cap 8), process in AA_FILES order
+            // so duplicate-id keep-first and byClass/byCategory ordering are
+            // deterministic instead of fetch-completion order.
+            const fetchedFiles = await mapLimit(AA_FILES, 8, async (name) => {
                 const file = `${AA_BASE_PATH}/${name}.json`;
-                let arr;
-                try { arr = await fetchJson(file); }
-                catch (err) {
+                try { return { file, arr: await fetchJson(file) }; }
+                catch (err) { return { file, err }; }
+            });
+            for (const fetchedFile of fetchedFiles) {
+                if (!fetchedFile) { invalid++; continue; }
+                const { file, arr, err } = fetchedFile;
+                if (err) {
                     console.warn(`EQRMSS | AA Loader | cannot fetch ${file}`, err.message);
                     invalid++;
-                    return;
+                    continue;
                 }
-                if (!Array.isArray(arr)) { invalid++; return; }
+                if (!Array.isArray(arr)) { invalid++; continue; }
                 for (const j of arr) {
                     scanned++;
                     if (!isValidAA(j)) { invalid++; continue; }
@@ -152,8 +159,7 @@ export const EQRMSSAALoader = {
                     if (classes.length === 0) { (byClass.all = byClass.all || []).push(j); }
                     else { for (const cl of classes) { (byClass[cl] = byClass[cl] || []).push(j); } }
                 }
-            };
-            await mapLimit(AA_FILES, 5, loadConsolidated);
+            }
         } catch (err) {
             console.error("EQRMSS | AA Loader | failed", err);
         }

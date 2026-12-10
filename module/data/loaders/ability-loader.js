@@ -3,6 +3,23 @@
  */
 const ABILITIES = {};
 
+/* Parallel fetch helper (Stage 4 boot streamlining, 2026-12-10):
+   concurrency-limited map preserving input order in results, so callers
+   can fetch in parallel but store/process in the original order. */
+async function mapLimit(items, limit, fn) {
+    const results = new Array(items.length);
+    let idx = 0;
+    async function worker() {
+        while (idx < items.length) {
+            const i = idx++;
+            try { results[i] = await fn(items[i], i); }
+            catch { results[i] = null; }
+        }
+    }
+    await Promise.all(Array(Math.min(limit, items.length)).fill().map(() => worker()));
+    return results;
+}
+
 async function fetchAndParse(path) {
     try {
         const resp = await fetch(path);
@@ -57,37 +74,50 @@ async function loadAbilities() {
         catch { console.log("EQRMSS | Ability Loader | No abilities folder - skipping"); console.log("EQRMSS | Loaded 0 abilities"); return ABILITIES; }
         
         let total = 0;
-        for (const dir of baseBrowse.dirs) {
+        // Stage 4: browse class dirs in parallel (cap 8), fetch ability
+        // files in parallel (cap 12), but store in the exact original
+        // order: per dir, its files then its subdirs' files, dirs in
+        // browse order. Failed browse/fetch = skipped, as before.
+        const classDirs = baseBrowse.dirs.filter(d => !d.split('/').pop().startsWith('.'));
+        const dirFiles = await mapLimit(classDirs, 8, async (dir) => {
             const classId = dir.split('/').pop();
-            if (classId.startsWith('.')) continue;
+            const files = [];
             try {
                 const subBrowse = await FilePickerImpl.browse("data", dir);
-                for (const file of subBrowse.files) {
-                    if (!file.endsWith('.json')) continue;
-                    const data = await fetchAndParse(file);
-                    if (!data) continue;
-                    total += storeAbilities(classId, data, file);
-                }
-                for (const subDir of subBrowse.dirs) {
+                for (const file of subBrowse.files) if (file.endsWith('.json')) files.push(file);
+                const subResults = await mapLimit(subBrowse.dirs, 8, async (subDir) => {
                     try {
                         const subSubBrowse = await FilePickerImpl.browse("data", subDir);
-                        for (const file of subSubBrowse.files) {
-                            if (!file.endsWith('.json')) continue;
-                            const data = await fetchAndParse(file);
-                            if (!data) continue;
-                            total += storeAbilities(classId, data, file);
-                        }
-                    } catch {}
-                }
-            } catch {}
+                        return subSubBrowse.files.filter(f => f.endsWith('.json'));
+                    } catch { return []; }
+                });
+                for (const subFiles of subResults) if (subFiles) files.push(...subFiles);
+            } catch { return { classId, files: [] }; }
+            return { classId, files };
+        });
+        const fetchTasks = [];
+        for (const entry of dirFiles) {
+            if (!entry) continue;
+            for (const file of entry.files) fetchTasks.push({ classId: entry.classId, file });
         }
+        const fetched = await mapLimit(fetchTasks, 12, t => fetchAndParse(t.file));
+        for (let i = 0; i < fetchTasks.length; i++) {
+            if (!fetched[i]) continue;
+            total += storeAbilities(fetchTasks[i].classId, fetched[i], fetchTasks[i].file);
+        }
+        // Flat files after dirs (skip classes already loaded), fetched in
+        // parallel, stored in browse order.
+        const flatTasks = [];
         for (const file of baseBrowse.files) {
             if (!file.endsWith('.json')) continue;
             const classId = file.split('/').pop().replace('.json','');
             if (ABILITIES[classId]) continue;
-            const data = await fetchAndParse(file);
-            if (!data) continue;
-            total += storeAbilities(classId, data, file);
+            flatTasks.push({ classId, file });
+        }
+        const flatFetched = await mapLimit(flatTasks, 12, t => fetchAndParse(t.file));
+        for (let i = 0; i < flatTasks.length; i++) {
+            if (!flatFetched[i]) continue;
+            total += storeAbilities(flatTasks[i].classId, flatFetched[i], flatTasks[i].file);
         }
         console.log(`EQRMSS | Ability Loader | Loaded ${total} abilities across ${Object.keys(ABILITIES).length} classes`, Object.keys(ABILITIES));
         game.eqrmss = game.eqrmss || {};

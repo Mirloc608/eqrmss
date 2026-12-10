@@ -154,6 +154,7 @@ function _bootReport() {
                          url: r.name.replace(/^https?:\/\/[^/]+/, '') })));
     } catch (e) { console.warn("EQRMSS | Boot timing: resource summary failed", e); }
 }
+try { performance.setResourceTimingBufferSize(1000); } catch (e) { /* Stage 1.1: older engines */ }
 _bootMark("script-eval");
 
 // ---------- Part 2: v4.14 data loader (unchanged) ----------
@@ -193,17 +194,24 @@ function resolveLoader(mod, ...names) {
 async function loadModules() {
     if (modulesLoaded) return;
     console.log("EQRMSS | Data Loaders | Loading loader modules...");
-    AbilityModule = await tryImport(['./module/data/loaders/ability-loader.js']);
-    ClassModule = await tryImport(['./module/data/loaders/class-loader.js']);
-    SpellModule = await tryImport(['./module/data/loaders/spell-loader.js']);
-    RaceModule = await tryImport(['./module/data/loaders/race-loader.js']);
-    SkillModule = await tryImport(['./module/data/skills/skill-loader.js', './module/data/loaders/skill-loader.js']);
-    SongModule = await tryImport(['./module/data/loaders/song-loader.js']);
-    AAModule = await tryImport(['./module/data/loaders/aa-loader.js']);
-    ItemModule = await tryImport(['./module/data/loaders/item-loader.js']);
-    CapstoneModule = await tryImport(['./module/data/loaders/capstone-loader.js']);
-    DisciplineModule = await tryImport(['./module/data/loaders/discipline-loader.js']);
-    TradeskillModule = await tryImport(['./module/data/loaders/tradeskill-loader.js']);
+    // Stage 4: loader modules imported in parallel; assignment and loader
+    // resolution below stay in the original order. tryImport's per-module
+    // fallback path order is unchanged.
+    [AbilityModule, ClassModule, SpellModule, RaceModule, SkillModule,
+     SongModule, AAModule, ItemModule, CapstoneModule, DisciplineModule,
+     TradeskillModule] = await Promise.all([
+        tryImport(['./module/data/loaders/ability-loader.js']),
+        tryImport(['./module/data/loaders/class-loader.js']),
+        tryImport(['./module/data/loaders/spell-loader.js']),
+        tryImport(['./module/data/loaders/race-loader.js']),
+        tryImport(['./module/data/skills/skill-loader.js', './module/data/loaders/skill-loader.js']),
+        tryImport(['./module/data/loaders/song-loader.js']),
+        tryImport(['./module/data/loaders/aa-loader.js']),
+        tryImport(['./module/data/loaders/item-loader.js']),
+        tryImport(['./module/data/loaders/capstone-loader.js']),
+        tryImport(['./module/data/loaders/discipline-loader.js']),
+        tryImport(['./module/data/loaders/tradeskill-loader.js'])
+    ]);
     AbilityLoader = resolveLoader(AbilityModule, 'AbilityLoader','EQRMSSAbilityLoader','EQRMSS_ABILITY_LOADER');
     ClassLoader = resolveLoader(ClassModule, 'ClassLoader','EQRMSSClassLoader','EQRMSS_CLASS_LOADER');
     SpellLoader = resolveLoader(SpellModule, 'SpellLoader','EQRMSSSpellLoader','EQRMSS_SPELL_LOADER');
@@ -384,19 +392,23 @@ export async function initializeDataLoaders() {
         }
     })());
 
-    // Tradeskill Recipes (2026-10-14)
-    if (TradeskillLoader) {
-        try {
-            if (typeof TradeskillLoader.load === 'function') await TradeskillLoader.load();
-            game.eqrmss.tradeskills = {
-                recipes: TradeskillLoader.recipes,
-                byId: TradeskillLoader.byId,
-                bySkill: TradeskillLoader.bySkill
-            };
-            game.eqrmss._loadStatus.tradeskills = true;
-            console.log(`EQRMSS | Tradeskills ready: ${TradeskillLoader.recipes.length} recipes`);
-        } catch (e) { console.error("Tradeskill load failed", e); }
-    }
+    // Tradeskill Recipes (2026-10-14). Stage 4: runs as a parallel task;
+    // previously awaited inline, which delayed starting the capstone /
+    // discipline / spell / skill / song tasks pushed after it.
+    _loadTasks.push((async () => {
+        if (TradeskillLoader) {
+            try {
+                if (typeof TradeskillLoader.load === 'function') await TradeskillLoader.load();
+                game.eqrmss.tradeskills = {
+                    recipes: TradeskillLoader.recipes,
+                    byId: TradeskillLoader.byId,
+                    bySkill: TradeskillLoader.bySkill
+                };
+                game.eqrmss._loadStatus.tradeskills = true;
+                console.log(`EQRMSS | Tradeskills ready: ${TradeskillLoader.recipes.length} recipes`);
+            } catch (e) { console.error("Tradeskill load failed", e); }
+        }
+    })());
 
     // Era Capstones (2026-10-09)
     _loadTasks.push((async () => {
@@ -482,6 +494,13 @@ export async function initializeDataLoaders() {
     if (!game.eqrmss.skills) game.eqrmss.skills = {};
     if (!game.eqrmss.aas) game.eqrmss.aas = { byId: {}, byClass: {}, byCategory: {} };
 
+    // Stage 4: composer/table blocks run in parallel. Each writes only its
+    // own game.eqrmss key and imports its own module (shared imports are
+    // stateless utils); none reads another block's output. Combat rolls
+    // stay after this block: they import the combat subsystem, whose
+    // import-time reads are not obviously independent of combat tables.
+    const _seqTasks = [];
+    _seqTasks.push((async () => {
     _bootMark("seq:weapons");
     // Weapons (template + material + condition composer)
     try {
@@ -501,6 +520,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.weapons = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:bows");
     // Bows (wood + string + type + class composer, 2026-10-15)
     try {
@@ -528,6 +549,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.bows = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:arrows");
     // Arrows (head + shaft + fletch + nock composer, 2026-10-15)
     try {
@@ -552,6 +575,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.arrows = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:darts");
     // Darts (2026-10-15): single-component thrown weapons
     try {
@@ -571,6 +596,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.darts = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:hafts");
     // Haft pieces (2026-10-15): wooden hafts/shafts for smiths, usable staves
     try {
@@ -590,6 +617,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.hafts = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:metals");
     // Metal tiers (2026-10-15): 5-tier system for smithing, like wood tiers
     try {
@@ -610,6 +639,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.metals = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:crossbows");
     // Crossbow types (2026-10-15)
     try {
@@ -629,6 +660,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.crossbows = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:armor");
     // Armor (location + category + material + condition composer)
     try {
@@ -649,6 +682,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.armor = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:shields");
     // Shields (template + material + condition composer; DB not AT)
     try {
@@ -666,6 +701,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.shields = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:item-effects");
     // Item effects (proc / worn / triggered catalog + engines).
     // Separate from spells: procs borrow no spell entry and reference no spell id.
@@ -691,6 +728,8 @@ export async function initializeDataLoaders() {
         game.eqrmss.itemEffects = null;
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:reference-charts");
     // Reference charts: accessories, transport, herbs, poisons (plain data, no composer)
     const refCharts = [
@@ -711,6 +750,8 @@ export async function initializeDataLoaders() {
         }
     }
 
+    })());
+    _seqTasks.push((async () => {
     _bootMark("seq:combat-tables");
     // Combat tables: weapon attack tables + critical tables + weapon fumble table (plain data, no composer)
     try {
@@ -731,6 +772,9 @@ export async function initializeDataLoaders() {
         game.eqrmss.combatTables = null;
     }
 
+    })());
+    await Promise.all(_seqTasks);
+    _bootMark("seq-blocks-done");
     _bootMark("seq:combat-rolls");
     // Combat rolls: Arms Law attack resolution (RMSS §6.2–6.4) and
     // initiative determination (RMSS §6.1).

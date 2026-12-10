@@ -13,6 +13,23 @@
 
 const CAPSTONE_BASE_PATH = "systems/eqrmss/module/data/capstones";
 
+/* Parallel fetch helper (Stage 4 boot streamlining, 2026-12-10):
+   concurrency-limited map preserving input order in results, so callers
+   can fetch in parallel but store/process in the original order. */
+async function mapLimit(items, limit, fn) {
+    const results = new Array(items.length);
+    let idx = 0;
+    async function worker() {
+        while (idx < items.length) {
+            const i = idx++;
+            try { results[i] = await fn(items[i], i); }
+            catch { results[i] = null; }
+        }
+    }
+    await Promise.all(Array(Math.min(limit, items.length)).fill().map(() => worker()));
+    return results;
+}
+
 function isValidCapstone(j) {
     if (!j || typeof j !== "object") return false;
     if (typeof j.id !== "string" || !j.id) return false;
@@ -28,8 +45,23 @@ export async function loadCapstones() {
     const byClass = {};
 
     try {
-        // Load index
-        const indexResp = await fetch(`${CAPSTONE_BASE_PATH}/index.json`);
+        // Stage 4: index and icon map fetched in parallel; level files
+        // fetched in parallel (cap 8), processed in index level order.
+        // Capstone icons (2026-10-11): a missing/unreadable map is
+        // non-fatal: capstones load without icons.
+        const [indexResp, iconMap] = await Promise.all([
+            fetch(`${CAPSTONE_BASE_PATH}/index.json`),
+            (async () => {
+                try {
+                    const iconResponse = await fetch(`${CAPSTONE_BASE_PATH}/icon-map.json`);
+                    if (iconResponse.ok) return await iconResponse.json();
+                    console.warn("EQRMSS | Capstone Loader | icon map missing", iconResponse.status);
+                } catch (error) {
+                    console.warn("EQRMSS | Capstone Loader | icon map failed to load", error);
+                }
+                return {};
+            })()
+        ]);
         if (!indexResp.ok) {
             console.warn("EQRMSS | Capstone Loader | index.json not found, skipping");
             return { byId, byLevel, byClass };
@@ -37,24 +69,21 @@ export async function loadCapstones() {
         const index = await indexResp.json();
         const levels = index.levels || [];
 
-        // Capstone icons (2026-10-11): capstone id -> icon path lookup.
-        // Mirrors the discipline icon wiring; a missing/unreadable map is
-        // non-fatal: capstones load without icons.
-        let iconMap = {};
-        try {
-            const iconResponse = await fetch(`${CAPSTONE_BASE_PATH}/icon-map.json`);
-            if (iconResponse.ok) iconMap = await iconResponse.json();
-            else console.warn("EQRMSS | Capstone Loader | icon map missing", iconResponse.status);
-        } catch (error) {
-            console.warn("EQRMSS | Capstone Loader | icon map failed to load", error);
-        }
-
-        // Load each level file
-        for (const lvl of levels) {
+        const levelResults = await mapLimit(levels, 8, async (lvl) => {
             try {
                 const resp = await fetch(`${CAPSTONE_BASE_PATH}/${lvl}.json`);
-                if (!resp.ok) continue;
-                const data = await resp.json();
+                if (!resp.ok) return { lvl, skip: true };
+                return { lvl, data: await resp.json() };
+            } catch (err) {
+                return { lvl, err };
+            }
+        });
+        for (const levelResult of levelResults) {
+            if (!levelResult || levelResult.skip) continue;
+            const lvl = levelResult.lvl;
+            try {
+                if (levelResult.err) throw levelResult.err;
+                const data = levelResult.data;
                 const capstones = data.capstones || [];
 
                 byLevel[lvl] = [];
