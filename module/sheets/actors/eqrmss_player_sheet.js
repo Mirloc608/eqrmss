@@ -439,10 +439,13 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
             proficiency: system.attributes?.proficiency?.value || 0,
             resistance: calcResistance,
             wealth: {
-                pp: system.wealth?.pp ?? 0,
-                gp: system.wealth?.gp ?? 0,
-                sp: system.wealth?.sp ?? 0,
-                cp: system.wealth?.cp ?? 0
+                // Coins are whole numbers. Floor (never round) so any
+                // legacy fractional residue displays as whole coins:
+                // 3.8999... cp is 3 cp, not 4.
+                pp: Math.floor(Number(system.wealth?.pp) || 0),
+                gp: Math.floor(Number(system.wealth?.gp) || 0),
+                sp: Math.floor(Number(system.wealth?.sp) || 0),
+                cp: Math.floor(Number(system.wealth?.cp) || 0)
             }
         };
 

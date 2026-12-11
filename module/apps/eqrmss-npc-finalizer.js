@@ -674,16 +674,16 @@ export class EQRMSSNPCFinalizer {
 
       // Starting money: roll the kit's cp die (no wizard Equipment step).
       const money = kit.money ?? {};
-      const gp = Number(money.gp) || 0;
+      const gp = Math.floor(Number(money.gp) || 0);
       let cp = 0;
       if (typeof money.cp === "string" && money.cp.includes("d")) {
         try { cp = (await new Roll(money.cp).evaluate()).total ?? 0; }
         catch { cp = 0; }
       } else {
-        cp = Number(money.cp) || 0;
+        cp = Math.floor(Number(money.cp) || 0);
       }
       await actor.update({
-        "system.wealth": { pp: Number(money.pp) || 0, gp, sp: 0, cp }
+        "system.wealth": { pp: Math.floor(Number(money.pp) || 0), gp, sp: 0, cp }
       });
     } catch (error) {
       console.warn("EQRMSS | NPC build | starter kit grant failed (non-blocking)", error);

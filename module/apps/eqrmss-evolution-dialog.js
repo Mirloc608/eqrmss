@@ -40,12 +40,16 @@ const WEALTH_RATES = { pp: 1000, gp: 100, sp: 10, cp: 1 }; // in cp
 
 function wealthCp(actor) {
     const w = actor?.system?.wealth ?? {};
-    return (Number(w.pp) || 0) * WEALTH_RATES.pp + (Number(w.gp) || 0) * WEALTH_RATES.gp
-        + (Number(w.sp) || 0) * WEALTH_RATES.sp + (Number(w.cp) || 0) * WEALTH_RATES.cp;
+    // Floor each denomination: coins are whole, and any legacy
+    // fractional residue (3.8999... cp) counts as 3, never 4.
+    return Math.floor(Number(w.pp) || 0) * WEALTH_RATES.pp
+        + Math.floor(Number(w.gp) || 0) * WEALTH_RATES.gp
+        + Math.floor(Number(w.sp) || 0) * WEALTH_RATES.sp
+        + Math.floor(Number(w.cp) || 0) * WEALTH_RATES.cp;
 }
 
 function wealthBreakdown(totalCp) {
-    let rem = Math.max(0, Math.round(totalCp));
+    let rem = Math.max(0, Math.floor(totalCp));
     const pp = Math.floor(rem / 1000); rem -= pp * 1000;
     const gp = Math.floor(rem / 100); rem -= gp * 100;
     const sp = Math.floor(rem / 10); rem -= sp * 10;

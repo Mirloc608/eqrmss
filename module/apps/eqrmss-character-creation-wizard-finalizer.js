@@ -698,12 +698,12 @@ export class EQRMSSCharacterCreationWizardFinalizer {
       let gp = 0;
       let cp = 0;
       if (eqMoney?.moneyRolled) {
-        gp = Number(eqMoney.gp) || 0;
-        cp = Number(eqMoney.cp) || 0;
+        gp = Math.floor(Number(eqMoney.gp) || 0);
+        cp = Math.floor(Number(eqMoney.cp) || 0);
         console.log(`EQRMSS | Finalizer | starting money (wizard roll): ${gp} gp + ${cp} cp`);
       } else {
         const money = kit.money ?? {};
-        gp = Number(money.gp) || 0;
+        gp = Math.floor(Number(money.gp) || 0);
         if (typeof money.cp === "string" && money.cp.includes("d")) {
           try {
             cp = (await new Roll(money.cp).evaluate()).total ?? 0;
@@ -711,7 +711,7 @@ export class EQRMSSCharacterCreationWizardFinalizer {
             cp = 0;
           }
         } else {
-          cp = Number(money.cp) || 0;
+          cp = Math.floor(Number(money.cp) || 0);
         }
         console.log(`EQRMSS | Finalizer | starting money: ${gp} gp + ${cp} cp`);
       }
@@ -719,7 +719,7 @@ export class EQRMSSCharacterCreationWizardFinalizer {
       this._startingWealthBp = gp * 100 + cp;
       await actor.update({
         "system.wealth": {
-          pp: Number(kit.money?.pp) || 0,
+          pp: Math.floor(Number(kit.money?.pp) || 0),
           gp,
           sp: 0,
           cp
@@ -855,7 +855,10 @@ export class EQRMSSCharacterCreationWizardFinalizer {
 
       const startBp = this._startingWealthBp
         ?? ((Number(this.state?.equipment?.gp) || 0) * 100 + (Number(this.state?.equipment?.cp) || 0));
-      const remainingBp = Math.max(0, startBp - spentBp);
+      // Costs can price out to fractional bp (tin-piece pricing);
+      // coins are whole, so floor the remainder — 3.8999... cp
+      // left over is 3 cp, never rounded up to 4.
+      const remainingBp = Math.floor(Math.max(0, startBp - spentBp));
       const gp = Math.floor(remainingBp / 100);
       const sp = Math.floor((remainingBp % 100) / 10);
       const cp = remainingBp % 10;
