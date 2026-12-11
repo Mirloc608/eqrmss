@@ -2854,10 +2854,17 @@ button.rank-badge:hover {
 .application.sheet.eqrmss.actor.player .paperdoll {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Each box just under half the paper-doll column width, with
+     only the 6px gutter between the two columns (David,
+     2026-12-11). Explicit calc() widths, not 1fr, so box content
+     can never widen a column past half the doll. */
+  grid-template-columns: calc(50% - 3px) calc(50% - 3px);
   grid-template-rows: repeat(11, minmax(0, auto));
-  gap: 4px;
+  gap: 6px;
+  justify-content: space-between;
   align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
   /* Clip the enlarged background figure at the doll's edges. */
   overflow: hidden;
 }
@@ -2867,23 +2874,35 @@ button.rank-badge:hover {
   position: absolute;
   inset: 0;
   z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
   pointer-events: none;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-figure img {
-  /* Enlarged to the doll's height and faded; the square portrait
-     overflows sideways and is clipped by .paperdoll. */
-  height: 98%;
-  width: auto;
+  /* Fill the whole paper-doll column, faded behind the boxes.
+     Absolutely positioned with inset:0 and object-fit:cover so
+     sizing does not depend on percentage-height resolution
+     inside a flex container (the figure rendered small in the
+     live screenshot after 55a136a4). The square portrait scales
+     to the doll's full height; its sides are cropped. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
   border: none;
   opacity: .3;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-figure svg {
-  height: 98%;
-  width: auto;
+  /* Generic silhouette fallback: same fill-the-column treatment. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
   fill: rgba(95, 74, 47, .32);
   stroke: rgba(95, 74, 47, .75);
   stroke-width: 1.5;
@@ -2896,7 +2915,10 @@ button.rank-badge:hover {
   flex-direction: column;
   gap: 2px;
   min-height: 38px;
-  padding: 3px 5px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 6px;
   border: 1px solid rgba(95, 74, 47, .55);
   border-radius: 5px;
   background: rgba(255, 250, 232, .55);
@@ -2919,20 +2941,26 @@ button.rank-badge:hover {
 .application.sheet.eqrmss.actor.player .paperdoll-slot-label {
   font-family: Georgia, "Times New Roman", serif;
   font-variant: small-caps;
-  letter-spacing: 1px;
-  font-size: 0.68rem;
+  /* Tighter tracking so long labels (SHOULDERS) fit the box
+     whole instead of clipping at its edge. */
+  letter-spacing: .5px;
+  font-size: 0.66rem;
   line-height: 1.1;
+  white-space: nowrap;
   color: #5f4a2f;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-slot-item {
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   line-height: 1.15;
   min-width: 0;
+  max-width: 100%;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-slot-item span {
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
