@@ -458,6 +458,44 @@
       <div class="field-row" style="display: flex; justify-content: space-between;"><label>Gold:</label> <span>{{derived.wealth.gp}}</span></div>
       <div class="field-row" style="display: flex; justify-content: space-between;"><label>Silver:</label> <span>{{derived.wealth.sp}}</span></div>
       <div class="field-row" style="display: flex; justify-content: space-between;"><label>Copper:</label> <span>{{derived.wealth.cp}}</span></div>
+
+      <h4>Paper Doll</h4>
+      <div class="paperdoll">
+        <div class="paperdoll-figure" aria-hidden="true">
+          <svg viewBox="0 0 72 220" role="img">
+            <circle cx="36" cy="18" r="13"></circle>
+            <path d="M28 34 L14 52 L20 96 L26 94 L27 78 L29 128 L24 196 L33 196 L36 140 L39 196 L48 196 L43 128 L45 78 L46 94 L52 96 L58 52 L44 34 Q36 40 28 34 Z"></path>
+          </svg>
+        </div>
+        {{#each paperDoll.slots}}
+          {{#if this.item}}
+          <a class="paperdoll-slot occupied item-open" data-item-id="{{this.item.id}}"
+             title="{{this.item.name}}"
+             style="grid-column: {{this.col}}; grid-row: {{this.row}};">
+            <span class="paperdoll-slot-label">{{this.label}}</span>
+            <span class="paperdoll-slot-item">
+              {{#if this.item.img}}<img src="{{this.item.img}}" alt="">{{/if}}
+              <span>{{this.item.name}}</span>
+            </span>
+          </a>
+          {{else}}
+          <div class="paperdoll-slot empty"
+               style="grid-column: {{this.col}}; grid-row: {{this.row}};">
+            <span class="paperdoll-slot-label">{{this.label}}</span>
+          </div>
+          {{/if}}
+        {{/each}}
+      </div>
+      {{#if paperDoll.extra.length}}
+      <div class="paperdoll-extra">
+        <span class="paperdoll-slot-label">Also equipped</span>
+        {{#each paperDoll.extra}}
+        <a class="paperdoll-extra-item item-open" data-item-id="{{this.id}}" title="{{this.name}}">
+          {{#if this.img}}<img src="{{this.img}}" alt="">{{/if}}<span>{{this.name}}</span>
+        </a>
+        {{/each}}
+      </div>
+      {{/if}}
     </div>
   </div>
 </div>

@@ -4,6 +4,8 @@
 
 import EQRMSSActorSheet from "./eqrmss_actor_sheet.js";
 import { isWorn } from "../../utils/equipment/equipment-utils.js";
+import { EQUIPMENT_SLOTS, normalizeEquipmentSlot } from "../../utils/equipment/equipment-slots.js";
+import { getBandolier } from "../../combat/bandolier.js";
 import { structuralAreasFor, structuralDamageOf, structuralRating } from "../../combat/hit-locations.js";
 import { exhaustionMaxFor } from "../../combat/subdue.js";
 import { progressionManager } from "../../progression/progression-manager.js";
@@ -28,6 +30,107 @@ function filterAACards(html, q) {
         const name = (card.dataset.aaName || "").toLowerCase();
         card.style.display = (!q || name.includes(q)) ? "" : "none";
     });
+}
+
+// ------------------------------------------------------------
+// Paper-doll (Equipment & Wealth tab, under Coins and Wealth).
+// Slot set is the union of the existing definitions: canonical
+// EQUIPMENT_SLOTS (equipment-slots.js), armor locations face /
+// waist (module/data/armor/locations.json), and jewelry charm
+// (JEWELRY_LOCATIONS in eqrmss_jewelry_sheet.js). Primary /
+// secondary are aliases of mainhand / offhand, not extra boxes.
+// Layout is [slot, fallback label, grid column, grid row]; the
+// silhouette occupies column 2, slots flank it in columns 1/3.
+// ------------------------------------------------------------
+const PAPERDOLL_LAYOUT = [
+    ["ear1", "Ear 1", 1, 1], ["ear2", "Ear 2", 3, 1],
+    ["head", "Head", 1, 2], ["face", "Face", 3, 2],
+    ["neck", "Neck", 1, 3], ["shoulders", "Shoulders", 3, 3],
+    ["back", "Back", 1, 4], ["chest", "Chest", 3, 4],
+    ["arms", "Arms", 1, 5], ["wrist1", "Wrist 1", 3, 5],
+    ["wrist2", "Wrist 2", 1, 6], ["hands", "Hands", 3, 6],
+    ["finger1", "Finger 1", 1, 7], ["finger2", "Finger 2", 3, 7],
+    ["waist", "Waist", 1, 8], ["charm", "Charm", 3, 8],
+    ["legs", "Legs", 1, 9], ["feet", "Feet", 3, 9],
+    ["mainhand", "Main Hand", 1, 10], ["offhand", "Off Hand", 3, 10],
+    ["ranged", "Ranged", 1, 11]
+];
+
+function buildPaperDoll(actor) {
+    const slots = PAPERDOLL_LAYOUT.map(([key, fallback, col, row]) => ({
+        key,
+        label: (key === "ear1" || key === "ear2" || key === "finger1" || key === "finger2"
+            || key === "wrist1" || key === "wrist2")
+            ? fallback
+            : (EQUIPMENT_SLOTS[key]?.label ?? fallback),
+        col, row, item: null
+    }));
+    const byKey = new Map(slots.map(s => [s.key, s]));
+    const extra = [];
+
+    // Wielded weapons come from the bandolier's current set
+    // (left = main hand, right = off hand) when assigned.
+    let bandolierHands = {};
+    try {
+        const b = getBandolier(actor);
+        const cur = b.sets[b.current] ?? {};
+        if (cur.left) bandolierHands[cur.left] = "mainhand";
+        if (cur.right) bandolierHands[cur.right] = "offhand";
+    } catch (e) { /* bandolier optional: fall back to slot fields */ }
+
+    const place = (item, key) => {
+        const slot = byKey.get(key);
+        if (slot && !slot.item) {
+            slot.item = { id: item.id, name: item.name, img: item.img ?? "" };
+            return true;
+        }
+        return false;
+    };
+
+    for (const item of actor?.items?.contents ?? []) {
+        if (!isWorn(item)) continue;
+        const sys = item.system ?? {};
+        const raw = String(sys.armorLocation ?? sys.jewelryLocation
+            ?? sys.jewelrySlot ?? sys.slot ?? "").trim().toLowerCase();
+
+        if (item.type === "weapon") {
+            if (sys.ammoType) continue; // quiver ammunition, not wielded
+            const key = bandolierHands[item.id]
+                ?? normalizeEquipmentSlot(raw);
+            if (place(item, key)) continue;
+            // Generic "weapon" slot: first free hand, then ranged.
+            if (place(item, "mainhand") || place(item, "offhand")
+                || place(item, "ranged")) continue;
+            extra.push({ id: item.id, name: item.name, img: item.img ?? "" });
+            continue;
+        }
+        if (item.type === "shield") {
+            if (!place(item, "offhand")) {
+                extra.push({ id: item.id, name: item.name, img: item.img ?? "" });
+            }
+            continue;
+        }
+        if (!["armor", "jewelry", "equipment"].includes(item.type)) continue;
+
+        let key = normalizeEquipmentSlot(raw);
+        if (key === "cloak") key = "back";
+        // Singular jewelry/armor locations fill numbered boxes in order.
+        if (key === "ear" || key === "finger" || key === "wrist") {
+            if (place(item, `${key}1`) || place(item, `${key}2`)) continue;
+            extra.push({ id: item.id, name: item.name, img: item.img ?? "" });
+            continue;
+        }
+        if (byKey.has(key)) {
+            if (!place(item, key)) {
+                extra.push({ id: item.id, name: item.name, img: item.img ?? "" });
+            }
+        } else if (raw) {
+            // Worn gear whose slot has no doll box: surface it rather
+            // than hiding equipped equipment.
+            extra.push({ id: item.id, name: item.name, img: item.img ?? "" });
+        }
+    }
+    return { slots, extra };
 }
 
 export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
@@ -481,6 +584,7 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
                 ...progressionData
             },
             aa: aaContext,
+            paperDoll: buildPaperDoll(actor),
             logs: logsContext
         };
     }
