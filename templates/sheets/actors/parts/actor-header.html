@@ -63,7 +63,7 @@
   </style>
 
   <div class="eq-portrait">
-    <img src="{{actor.img}}" data-edit="img" alt="{{actor.name}}">
+    <img src="{{#if headerPortrait.img}}{{headerPortrait.img}}{{else}}{{actor.img}}{{/if}}" data-edit="img" data-portrait-source="{{#if headerPortrait.isToken}}token{{else}}actor{{/if}}" alt="{{actor.name}}">
   </div>
 
   <div class="eq-headmain">

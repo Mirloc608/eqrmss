@@ -209,21 +209,34 @@ export default class EQRMSSActorSheet extends HandlebarsApplicationMixin(Documen
         // ------------------------------------------------------------
         // PORTRAIT PICKER — click the portrait to choose an image
         // (the template carries data-edit="img" but V2 needs the
-        // handler wired explicitly)
+        // handler wired explicitly). The header circle shows the
+        // actor's token image when one is set (top-down icon,
+        // David 2026-12-11), so the picker edits whichever image
+        // is displayed: data-portrait-source="token" updates the
+        // prototype token texture, otherwise actor.img as before.
         // ------------------------------------------------------------
         try {
             const portrait = this.element?.querySelector("[data-edit='img']");
             if (portrait && !portrait.dataset.eqrmssPortraitWired) {
                 portrait.dataset.eqrmssPortraitWired = "1";
                 portrait.style.cursor = "pointer";
-                portrait.title = portrait.title || "Click to change portrait";
+                const isToken = portrait.dataset.portraitSource === "token";
+                portrait.title = isToken
+                    ? "Click to change token image"
+                    : "Click to change portrait";
                 portrait.addEventListener("click", ev => {
                     ev.preventDefault();
                     if (!this.isEditable) return;
                     new foundry.applications.apps.FilePicker.implementation({
                         type: "image",
-                        current: this.actor?.img,
-                        callback: async path => { await this.actor?.update({ img: path }); },
+                        current: isToken
+                            ? this.actor?.prototypeToken?.texture?.src
+                            : this.actor?.img,
+                        callback: async path => {
+                            await this.actor?.update(isToken
+                                ? { "prototypeToken.texture.src": path }
+                                : { img: path });
+                        },
                     }).browse();
                 });
             }

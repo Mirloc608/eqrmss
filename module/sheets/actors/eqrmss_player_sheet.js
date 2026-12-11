@@ -89,6 +89,20 @@ function paperDollFigure(actor) {
     return null;
 }
 
+// Header circle portrait: the actor's token image (David uses
+// top-down tokens, so the circle reads as a top-down icon —
+// ruling 2026-12-11). Falls back to actor.img (the race
+// portrait) when the token texture is unset or still Foundry's
+// default mystery-man, so no sheet shows a placeholder circle.
+function headerPortrait(actor) {
+    const token = actor?.prototypeToken?.texture?.src;
+    if (typeof token === "string" && token.trim()
+        && !token.endsWith("icons/svg/mystery-man.svg")) {
+        return { img: token, isToken: true };
+    }
+    return { img: actor?.img ?? "", isToken: false };
+}
+
 function buildPaperDoll(actor) {
     const slots = PAPERDOLL_LAYOUT.map(([key, fallback, col, row]) => ({
         key,
@@ -621,6 +635,7 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
             },
             aa: aaContext,
             paperDoll: buildPaperDoll(actor),
+            headerPortrait: headerPortrait(actor),
             logs: logsContext
         };
     }
