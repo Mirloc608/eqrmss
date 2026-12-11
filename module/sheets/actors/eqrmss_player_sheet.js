@@ -40,20 +40,21 @@ function filterAACards(html, q) {
 // waist (module/data/armor/locations.json), and jewelry charm
 // (JEWELRY_LOCATIONS in eqrmss_jewelry_sheet.js). Primary /
 // secondary are aliases of mainhand / offhand, not extra boxes.
-// Layout is [slot, fallback label, grid column, grid row]; the
-// silhouette occupies column 2, slots flank it in columns 1/3.
+// Layout is [slot, fallback label, grid column, grid row]; slots
+// sit in columns 1/2 over the faded race figure, which spans the
+// whole doll as a background layer (David, 2026-12-11).
 // ------------------------------------------------------------
 const PAPERDOLL_LAYOUT = [
-    ["ear1", "Ear 1", 1, 1], ["ear2", "Ear 2", 3, 1],
-    ["head", "Head", 1, 2], ["face", "Face", 3, 2],
-    ["neck", "Neck", 1, 3], ["shoulders", "Shoulders", 3, 3],
-    ["back", "Back", 1, 4], ["chest", "Chest", 3, 4],
-    ["arms", "Arms", 1, 5], ["wrist1", "Wrist 1", 3, 5],
-    ["wrist2", "Wrist 2", 1, 6], ["hands", "Hands", 3, 6],
-    ["finger1", "Finger 1", 1, 7], ["finger2", "Finger 2", 3, 7],
-    ["waist", "Waist", 1, 8], ["charm", "Charm", 3, 8],
-    ["legs", "Legs", 1, 9], ["feet", "Feet", 3, 9],
-    ["mainhand", "Main Hand", 1, 10], ["offhand", "Off Hand", 3, 10],
+    ["ear1", "Ear 1", 1, 1], ["ear2", "Ear 2", 2, 1],
+    ["head", "Head", 1, 2], ["face", "Face", 2, 2],
+    ["neck", "Neck", 1, 3], ["shoulders", "Shoulders", 2, 3],
+    ["back", "Back", 1, 4], ["chest", "Chest", 2, 4],
+    ["arms", "Arms", 1, 5], ["wrist1", "Wrist 1", 2, 5],
+    ["wrist2", "Wrist 2", 1, 6], ["hands", "Hands", 2, 6],
+    ["finger1", "Finger 1", 1, 7], ["finger2", "Finger 2", 2, 7],
+    ["waist", "Waist", 1, 8], ["charm", "Charm", 2, 8],
+    ["legs", "Legs", 1, 9], ["feet", "Feet", 2, 9],
+    ["mainhand", "Main Hand", 1, 10], ["offhand", "Off Hand", 2, 10],
     ["ranged", "Ranged", 1, 11]
 ];
 
@@ -82,7 +83,7 @@ function paperDollFigure(actor) {
         const img = raceSexImagePath({ id: race }, sex)
             ?? raceSexImagePath({ id: race }, "androgynous");
         if (img) {
-            return { img, label: sys.fixed_info?.race_name ?? "" };
+            return { img };
         }
     }
     return null;

@@ -2847,50 +2847,51 @@ button.rank-badge:hover {
 }
 
 /* Paper-doll (Equipment & Wealth tab, under Coins and Wealth):
-   slot boxes flank a center silhouette; occupied slots are
+   the race figure is a faded, enlarged background layer behind
+   the slot boxes (David, 2026-12-11); occupied slots are
    .item-open links, so clicking opens the item sheet through
    the existing Equipment handler. */
 .application.sheet.eqrmss.actor.player .paperdoll {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
-  /* Explicit rows: without them the figure's grid-row 1 / -1
-     resolves against the empty explicit grid and collapses to
-     row 1, stretching the Ear boxes to the figure's height. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: repeat(11, minmax(0, auto));
   gap: 4px;
   align-items: stretch;
+  /* Clip the enlarged background figure at the doll's edges. */
+  overflow: hidden;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-figure {
-  grid-column: 2;
-  grid-row: 1 / -1;
+  /* Background layer spanning the whole doll, behind the boxes;
+     never intercepts slot clicks. */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding-top: 6px;
+  justify-content: center;
+  pointer-events: none;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-figure img {
-  width: 80px;
-  height: auto;
+  /* Enlarged to the doll's height and faded; the square portrait
+     overflows sideways and is clipped by .paperdoll. */
+  height: 98%;
+  width: auto;
+  max-width: none;
   border: none;
-}
-.application.sheet.eqrmss.actor.player .paperdoll-figure-label {
-  font-family: Georgia, "Times New Roman", serif;
-  font-variant: small-caps;
-  letter-spacing: 1px;
-  font-size: 0.68rem;
-  line-height: 1.1;
-  text-align: center;
-  color: #5f4a2f;
+  opacity: .3;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-figure svg {
-  width: 56px;
-  height: auto;
+  height: 98%;
+  width: auto;
   fill: rgba(95, 74, 47, .32);
   stroke: rgba(95, 74, 47, .75);
   stroke-width: 1.5;
+  opacity: .6;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-slot {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -2931,20 +2932,16 @@ button.rank-badge:hover {
   line-height: 1.15;
   min-width: 0;
 }
-.application.sheet.eqrmss.actor.player .paperdoll-slot-item img {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  object-fit: contain;
-  border: none;
-}
 .application.sheet.eqrmss.actor.player .paperdoll-slot-item span {
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  /* Long single words (Dreadscale) wrap instead of truncating. */
+  /* Long single words (Dreadscale) wrap instead of truncating.
+     word-break too: overflow-wrap alone did not break inside the
+     -webkit-box clamp in Firefox (live screenshot, 2026-12-11). */
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-extra {
   display: flex;
@@ -2965,10 +2962,4 @@ button.rank-badge:hover {
   font-size: 0.74rem;
   cursor: pointer;
   text-decoration: none;
-}
-.application.sheet.eqrmss.actor.player .paperdoll-extra-item img {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  border: none;
 }

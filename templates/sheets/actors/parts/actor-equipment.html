@@ -464,7 +464,6 @@
         <div class="paperdoll-figure" aria-hidden="true">
           {{#if paperDoll.figure}}
           <img src="{{paperDoll.figure.img}}" alt="">
-          {{#if paperDoll.figure.label}}<span class="paperdoll-figure-label">{{paperDoll.figure.label}}</span>{{/if}}
           {{else}}
           <svg viewBox="0 0 72 220" role="img">
             <circle cx="36" cy="18" r="13"></circle>
@@ -479,7 +478,6 @@
              style="grid-column: {{this.col}}; grid-row: {{this.row}};">
             <span class="paperdoll-slot-label">{{this.label}}</span>
             <span class="paperdoll-slot-item">
-              {{#if this.item.img}}<img src="{{this.item.img}}" alt="">{{/if}}
               <span>{{this.item.name}}</span>
             </span>
           </a>
@@ -496,7 +494,7 @@
         <span class="paperdoll-slot-label">Also equipped</span>
         {{#each paperDoll.extra}}
         <a class="paperdoll-extra-item item-open" data-item-id="{{this.id}}" title="{{this.name}}">
-          {{#if this.img}}<img src="{{this.img}}" alt="">{{/if}}<span>{{this.name}}</span>
+          <span>{{this.name}}</span>
         </a>
         {{/each}}
       </div>
