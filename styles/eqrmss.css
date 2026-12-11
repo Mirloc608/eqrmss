@@ -2852,7 +2852,11 @@ button.rank-badge:hover {
    the existing Equipment handler. */
 .application.sheet.eqrmss.actor.player .paperdoll {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+  /* Explicit rows: without them the figure's grid-row 1 / -1
+     resolves against the empty explicit grid and collapses to
+     row 1, stretching the Ear boxes to the figure's height. */
+  grid-template-rows: repeat(11, minmax(0, auto));
   gap: 4px;
   align-items: stretch;
 }
@@ -2860,9 +2864,24 @@ button.rank-badge:hover {
   grid-column: 2;
   grid-row: 1 / -1;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
   padding-top: 6px;
+}
+.application.sheet.eqrmss.actor.player .paperdoll-figure img {
+  width: 80px;
+  height: auto;
+  border: none;
+}
+.application.sheet.eqrmss.actor.player .paperdoll-figure-label {
+  font-family: Georgia, "Times New Roman", serif;
+  font-variant: small-caps;
+  letter-spacing: 1px;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #5f4a2f;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-figure svg {
   width: 56px;
@@ -2924,6 +2943,8 @@ button.rank-badge:hover {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  /* Long single words (Dreadscale) wrap instead of truncating. */
+  overflow-wrap: anywhere;
 }
 .application.sheet.eqrmss.actor.player .paperdoll-extra {
   display: flex;

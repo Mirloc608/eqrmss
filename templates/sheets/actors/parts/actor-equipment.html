@@ -462,10 +462,15 @@
       <h4>Paper Doll</h4>
       <div class="paperdoll">
         <div class="paperdoll-figure" aria-hidden="true">
+          {{#if paperDoll.figure}}
+          <img src="{{paperDoll.figure.img}}" alt="">
+          {{#if paperDoll.figure.label}}<span class="paperdoll-figure-label">{{paperDoll.figure.label}}</span>{{/if}}
+          {{else}}
           <svg viewBox="0 0 72 220" role="img">
             <circle cx="36" cy="18" r="13"></circle>
             <path d="M28 34 L14 52 L20 96 L26 94 L27 78 L29 128 L24 196 L33 196 L36 140 L39 196 L48 196 L43 128 L45 78 L46 94 L52 96 L58 52 L44 34 Q36 40 28 34 Z"></path>
           </svg>
+          {{/if}}
         </div>
         {{#each paperDoll.slots}}
           {{#if this.item}}

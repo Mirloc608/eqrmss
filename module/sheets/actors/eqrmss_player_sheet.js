@@ -6,6 +6,7 @@ import EQRMSSActorSheet from "./eqrmss_actor_sheet.js";
 import { isWorn } from "../../utils/equipment/equipment-utils.js";
 import { EQUIPMENT_SLOTS, normalizeEquipmentSlot } from "../../utils/equipment/equipment-slots.js";
 import { getBandolier } from "../../combat/bandolier.js";
+import { raceSexImagePath } from "../../utils/race-sex-image.js";
 import { structuralAreasFor, structuralDamageOf, structuralRating } from "../../combat/hit-locations.js";
 import { exhaustionMaxFor } from "../../combat/subdue.js";
 import { progressionManager } from "../../progression/progression-manager.js";
@@ -55,6 +56,37 @@ const PAPERDOLL_LAYOUT = [
     ["mainhand", "Main Hand", 1, 10], ["offhand", "Off Hand", 3, 10],
     ["ranged", "Ranged", 1, 11]
 ];
+
+// Race-appropriate doll figure: the full-body race portrait for
+// the actor's race + sex (race-sex-image.js), or null when the
+// race/sex data doesn't resolve — the template then falls back
+// to the generic SVG silhouette. Race id lives in
+// fixed_info.race ("eqrmss-dark-elf" form; a UUID on some older
+// actors, which simply won't resolve), sex in fixed_info.sex.
+function paperDollFigure(actor) {
+    const sys = actor?.system ?? {};
+    const raceCandidates = [
+        sys.fixed_info?.race,
+        sys.origin?.raceId,
+        typeof sys.race === "string" ? sys.race : (sys.race?.key ?? sys.race?.id),
+        // Display name ("Dark Elf") slugified; the stem set in
+        // race-sex-image.js validates it, so a non-race string
+        // still resolves to null.
+        sys.fixed_info?.race_name?.trim().toLowerCase().replace(/[\s-]+/g, "_")
+    ];
+    const sex = sys.fixed_info?.sex ?? sys.gender ?? sys.sex;
+    for (const race of raceCandidates) {
+        if (!race) continue;
+        // Unrecognised sex still gets the race's androgynous
+        // portrait rather than the generic silhouette.
+        const img = raceSexImagePath({ id: race }, sex)
+            ?? raceSexImagePath({ id: race }, "androgynous");
+        if (img) {
+            return { img, label: sys.fixed_info?.race_name ?? "" };
+        }
+    }
+    return null;
+}
 
 function buildPaperDoll(actor) {
     const slots = PAPERDOLL_LAYOUT.map(([key, fallback, col, row]) => ({
@@ -130,7 +162,7 @@ function buildPaperDoll(actor) {
             extra.push({ id: item.id, name: item.name, img: item.img ?? "" });
         }
     }
-    return { slots, extra };
+    return { slots, extra, figure: paperDollFigure(actor) };
 }
 
 export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
