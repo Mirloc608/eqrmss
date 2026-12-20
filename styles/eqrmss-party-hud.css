@@ -5,7 +5,7 @@
 #eqrmss-party-hud {
     position: fixed;
     top: 12px;
-    left: 12px;
+    left: 76px; /* clear the left scene-controls column; drag to move */
     z-index: 60;
     pointer-events: none;
     font-family: inherit;
@@ -60,6 +60,9 @@
     padding-bottom: 4px;
     margin-bottom: 4px;
     letter-spacing: 1px;
+    cursor: move;
+    user-select: none;
+    touch-action: none;
 }
 
 .hud-party-list,
