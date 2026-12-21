@@ -5,8 +5,10 @@
 //   { id, name, img, level, primary, secondary, effects,
 //     targeted, initiativeOrder }
 //
-// Bars: primary = Hits (system.hits), secondary = Mana
-// (system.attributes.mana, only when the actor has a mana pool).
+// Bars: primary = Hits remaining (system.hits.value is concussion
+// hits TAKEN, so remaining = max - value), secondary = Mana
+// (system.attributes.mana.value is mana REMAINING, shown as-is;
+// only when the actor has a mana pool).
 // ============================================================
 
 function num(v, fallback = 0) {
@@ -23,6 +25,12 @@ function makeBar(name, value, max) {
         max,
         percent: Math.max(0, Math.min(100, Math.round((value / max) * 100))),
     };
+}
+
+function makeHitsBar(hits) {
+    const max = Math.max(0, num(hits?.max));
+    const taken = Math.max(0, num(hits?.value));
+    return makeBar("Hits", Math.max(0, max - taken), max);
 }
 
 function actorImage(actor) {
@@ -89,7 +97,7 @@ export function translatePartyActor(actor) {
         name: actor.name,
         img: actorImage(actor),
         level: num(sys.attributes?.level?.value),
-        primary: makeBar("Hits", hits.value, hits.max),
+        primary: makeHitsBar(hits),
         secondary: num(mana.max) > 0 ? makeBar("Mana", mana.value, mana.max) : null,
         effects: getEffects(actor),
         targeted: false,
@@ -118,7 +126,7 @@ export function translateEnemyToken(token) {
         actorId: actor?.id,
         name: token.name,
         img: token.document?.texture?.src || actor?.img,
-        primary: makeBar("Hits", hits.value, hits.max),
+        primary: makeHitsBar(hits),
         secondary: null,
         effects: actor ? getEffects(actor) : [],
         bossLocked: !!token.document?.getFlag?.("eqrmss", "hudBoss"),
