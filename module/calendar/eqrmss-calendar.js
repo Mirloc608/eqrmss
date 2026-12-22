@@ -152,6 +152,16 @@ export function registerEQRMSSCalendar() {
     default: CAMPAIGN_START_DAY
   });
 
+  game.settings.register("eqrmss", "calendarShowChip", {
+    name: "Show Calendar Chip",
+    hint: "Show the current in-world date as a chip at the bottom of the screen. Click it for details (GM: opens the calendar dialog).",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => renderCalendarChip()
+  });
+
   game.settings.register("eqrmss", "calendarAnnounce", {
     name: "Announce Calendar Changes",
     hint: "Post a chat message when the GM advances or sets the calendar date.",
@@ -246,6 +256,53 @@ export function registerEQRMSSCalendar() {
 
   game.eqrmss = game.eqrmss || {};
   game.eqrmss.calendar = api;
-  console.info(`EQRMSS | Calendar registered — today is ${formatDate(api.today())}`);
+  console.log(`EQRMSS | Calendar registered — today is ${formatDate(api.today())}`);
+
+  // UI chip: present for everyone, click opens dialog (GM) or info.
+  Hooks.once("ready", () => renderCalendarChip());
+  Hooks.on("eqrmssCalendarChanged", () => renderCalendarChip());
+  Hooks.on("updateSetting", (setting) => {
+    if (setting?.key === "eqrmss.calendarDay") renderCalendarChip();
+  });
   return api;
+}
+
+/**
+ * Render (or refresh) the persistent date chip at bottom-center,
+ * above the hotbar. Parchment styling lives in
+ * styles/eqrmss-calendar.css.
+ */
+export function renderCalendarChip() {
+  try {
+    const api = game.eqrmss?.calendar;
+    if (!api) return;
+    let chip = document.querySelector("#eqrmss-calendar-chip");
+    if (!game.settings.get("eqrmss", "calendarShowChip")) {
+      chip?.remove();
+      return;
+    }
+    const date = api.today();
+    if (!chip) {
+      chip = document.createElement("button");
+      chip.id = "eqrmss-calendar-chip";
+      chip.type = "button";
+      chip.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        game.eqrmss?.calendar?.openDialog();
+      });
+      document.body.appendChild(chip);
+      console.log("EQRMSS | Calendar chip injected");
+    }
+    const moons = date.moons.map(m => `${m.name} ${m.phase}`).join(" · ");
+    const holiday = date.holidays.length
+      ? ` <span class="eqrmss-cal-holiday">${[...new Set(date.holidays)].join(", ")}</span>` : "";
+    const bright = date.doubleBright ? ` <span class="eqrmss-cal-bright">Double Bright</span>` : "";
+    chip.innerHTML =
+      `<i class="fas fa-calendar-alt"></i> <strong>${formatDate(date, { short: true })}</strong>` +
+      `<span class="eqrmss-cal-sub">${date.dayName} · ${date.season} · ${moons}</span>${holiday}${bright}`;
+    chip.title = `${describeDate(date)}\nYear ${date.year} of the Compact — click for ${game.user.isGM ? "calendar controls" : "details"}`;
+  } catch (e) {
+    console.warn("EQRMSS | Calendar chip render failed", e);
+  }
 }

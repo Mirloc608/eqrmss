@@ -1,0 +1,45 @@
+/* ============================================================
+   EQRMSS Calendar chip — parchment, matching Party HUD theme
+   ============================================================ */
+
+#eqrmss-calendar-chip {
+    position: fixed;
+    bottom: 92px; /* clear the hotbar */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: linear-gradient(180deg, #fff3cf, #e8d09c);
+    border: 2px solid #5f4a2f;
+    border-radius: 8px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.45);
+    color: #3a2c1a;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+#eqrmss-calendar-chip:hover {
+    filter: brightness(1.05);
+}
+
+#eqrmss-calendar-chip .eqrmss-cal-sub {
+    font-size: 12px;
+    color: #5f4a2f;
+}
+
+#eqrmss-calendar-chip .eqrmss-cal-holiday {
+    font-size: 12px;
+    font-weight: bold;
+    color: #7a2e1d;
+}
+
+#eqrmss-calendar-chip .eqrmss-cal-bright {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1d4e7a;
+}
