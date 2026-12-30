@@ -50,6 +50,10 @@ export default class EQRMSSNPCSheet
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
         const actor = this.document;
+        // Hit Points display = remaining (2026-12-29 ruling); stored
+        // system.hits.value is concussion hits TAKEN.
+        context.hitsRemaining = (Number(actor.system?.hits?.max) || 0)
+            - (Number(actor.system?.hits?.value) || 0);
         // Damage by Location (§4.15): structural damage per body area.
         context.structuralAreas = structuralAreasFor(actor).map(a => {
             const damage = structuralDamageOf(actor, a.key);
@@ -78,6 +82,16 @@ export default class EQRMSSNPCSheet
             try { this.setPosition({ width: 560, height: 700 }); } catch (e) {}
             html.style.setProperty("height", "700px", "important");
         });
+
+        // Hit Points input shows REMAINING; convert back to hits taken
+        // for storage (system.hits.value). Unclamped below zero so
+        // dying depth stays visible/editable.
+        html.querySelectorAll(".npc-hits-input").forEach(el => el.addEventListener("change", ev => {
+            const remaining = Number(ev.currentTarget.value);
+            if (!Number.isFinite(remaining)) return;
+            const max = Number(this.actor.system?.hits?.max) || 0;
+            this.actor.update({ "system.hits.value": max - remaining });
+        }));
 
         html.querySelectorAll(".attack-roll").forEach(el => el.addEventListener("click", ev => {
             ev.preventDefault();

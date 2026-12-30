@@ -516,6 +516,9 @@ export default class EQRMSSPlayerSheet extends EQRMSSActorSheet {
             hits: {
                 max: hitsMax,
                 value: system.hits?.value ?? 0,
+                // Display remaining like Mana (2026-12-29 ruling):
+                // stored value is concussion hits TAKEN.
+                remaining: hitsMax - (Number(system.hits?.value) || 0),
                 stun: system.hits?.stun ?? 0,
                 bleeding: system.hits?.bleeding ?? 0
             },

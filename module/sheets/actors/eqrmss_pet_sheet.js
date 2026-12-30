@@ -200,6 +200,7 @@ export default class EQRMSSPetSheet extends HandlebarsApplicationMixin(DocumentS
             isFamiliar: pet.petType === "familiar",
             hitsTaken,
             hitsMax,
+            hitsRemaining: hitsMax - hitsTaken,
             petDefense: getPetDefense(this.actor),
             petOB: getPetOB(this.actor),
             creatureType: system.details?.creatureType ?? pet.family ?? "—",
