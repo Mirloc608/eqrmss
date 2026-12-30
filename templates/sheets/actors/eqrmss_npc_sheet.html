@@ -182,6 +182,7 @@
 
   <nav class="sheet-tabs tabs" data-group="primary">
     <a class="item active" data-tab="details">Details</a>
+    <a class="item" data-tab="bio">Bio</a>
     <a class="item" data-tab="combat">Combat</a>
     <a class="item" data-tab="status">Status</a>
   </nav>
@@ -201,6 +202,20 @@
       {{else}}
         <div class="npc-none">No faction standings recorded</div>
       {{/if}}
+    </div>
+  </div>
+    </div>
+
+    <div class="tab" data-group="primary" data-tab="bio">
+  <div class="npc-panel">
+    <div class="npc-panel-head">Biography &amp; Notes</div>
+    <div style="padding: 6px 10px;">
+      {{#if system.description}}
+      <div style="white-space: pre-wrap; font-size: 13px; line-height: 1.45;">{{system.description}}</div>
+      {{else}}
+      <div class="npc-none">No biography recorded. Flesh this NPC out with the Bonsai Companion NPC tab, or write below.</div>
+      {{/if}}
+      <textarea name="system.description" rows="10" style="width: 100%; margin-top: 8px; box-sizing: border-box;" placeholder="Biography, personality, hooks...">{{system.description}}</textarea>
     </div>
   </div>
     </div>
