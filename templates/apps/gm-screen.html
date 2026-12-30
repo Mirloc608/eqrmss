@@ -22,6 +22,9 @@
         <button type="button" data-action="select-tab" data-tab="catalog" class="{{#if (eq activeTab 'catalog')}}active{{/if}}">
             <i class="fas fa-book"></i> Item Catalog
         </button>
+        <button type="button" data-action="select-tab" data-tab="rest" class="{{#if (eq activeTab 'rest')}}active{{/if}}">
+            <i class="fas fa-bed"></i> Rest
+        </button>
     </nav>
 
     {{!-- Tab 1: XP Scoreboard launcher --}}
@@ -147,6 +150,26 @@
         <p>Spellbooks present: <strong>{{library.spellbooks}}</strong> · Bestiary: {{#if library.bestiary}}<strong>present</strong>{{else}}<em>not generated yet</em>{{/if}}</p>
         <p>
             <button type="button" data-action="rebuild-library"><i class="fas fa-book"></i> Rebuild Library</button>
+        </p>
+    </section>
+    {{!-- Tab 6: Rest (ruled 2026-12-29) --}}
+    <section class="gm-screen-panel {{#if (eq activeTab 'rest')}}active{{/if}}" data-panel="rest">
+        <h3>Party Rest <span class="ref-note">{{rest.stateLabel}}</span></h3>
+        <p class="gm-screen-hint">Current time: <strong>{{rest.dateLabel}} — {{rest.timeLabel}}</strong></p>
+        <p class="gm-screen-hint"><strong>Short rest (30 minutes):</strong> clock +0:30, spell swapping and loot boxes open, mana +3&times;level, exhaustion restored, no HP recovery.<br>
+        <strong>Long rest (8 hours):</strong> clock +8:00 (midnight rolls the day), spell swapping and loot boxes open, HP +8&times;level, mana +48&times;level, exhaustion restored.<br>
+        Recovery applies to all living characters when declared. Rest stays in effect — swaps and boxes open — until you end it or combat starts. Dead characters do not recover; bleeding and stun are unchanged.</p>
+        <p>
+            <button type="button" data-action="declare-rest" data-kind="short"><i class="fas fa-mug-hot"></i> Declare Short Rest</button>
+            <button type="button" data-action="declare-rest" data-kind="long"><i class="fas fa-bed"></i> Declare Long Rest</button>
+            {{#if rest.resting}}<button type="button" data-action="end-rest"><i class="fas fa-sun"></i> End Rest</button>{{/if}}
+        </p>
+        <h4>Clock</h4>
+        <p>
+            <button type="button" data-action="adjust-hour" data-delta="-1">&minus;1h</button>
+            <button type="button" data-action="adjust-hour" data-delta="-0.5">&minus;30m</button>
+            <button type="button" data-action="adjust-hour" data-delta="0.5">+30m</button>
+            <button type="button" data-action="adjust-hour" data-delta="1">+1h</button>
         </p>
     </section>
 {{/if}}

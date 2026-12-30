@@ -128,6 +128,23 @@ export function formatDate(date, { short = false } = {}) {
   return `${base}, ${date.quatrain}, Year ${date.year} of the Compact`;
 }
 
+/** Pure clock math: advance fractional hour, report midnight crossings. */
+export function advanceClock(hour, deltaHours) {
+  const start = Number.isFinite(Number(hour)) ? Number(hour) : 8;
+  const total = start + (Number(deltaHours) || 0);
+  const days = Math.floor(total / 24);
+  const next = ((total % 24) + 24) % 24;
+  return { hour: next, days };
+}
+
+/** Pure: "8:00", "13:30", "0:05" from a fractional hour. */
+export function formatHour(hour) {
+  const h = ((Number(hour) || 0) % 24 + 24) % 24;
+  const hh = Math.floor(h);
+  const mm = Math.floor((h - hh) * 60 + 1e-9);
+  return `${hh}:${String(mm).padStart(2, "0")}`;
+}
+
 export function describeDate(date) {
   const bits = [
     `${formatDate(date)} (${date.dayName}, ${date.season})`,
@@ -150,6 +167,18 @@ export function registerEQRMSSCalendar() {
     config: false,
     type: Number,
     default: CAMPAIGN_START_DAY
+  });
+
+  // Hour-of-day clock (rest system, ruled 2026-12-29): fractional
+  // hours allowed (30-minute short rest = +0.5). Rests advance it;
+  // crossing midnight rolls calendarDay.
+  game.settings.register("eqrmss", "calendarHour", {
+    name: "Calendar Hour (0-24)",
+    hint: "Current hour of day in the Reforged calendar. Advanced by GM-declared rests and the GM Screen Rest tab controls.",
+    scope: "world",
+    config: false,
+    type: Number,
+    default: 8
   });
 
   game.settings.register("eqrmss", "calendarShowChip", {
@@ -179,6 +208,30 @@ export function registerEQRMSSCalendar() {
     /** Current in-world date. */
     today() {
       return dateFromDayNumber(game.settings.get("eqrmss", "calendarDay"));
+    },
+
+    /** Current hour of day (fractional, 0-24). */
+    hour() {
+      const h = Number(game.settings.get("eqrmss", "calendarHour"));
+      return Number.isFinite(h) ? ((h % 24) + 24) % 24 : 8;
+    },
+
+    formatHour,
+
+    /**
+     * Advance the hour clock; midnight crossings roll calendarDay
+     * forward. GM only. Returns {hour, days}.
+     */
+    async advanceHours(deltaHours, { announce = false } = {}) {
+      if (!game.user.isGM) {
+        ui.notifications.warn("EQRMSS Calendar | Only the GM can advance the clock.");
+        return { hour: api.hour(), days: 0 };
+      }
+      const res = advanceClock(api.hour(), deltaHours);
+      await game.settings.set("eqrmss", "calendarHour", res.hour);
+      if (res.days !== 0) await api.advance(res.days, { announce });
+      else renderCalendarChip();
+      return res;
     },
 
     /** Advance (or rewind, negative) the calendar. GM only. */
@@ -262,7 +315,7 @@ export function registerEQRMSSCalendar() {
   Hooks.once("ready", () => renderCalendarChip());
   Hooks.on("eqrmssCalendarChanged", () => renderCalendarChip());
   Hooks.on("updateSetting", (setting) => {
-    if (setting?.key === "eqrmss.calendarDay") renderCalendarChip();
+    if (setting?.key === "eqrmss.calendarDay" || setting?.key === "eqrmss.calendarHour") renderCalendarChip();
   });
   return api;
 }
@@ -300,7 +353,7 @@ export function renderCalendarChip() {
     const bright = date.doubleBright ? ` <span class="eqrmss-cal-bright">Double Bright</span>` : "";
     chip.innerHTML =
       `<i class="fas fa-calendar-alt"></i> <strong>${formatDate(date, { short: true })}</strong>` +
-      `<span class="eqrmss-cal-sub">${date.dayName} · ${date.season} · ${moons}</span>${holiday}${bright}`;
+      `<span class="eqrmss-cal-sub">${formatHour(api.hour())} · ${date.dayName} · ${date.season} · ${moons}</span>${holiday}${bright}`;
     chip.title = `${describeDate(date)}\nYear ${date.year} of the Compact — click for ${game.user.isGM ? "calendar controls" : "details"}`;
   } catch (e) {
     console.warn("EQRMSS | Calendar chip render failed", e);

@@ -23,6 +23,7 @@ import "./module/config.js";
 import { getSkillCheckEngine } from "./module/utils/skills/index.js";
 import { registerEQRMSSSheets } from "./module/initialization/register-sheets.js";
 import { registerEQRMSSCalendar } from "./module/calendar/eqrmss-calendar.js";
+import { registerRest } from "./module/rest/rest.js";
 
 import * as WizardModule from "./module/apps/eqrmss-character-creation-wizard.js";
 import { EQRMSSCharacterCreationWizardFinalizer } from "./module/apps/eqrmss-character-creation-wizard-finalizer.js";
@@ -841,6 +842,7 @@ Hooks.once("init", async function () {
     try {
         registerEQRMSSSettings();
         registerEQRMSSCalendar();
+        registerRest();
         registerEQRMSSDocuments();
         await loadEQRMSSTemplates();
         registerEQRMSSDataLoaders();

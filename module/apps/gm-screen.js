@@ -109,7 +109,10 @@ export class GMScreen extends BaseApplication {
             "seed-catalog": this.#onSeedCatalog,
             "reload-catalog": this.#onReloadCatalog,
             "generate-player-catalog": this.#onGeneratePlayerCatalog,
-            "rebuild-library": this.#onRebuildLibrary
+            "rebuild-library": this.#onRebuildLibrary,
+            "declare-rest": this.#onDeclareRest,
+            "end-rest": this.#onEndRest,
+            "adjust-hour": this.#onAdjustHour
         }
     };
 
@@ -176,6 +179,21 @@ export class GMScreen extends BaseApplication {
             };
         } catch (e) {
             ctx.catalog = { journalExists: false, journalName: "", guideExists: false, itemCount: 0 };
+        }
+
+        // Rest state + clock (rest system, ruled 2026-12-29).
+        try {
+            const { restState } = await import("../rest/rest.js");
+            const cal = game.eqrmss?.calendar;
+            ctx.rest = {
+                state: restState(),
+                resting: restState() !== "none",
+                stateLabel: { none: "No rest declared", short: "Short rest in progress", long: "Long rest in progress" }[restState()],
+                dateLabel: cal ? cal.formatDate(cal.today()) : "",
+                timeLabel: cal ? cal.formatHour(cal.hour()) : ""
+            };
+        } catch (e) {
+            ctx.rest = { state: "none", resting: false, stateLabel: "No rest declared", dateLabel: "", timeLabel: "" };
         }
 
         // Generated library status (spellbooks + bestiary).
@@ -263,6 +281,38 @@ export class GMScreen extends BaseApplication {
         } catch (e) {
             console.error("EQRMSS | GM Screen: generate player catalog failed", e);
             ui.notifications?.error(`EQRMSS | Generating the player guide failed: ${e.message}`);
+        }
+    }
+
+    static async #onDeclareRest(event, target) {
+        const kind = target?.dataset?.kind;
+        try {
+            const { declareRest } = await import("../rest/rest.js");
+            if (await declareRest(kind)) this.render(false);
+        } catch (e) {
+            console.error("EQRMSS | GM Screen: declare rest failed", e);
+            ui.notifications?.error(`EQRMSS | Declaring rest failed: ${e.message}`);
+        }
+    }
+
+    static async #onEndRest(event, target) {
+        try {
+            const { endRest } = await import("../rest/rest.js");
+            if (await endRest()) this.render(false);
+        } catch (e) {
+            console.error("EQRMSS | GM Screen: end rest failed", e);
+            ui.notifications?.error(`EQRMSS | Ending rest failed: ${e.message}`);
+        }
+    }
+
+    static async #onAdjustHour(event, target) {
+        const delta = Number(target?.dataset?.delta) || 0;
+        if (!delta) return;
+        try {
+            await game.eqrmss?.calendar?.advanceHours(delta, { announce: false });
+            this.render(false);
+        } catch (e) {
+            console.error("EQRMSS | GM Screen: adjust hour failed", e);
         }
     }
 
