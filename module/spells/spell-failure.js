@@ -474,6 +474,10 @@ export async function resolveSpellFailure(caster, spellItem, opts = {}) {
             ${notes.length ? `<p><em>${notes.join("<br>")}</em></p>` : ""}
             ${displaceBtn}`)
     });
+    // Public extension point (see xp-tracker.js emitCombatEvent):
+    // broadcast the failure for any listener; observer errors are
+    // swallowed so they can never break spell resolution.
+    try { Hooks.callAll("eqrmss:combatEvent", { type: "spellFailure", actor: caster }); } catch (e) { /* observer error: ignore */ }
     if (displaceCtx && game.user?.isGM) {
         const { openDisplacedCrosshair } = await import("./displaced-spell.js");
         await openDisplacedCrosshair({ caster, spellItem, ...displaceCtx });

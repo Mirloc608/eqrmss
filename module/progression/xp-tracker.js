@@ -32,6 +32,14 @@ import { KILL_RACE_BONUSES } from "./xp-calculator.js";
 const FLAG_SCOPE = "eqrmss";
 const FLAG_KEY = "xpTracker";
 
+// Public extension point: after each tracker write, broadcast the
+// attributed event for any listener (modules, macros). The system
+// itself does not consume this. Listener errors are swallowed —
+// an observer must never break combat resolution.
+function emitCombatEvent(payload) {
+    try { Hooks.callAll("eqrmss:combatEvent", payload); } catch (e) { /* observer error: ignore */ }
+}
+
 function emptyTracker() {
     return {
         kills: [],
@@ -196,6 +204,7 @@ export async function trackXPHits(attacker, target, hits) {
             t.hitsReceived += n;
             await setXPTracker(target, t);
         }
+        emitCombatEvent({ type: "hits", actor: attacker, target, amount: n });
     } catch (e) {
         console.warn("EQRMSS | XP hit tracking failed", e);
     }
@@ -214,6 +223,7 @@ export async function trackXPHealing(healer, amount) {
         const t = getXPTracker(healer);
         t.healingDelivered += n;
         await setXPTracker(healer, t);
+        emitCombatEvent({ type: "healing", actor: healer, amount: n });
     } catch (e) {
         console.warn("EQRMSS | XP healing tracking failed", e);
     }
@@ -235,6 +245,7 @@ export async function trackXPSpellPoints(actor, amount) {
         const t = getXPTracker(actor);
         t.spellPointsEarned += n;
         await setXPTracker(actor, t);
+        emitCombatEvent({ type: "spellPoints", actor, amount: n });
     } catch (e) {
         console.warn("EQRMSS | XP spell-point tracking failed", e);
     }
@@ -264,6 +275,7 @@ export async function trackXPCrit(attacker, target, o = {}) {
         // Foe knocked out by this attack counts for the x2 hit-point bonus.
         if (st.unconscious) t.foeKnockedOut = true;
         await setXPTracker(attacker, t);
+        emitCombatEvent({ type: "crit", actor: attacker, target, severity });
     } catch (e) {
         console.warn("EQRMSS | XP crit tracking failed", e);
     }
@@ -275,15 +287,21 @@ export async function trackXPKill(killer, foe) {
     try {
         const t = getXPTracker(killer);
         const raceName = foeRaceName(foe);
+        const raceKey = mapRaceToKillBonusKey(raceName, killer, foe);
         t.kills.push({
             name: foe?.name ?? "Foe",
             hits: foeMaxHits(foe),
             level: foeLevel(foe),
-            raceKey: mapRaceToKillBonusKey(raceName, killer, foe),
+            raceKey,
             raceName,
             timestamp: Date.now()
         });
         await setXPTracker(killer, t);
+        emitCombatEvent({
+            type: "kill", actor: killer, target: foe,
+            foeName: foe?.name ?? "Foe", foeLevel: foeLevel(foe),
+            foeMaxHits: foeMaxHits(foe), raceKey, raceName
+        });
         console.log(`EQRMSS | XP tracker: ${killer.name} killed ${foe?.name} (lvl ${foeLevel(foe)}, ${foeMaxHits(foe)} hits)`);
     } catch (e) {
         console.warn("EQRMSS | XP kill tracking failed", e);
@@ -297,5 +315,6 @@ export async function trackXPCharKnockedOut(actor) {
         const t = getXPTracker(actor);
         t.charKnockedOut = true;
         await setXPTracker(actor, t);
+        emitCombatEvent({ type: "knockedOut", actor });
     } catch (e) { /* non-fatal */ }
 }
